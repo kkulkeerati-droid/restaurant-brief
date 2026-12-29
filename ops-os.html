@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นายทองดี Ops OS · Pilot v1 + Phase 2–3 Preview</title>
+<meta name="description" content="ตามวัตถุดิบ 1 ล็อต จากรับของ ครัวกลาง สาขา ถึงยอดขาย สำหรับร้านนายทองดี ผัดไทย หอยทอด">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C2410C'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h9' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF7F2; --card:#FFFFFF; --ink:#1E293B; --muted:#526074; --line:#E2E8F0; --line-strong:#CBD5E1;
+  --accent:#C2410C; --accent-soft:#FDF1EA; --accent-line:#F1C9B3;
+  --sage:#15803D; --sage-soft:#EEF6F0; --sage-line:#BFDDC8; --wash:#F5F1EA;
+  --r:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,.num-lg{font-family:Kanit,Sarabun,"Noto Sans Thai",sans-serif;font-weight:500;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:1.2rem}
+h2{font-size:clamp(1.55rem,1.15rem + 1.5vw,2.15rem)}
+h3{font-size:1.28rem}
+h4{font-size:1.02rem}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.r{text-align:right}
+
+/* top */
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px 24px;padding-block:14px;flex-wrap:wrap}
+.brand{margin-right:auto}
+.brand p{font-size:.88rem;color:var(--muted)}
+.top nav{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+.top nav a{color:var(--ink);font-weight:500;padding:8px 0}
+.top nav a:hover{color:var(--accent)}
+.demo{background:var(--ink);color:#fff;font-size:.92rem}
+.demo .wrap{padding-block:7px}
+
+.tabs{background:var(--bg);border-bottom:1px solid var(--line-strong)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{background:none;border:0;border-bottom:3px solid transparent;text-align:left;padding:14px 16px 11px;cursor:pointer;line-height:1.45;color:var(--muted)}
+.tab b{display:block;font:500 1rem/1.45 Kanit,Sarabun,sans-serif;color:var(--ink)}
+.tab span{font-size:.86rem}
+.tab:hover{background:var(--wash)}
+.tab[aria-selected=true]{border-bottom-color:var(--accent);background:var(--card)}
+.tab[aria-selected=true] span{color:var(--accent);font-weight:600}
+@media(min-width:900px){.tabs{position:sticky;top:0;z-index:20}}
+
+main{padding-block:36px 80px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 32px;flex-wrap:wrap;margin-bottom:22px}
+.head>div{max-width:62ch}
+.head p{margin-top:6px;color:var(--muted)}
+.block{margin-top:44px}
+.block>header{max-width:70ch;margin-bottom:16px}
+.block>header p{color:var(--muted);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.banner{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:var(--r);padding:12px 18px;margin-bottom:20px}
+.banner strong{font-family:Kanit,Sarabun,sans-serif;font-weight:500;font-size:1.06rem}
+.note{background:var(--wash);border-radius:8px;padding:10px 14px;font-size:.94rem}
+.note.stop{background:var(--accent-soft);border:1px solid var(--accent-line)}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:7px 16px;border:1px solid var(--line-strong);border-radius:8px;background:var(--card);cursor:pointer;font-weight:500;text-decoration:none;color:var(--ink);line-height:1.4;transition:background-color .15s,border-color .15s}
+.btn:hover{background:var(--wash);border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#9A3412;border-color:#9A3412}
+.btn[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.help-tip{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;padding:0;margin-left:5px;border:1px solid var(--line-strong);border-radius:50%;background:var(--card);color:var(--muted);font:600 12px/1 Sarabun,sans-serif;cursor:help;vertical-align:middle;flex:none}
+.help-tip::after{content:"";position:absolute;inset:-13px}
+.help-tip:hover,.help-tip:focus-visible{border-color:var(--accent);color:var(--accent)}
+#tooltip{position:fixed;z-index:100;max-width:min(300px,calc(100vw - 24px));background:var(--ink);color:#fff;padding:9px 13px;border-radius:8px;font-size:.92rem;line-height:1.6;pointer-events:none}
+.field{display:block;min-width:0}
+.field>.lab{display:flex;align-items:center;font-weight:500;margin-bottom:5px}
+input[type=number],input[type=text],select,textarea{width:100%;min-height:44px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;padding:7px 11px}
+input[aria-invalid=true]{border-color:var(--accent);background:var(--accent-soft)}
+input[type=range]{width:100%;height:28px;margin:4px 0 0;accent-color:var(--accent);cursor:pointer}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent);flex:none}
+
+/* figures */
+.kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:18px}
+.kpis>div{padding:16px 22px}
+.kpis>div+div{border-left:1px solid var(--line)}
+.kpis .lab{display:flex;align-items:center;color:var(--muted);font-size:.94rem}
+.num-lg{font-size:1.75rem;line-height:1.3}
+.num-lg small{font-size:.95rem;font-weight:400;color:var(--muted)}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-weight:500;font-size:.9rem;color:var(--muted);line-height:1.45;vertical-align:bottom}
+tbody tr:last-child>*{border-bottom:0}
+th.r,td.r{text-align:right}
+.recon{padding:4px 8px;overflow-x:auto}
+.recon:not(.menu) tbody tr{cursor:pointer}
+.recon:not(.menu) tbody tr:hover{background:var(--wash)}
+.loc>div{min-width:0}
+.recon tbody tr.on{background:var(--accent-soft)}
+.recon .pick{background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;font-weight:600;color:var(--ink);line-height:1.45}
+.recon .on .pick{color:var(--accent)}
+.recon .pick span{display:block;font-weight:400;font-size:.86rem;color:var(--muted)}
+.tag{display:inline-block;padding:2px 10px;border-radius:6px;font-size:.88rem;font-weight:600;line-height:1.6;border:1px solid}
+.tag.ok{color:var(--sage);background:var(--sage-soft);border-color:var(--sage-line)}
+.tag.check{color:#9A3412;background:var(--accent-soft);border-color:var(--accent-line)}
+.tag.open{color:#fff;background:var(--ink);border-color:var(--ink)}
+.tag.na{color:var(--muted);background:transparent;border-style:dashed;border-color:var(--muted)}
+
+/* lot trace */
+.trace{margin-top:18px;scroll-margin-top:96px}
+.trace-top{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+.trace-top>div{max-width:58ch}
+.whatif{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.whatif .field{width:180px;max-width:100%}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
+.steps>li{position:relative;padding-top:40px;min-width:0}
+.steps>li::before{content:attr(data-n);position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font:500 .92rem/1 Kanit,sans-serif;z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;top:13px;left:34px;right:-22px;border-top:2px solid var(--line-strong)}
+.ledger{margin:8px 0 0;font-size:.95rem}
+.ledger>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.ledger dt{color:var(--muted)}
+.ledger dd{margin:0;font-weight:500;white-space:nowrap;text-align:right}
+.ledger .sum dt,.ledger .sum dd{color:var(--ink);font-weight:700}
+.gap{margin-top:10px;font-size:.92rem;font-weight:600}
+.gap.ok{color:var(--sage)}
+.gap span{display:block;font-weight:400;color:var(--muted)}
+.batch{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.25fr;gap:24px 40px}
+.batch>div{min-width:0}
+.batch td,.batch th{padding:8px 6px}
+.ban td{color:#9A3412;background:var(--accent-soft)}
+.yield{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
+
+/* csv */
+.csv{display:grid;grid-template-columns:minmax(270px,.8fr) 2fr;gap:20px;align-items:start}
+.drop{display:block;border:2px dashed var(--line-strong);border-radius:var(--r);padding:22px 18px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.samples{display:grid;gap:8px;margin:18px 0}
+.samples .btn{justify-content:flex-start;text-align:left}
+.pipe{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pipe li{padding:10px;border-right:1px solid var(--line);min-width:0;font-size:.86rem;line-height:1.5}
+.pipe li:last-child{border-right:0}
+.pipe b{display:block;font-weight:600;font-size:.9rem}
+.pipe .passed{background:var(--sage-soft)} .pipe .passed em{color:var(--sage)}
+.pipe .failed{background:var(--accent-soft)} .pipe .failed em{color:#9A3412}
+.pipe .skipped{color:var(--muted)}
+.pipe em{font-style:normal;font-weight:600}
+.why{overflow-wrap:anywhere}
+.hashes{margin:14px 0;font-size:.9rem}
+.hashes div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:5px 0}
+.hashes dt{color:var(--muted)}
+.hashes dd{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:.82rem;overflow-wrap:anywhere}
+.era{color:var(--accent);font-weight:600;white-space:nowrap}
+.dateproof{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* phase 2 */
+.pace{display:grid;grid-template-columns:minmax(270px,.75fr) 2fr;gap:20px;align-items:start}
+.stackform{display:grid;gap:16px}
+.versus{display:grid;grid-template-columns:1fr 2fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.versus>div{padding:14px 18px}
+.versus .bad{background:var(--wash)}
+.versus .bad .num-lg{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.versus .good{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-left:1px solid var(--line)}
+.versus .good .num-lg{color:var(--sage)}
+.versus .good .num-lg.down{color:var(--accent)}
+.versus .good .num-lg.flat{color:var(--ink)}
+.legend{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:.9rem;margin:18px 0 4px}
+.legend i{display:inline-block;width:20px;border-top:3px solid;margin-right:7px;vertical-align:middle}
+#pace-chart svg{display:block;width:100%}
+.menu td input{min-width:78px;max-width:110px;margin-left:auto;display:block;text-align:right}
+.menugrid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start}
+.quad{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
+.quad>div{padding:12px 14px;min-height:122px;border:0 solid var(--line);font-size:.92rem;line-height:1.55}
+.quad>div:nth-child(odd){border-right-width:1px}
+.quad>div:nth-child(-n+2){border-bottom-width:1px}
+.quad .Star{background:var(--sage-soft)}
+.quad strong{display:block;color:var(--accent)}
+.axis{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);margin-top:6px}
+.bundle{display:grid;grid-template-columns:1fr 1.35fr;gap:28px 40px}
+.bundle>div{min-width:0}
+.even{position:relative;height:34px;border-radius:6px;background:var(--sage-soft);border:1px solid var(--line-strong);margin:30px 0 8px}
+.even .lose{position:absolute;inset:0 auto 0 0;background:var(--accent-soft);border-right:3px solid var(--accent);border-radius:5px 0 0 5px}
+.even .me{position:absolute;top:-9px;bottom:-9px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.even .me::after{content:"ที่คาดไว้";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.82rem}
+
+/* location */
+.loc{display:grid;grid-template-columns:minmax(300px,.85fr) 1.5fr;gap:20px;align-items:start}
+.pair{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.pair input[type=range]{margin:0}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.days .card h4{margin-bottom:10px}
+.days .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.matrix td{text-align:center;border:1px solid var(--line)}
+.matrix th[scope=col]{text-align:center}
+.matrix .easy{background:var(--sage-soft)} .matrix .hard{background:var(--accent-soft)}
+.matrix .base{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
+.legal{border:2px solid var(--ink);border-radius:var(--r);padding:16px 20px;margin-top:24px;background:var(--card)}
+.legal strong{font-family:Kanit,Sarabun,sans-serif;font-weight:500;font-size:1.12rem}
+
+/* agreement */
+.agree{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.paper{padding:32px 36px}
+.paper dl{margin:18px 0 0}
+.paper dl div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.paper dt{font-weight:600}
+.paper dd{margin:0}
+.files h4{margin:16px 0 4px}
+.files ol{margin:0;padding-left:26px}
+.files li{padding:4px 0}
+#line-text{min-height:300px;line-height:1.7;resize:vertical;margin:12px 0;background:var(--bg)}
+.row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
+
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(470px,100vw);max-width:none;background:var(--card);color:var(--ink);box-shadow:-12px 0 40px rgb(30 41 59 / .18)}
+dialog::backdrop{background:rgb(30 41 59 / .45)}
+.guide{padding:26px 28px 40px}
+.guide header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.guide ol{padding-left:24px}
+.guide li{margin-block:9px}
+.checks{list-style:none;padding:0!important;margin:10px 0 0}
+.checks li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:7px 0;margin:0;font-size:.93rem}
+#boot{margin:28px auto}
+
+@media(max-width:1080px){
+  .steps{grid-template-columns:1fr 1fr;gap:28px}
+  .steps>li:nth-child(2)::after{display:none}
+  .csv,.pace,.menugrid,.loc,.agree,.bundle,.batch{grid-template-columns:minmax(0,1fr)}
+  .pipe{grid-template-columns:1fr}
+  .pipe li{display:grid;grid-template-columns:120px 74px 1fr;gap:10px;border-right:0;border-bottom:1px solid var(--line)}
+  .pipe li:last-child{border-bottom:0}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  main{padding-block:26px 60px}
+  .tabs .wrap{grid-template-columns:1fr 1fr;width:100%}
+  .tab{padding:11px 16px 9px}
+  .tab b{font-size:.94rem}
+  .card{padding:18px 16px}
+  .kpis,.versus,.days{grid-template-columns:minmax(0,1fr)}
+  .kpis>div+div,.versus .good{border-left:0;border-top:1px solid var(--line)}
+  .versus .good{grid-template-columns:1fr 1fr}
+  .recon{padding:0}
+  .stack thead{display:none}
+  .stack,.stack tbody{display:block}
+  .stack tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .stack tbody tr:last-child{border-bottom:0}
+  .stack td,.stack td.r{display:block;border:0;padding:3px 0;text-align:left}
+  .stack td[data-l]::before{content:attr(data-l);display:block;font-size:.84rem;color:var(--muted);line-height:1.45}
+  .stack .wide{grid-column:1/-1}
+  .menu td input{margin-left:0;max-width:none}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps>li{padding:0 0 0 42px}
+  .steps>li:not(:last-child)::after,.steps>li:nth-child(2)::after{display:block;top:32px;bottom:-24px;left:13px;right:auto;border-top:0;border-left:2px solid var(--line-strong)}
+  .whatif{grid-template-columns:1fr 1fr;width:100%}
+  .whatif .field{width:auto}
+  .whatif .btn{grid-column:1/-1}
+  .pipe li{grid-template-columns:96px 62px 1fr}
+  .hashes div,.dateproof{grid-template-columns:minmax(0,1fr);gap:2px}
+  .paper{padding:22px 18px}
+  .paper dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .matrix th,.matrix td{padding:9px 5px;font-size:.92rem}
+  .guide{padding:20px 18px 36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="brand">
+    <h1>นายทองดี Ops OS</h1>
+    <p>Pilot v1 + Phase 2–3 Preview</p>
+  </div>
+  <nav aria-label="เอกสารที่เกี่ยวข้อง">
+    <a href="./proposal.html">ข้อเสนอโครงการ</a>
+    <a href="https://docs.google.com/spreadsheets/d/15FFiT077_5_AFV-Gdu2y0_KcaDUzLszRj-K5W6WOaF4/edit" target="_blank" rel="noopener">Google Sheet แก้ไขได้</a>
+    <button type="button" class="btn" id="guide-open">? คู่มือหน้านี้</button>
+  </nav>
+</div></div>
+<div class="demo"><p class="wrap" id="demo-notice">ข้อมูลสมมติสำหรับสาธิต ไม่ใช่ตัวเลขจริงของร้าน</p></div>
+
+<div class="tabs"><div class="wrap" role="tablist" aria-label="ส่วนของระบบ">
+  <button type="button" class="tab" role="tab" id="tab-pilot" aria-controls="pilot" aria-selected="true"><span>Phase 1 Pilot</span><b>กระทบยอด 1 ล็อต (5 วัตถุดิบ)</b></button>
+  <button type="button" class="tab" role="tab" id="tab-preview" aria-controls="preview" aria-selected="false" tabindex="-1"><span>Phase 2 Preview</span><b>Same-Hour Pace + Menu 4-Quadrant &amp; AOV</b></button>
+  <button type="button" class="tab" role="tab" id="tab-scout" aria-controls="scout" aria-selected="false" tabindex="-1"><span>Phase 3 Preview</span><b>Location Scout 99 บาท</b></button>
+  <button type="button" class="tab" role="tab" id="tab-agreement" aria-controls="agreement" aria-selected="false" tabindex="-1"><span>ก่อนเริ่มงาน</span><b>ข้อตกลง Pilot 1 หน้า + ขอไฟล์ 9 รายการ</b></button>
+</div></div>
+
+<div id="boot" class="wrap note stop" role="alert" hidden>
+  <strong>ระบบคำนวณยังไม่ทำงาน จึงยังไม่แสดงตัวเลข</strong><br>
+  ถ้าเปิดไฟล์นี้ด้วยการดับเบิลคลิก เบราว์เซอร์จะไม่ยอมโหลด engine.js ให้เปิด Terminal ในโฟลเดอร์ ops-os แล้วรัน
+  <code>python3 -m http.server 8080</code> จากนั้นเปิด <code>http://localhost:8080</code>
+</div>
+
+<main class="wrap">
+
+<!-- ================= TAB 1 ================= -->
+<section id="pilot" role="tabpanel" aria-labelledby="tab-pilot">
+  <div class="head">
+    <div>
+      <h2>ของหายไปที่ขั้นไหน ตามดูทีละล็อต</h2>
+      <p id="pilot-scope"></p>
+    </div>
+  </div>
+  <div class="banner">
+    <strong>ต้นทุนเฉพาะ 5 รายการที่ติดตาม (1 ครัวกลาง + 1 สาขา)</strong>
+    <p class="small">ตัวเลขหน้านี้ไม่ใช่ต้นทุนอาหารของทั้งร้าน และใช้แทนกันไม่ได้</p>
+  </div>
+  <div class="kpis">
+    <div><div class="lab">ต้นทุนที่ใช้จริง 5 รายการ<button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="ต้นงวด + รับเข้าสาขา − ปลายงวด คูณต้นทุนต่อหน่วย รวมเฉพาะ 5 รายการนี้ ถ้ารายการใดข้อมูลไม่ครบจะขึ้น N/A ไม่นับเป็นศูนย์">?</button></div><div class="num-lg" id="k-actual">–</div></div>
+    <div><div class="lab">ควรใช้ตามสูตร<button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="จำนวนจานที่ทำ คูณปริมาณมาตรฐานต่อจาน คูณต้นทุนต่อหน่วย">?</button></div><div class="num-lg" id="k-theory">–</div></div>
+    <div><div class="lab">รายการที่ควรดูต่อ<button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="นับรายการที่ส่วนต่างเกินช่วงคลาดเคลื่อน รายการที่ควรตรวจปริมาณต่อจาน และรายการที่ข้อมูลไม่ครบ">?</button></div><div class="num-lg" id="k-review">–</div></div>
+  </div>
+
+  <div class="card recon">
+    <table class="stack">
+      <caption class="sr">ตารางกระทบยอดวัตถุดิบ 5 รายการ เลือกแถวเพื่อดูเส้นทางของล็อต</caption>
+      <thead><tr>
+        <th scope="col">วัตถุดิบ / ล็อต</th><th scope="col" class="r">ส่งถึงสาขา</th><th scope="col" class="r">ใช้จริง</th>
+        <th scope="col" class="r">ตามสูตร</th>
+        <th scope="col" class="r">ตักเกินสูตร<button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="ประเมินจากผลสุ่มชั่งอย่างน้อย 20 จาน ถ้าตัวอย่างน้อยกว่านี้จะไม่นำมาหักส่วนต่าง">?</button></th>
+        <th scope="col" class="r">ส่วนที่เหลือ<button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="ใช้จริง หักตามสูตร ของเสียที่จด อาหารพนักงาน และส่วนที่ตักเกินสูตร ตัวเลข ± คือช่วงคลาดเคลื่อนจากการนับและชั่ง">?</button></th>
+        <th scope="col" class="r">คิดเป็นเงิน</th><th scope="col">สถานะ</th>
+      </tr></thead>
+      <tbody id="recon-body"></tbody>
+    </table>
+  </div>
+
+  <div class="card trace" id="trace">
+    <div class="trace-top">
+      <div id="trace-title"></div>
+      <form class="whatif" id="whatif" aria-label="ลองเปลี่ยนผลนับ">
+        <label class="field"><span class="lab small">สาขารับได้ (กก.)</span><input type="number" id="w-received" min="0" step="0.01" inputmode="decimal"></label>
+        <label class="field"><span class="lab small">นับปลายงวดได้ (กก.)</span><input type="number" id="w-closing" min="0" step="0.01" inputmode="decimal"></label>
+        <button type="button" class="btn" id="w-reset">คืนค่าเดิม</button>
+      </form>
+    </div>
+    <div id="trace-body"></div>
+  </div>
+
+  <div class="block">
+    <header>
+      <h3>นำเข้าไฟล์ CSV ด้วยมือ</h3>
+      <p>ลากไฟล์มาวาง หรือกดตัวอย่าง แล้วดูว่าไฟล์ผ่านหรือหยุดที่ขั้นไหน ไฟล์ถูกอ่านในเบราว์เซอร์นี้เท่านั้น ไม่ได้ส่งออกไปที่ใด</p>
+    </header>
+    <div class="csv">
+      <div class="card">
+        <label class="drop" id="drop">
+          <input type="file" id="file" class="sr" accept=".csv,text/csv">
+          <strong>วางไฟล์ CSV ที่นี่</strong><br><span class="small muted">หรือกดเพื่อเลือกไฟล์</span>
+        </label>
+        <div class="samples" id="samples" role="group" aria-label="ไฟล์ตัวอย่าง">
+          <button type="button" class="btn" data-s="valid">ไฟล์ปกติ</button>
+          <button type="button" class="btn" data-s="encoding">ภาษาไทยเสียหาย</button>
+          <button type="button" class="btn" data-s="duplicate">ไฟล์เดิมส่งซ้ำ</button>
+          <button type="button" class="btn" data-s="semantic">ข้อมูลเดิม แต่ไฟล์หน้าตาต่างกัน</button>
+          <button type="button" class="btn" data-s="gap">ข้อมูลขาดไป 1 วัน</button>
+        </div>
+        <p class="small muted">ใช้เทมเพลตเดโม 7 คอลัมน์ ช่วง 26–27 ธ.ค. ไฟล์จริงจาก FoodStory ต้องตั้งเทมเพลตแยกก่อน</p>
+        <p style="margin-top:10px"><button type="button" class="btn" id="csv-download">ดาวน์โหลดไฟล์ปกติไว้ลองลากวาง</button></p>
+      </div>
+      <div class="card">
+        <div id="csv-result"></div>
+        <div class="dateproof">
+          <label class="field"><span class="lab">ลองแปลงวันที่</span><input type="text" id="date-in" value="26/12/2569" autocomplete="off"></label>
+          <p id="date-out" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAB 2 ================= -->
+<section id="preview" role="tabpanel" aria-labelledby="tab-preview" hidden>
+  <div class="head"><div>
+    <h2>ขายดีหรือช้า ต้องเทียบเวลาเดียวกัน</h2>
+    <p>ตัวอย่างหน้าจอของ Phase 2 จะเปิดใช้จริงเมื่อ Pilot ผ่าน และมียอดรายชั่วโมงที่ครบอย่างน้อย 3 วัน</p>
+  </div></div>
+
+  <div class="pace">
+    <form class="card stackform" id="pace-form">
+      <h3>พนักงานกรอก 2 ช่อง</h3>
+      <label class="field"><span class="lab">1. ดูยอดถึงเวลา</span><select id="p-hour"></select></label>
+      <div class="field">
+        <label class="lab" for="p-sales">2. ยอดขายสะสม (บาท)</label>
+        <input type="number" id="p-sales" min="0" step="100" inputmode="numeric">
+        <input type="range" id="p-range" min="0" max="80000" step="100" aria-label="เลื่อนยอดขายสะสม">
+      </div>
+      <label class="field"><span class="lab">ข้อมูลย้อนหลังที่ใช้เทียบ</span>
+        <select id="p-set"><option value="example">ชุดตัวอย่างในข้อเสนอ</option><option value="engine">ชุดเดโม 28 วัน</option></select></label>
+      <label class="check"><input type="checkbox" id="p-gap"><span>จำลองว่าข้อมูลเมื่อวานช่วง 11 โมงหายไป</span></label>
+    </form>
+    <div class="card">
+      <div class="versus" id="pace-out"></div>
+      <div class="legend">
+        <span><i style="color:#C2410C"></i>วันนี้และคาดการณ์</span>
+        <span><i style="color:#1E293B"></i>ค่าเฉลี่ยวันปกติ</span>
+        <span><i style="color:#94A3B8"></i>เมื่อวาน</span>
+      </div>
+      <div id="pace-chart"></div>
+      <p class="small muted" id="pace-note" style="margin-top:10px"></p>
+    </div>
+  </div>
+
+  <div class="block">
+    <header>
+      <h3>เมนูไหนควรดัน เมนูไหนควรปรับ</h3>
+      <p>แก้จำนวน ราคา หรือต้นทุนได้ ถ้าเว้นช่องใดว่าง ระบบจะไม่จัดกลุ่มจนกว่าข้อมูลจะครบ</p>
+    </header>
+    <div class="menugrid">
+      <div class="card recon menu">
+        <table class="stack">
+          <thead><tr><th scope="col">เมนู</th><th scope="col" class="r">ขายได้ (จาน)</th><th scope="col" class="r">ราคา</th><th scope="col" class="r">ต้นทุน</th>
+          <th scope="col" class="r">เหลือต่อจาน<button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="ราคาขายลบต้นทุนวัตถุดิบ ยังไม่หักค่าแรง ค่าเช่า และค่าใช้จ่ายอื่น">?</button></th>
+          <th scope="col" class="r">สัดส่วนขาย</th><th scope="col">กลุ่ม</th></tr></thead>
+          <tbody id="menu-body"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h4>แผนที่ 4 กลุ่ม<button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="ขายดีวัดจากสัดส่วนที่ไม่น้อยกว่า 70% ของส่วนแบ่งเฉลี่ยต่อเมนู กำไรดีวัดจากเงินเหลือต่อจานเทียบค่าเฉลี่ยถ่วงน้ำหนักของหมวด">?</button></h4>
+        <div class="quad" id="quad"></div>
+        <div class="axis"><span>เหลือต่อจานน้อย</span><span>เหลือต่อจานมาก</span></div>
+        <p class="small muted" id="menu-note" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header>
+      <h3>จัดเซตแล้วกำไรเพิ่มจริงไหม</h3>
+      <p>บิลใหญ่ขึ้นอาจได้กำไรน้อยลง ถ้าคนที่เคยซื้อแยกครบอยู่แล้วเปลี่ยนมาซื้อเซต</p>
+    </header>
+    <div class="card bundle">
+      <div class="stackform">
+        <div id="bundle-parts"></div>
+        <label class="field"><span class="lab">ราคาเซต (บาท)</span><input type="number" id="b-price" min="0" step="1" inputmode="numeric"></label>
+        <label class="field"><span class="lab">กำไรของบิลเดิมก่อนอัปเกรด (บาท)</span><input type="number" id="b-from" min="0" step="1" inputmode="numeric"></label>
+        <label class="field"><span class="lab">คาดว่ากี่ % ของคนซื้อเซตเป็นคนที่อัปเกรด</span><input type="range" id="b-share" min="0" max="100" step="1"></label>
+      </div>
+      <div id="bundle-out"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAB 3 ================= -->
+<section id="scout" role="tabpanel" aria-labelledby="tab-scout" hidden>
+  <div class="head"><div>
+    <h2>ทำเลนี้ต้องขายวันละกี่บิล</h2>
+    <p>ตัวอย่าง Location Scout 99 บาท ยังไม่เปิดขาย ต้องทดสอบย้อนหลังครบ 7 สาขา ตกลงสิทธิ์ในสูตร และให้นักกฎหมายตรวจก่อน</p>
+  </div></div>
+  <div class="loc">
+    <form class="card stackform" id="loc-form"></form>
+    <div>
+      <div id="loc-out"></div>
+      <div class="legal">
+        <strong>เครื่องมือช่วยคิด ไม่รับประกันยอดขายหรือผลลงทุน</strong>
+        <p class="small muted" id="loc-legal"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAB 4 ================= -->
+<section id="agreement" role="tabpanel" aria-labelledby="tab-agreement" hidden>
+  <div class="head"><div>
+    <h2>ตกลงให้ชัดก่อนเริ่ม</h2>
+    <p>ร่างสำหรับคุยกัน 20 นาที ยังไม่มีผลจนกว่าทั้งสองฝ่ายจะเซ็น และต้องเซ็นก่อนนำข้อมูลจริงเข้าระบบ</p>
+  </div></div>
+  <div class="agree">
+    <article class="card paper">
+      <h3>ข้อตกลง Pilot 1 หน้า</h3>
+      <dl>
+        <div><dt>รูปแบบ</dt><dd>Pilot ฟรี ไม่เกิน 60 ชม. หรือ 14 วันหลังข้อมูลครบ แล้วแต่อย่างไหนถึงก่อน หยุดนับวันระหว่างรอข้อมูลจากร้าน</dd></div>
+        <div><dt>ขอบเขต</dt><dd>1 ครัวกลาง 1 สาขา 5 วัตถุดิบ 1 สูตรผลิต 1 หน้าจอ</dd></div>
+        <div><dt>อาจารย์ให้</dt><dd>ไฟล์ ผู้ประสาน 1 คน ผลนับสต็อก และเวลาตรวจตัวเลข</dd></div>
+        <div><dt>ถือว่าผ่านเมื่อ</dt><dd>ตาม 1 ล็อตได้ครบทาง ตัวเลขตรงกับที่คำนวณมือทุกขั้น ส่งไฟล์ซ้ำแล้วยอดไม่เพิ่ม ข้อมูลขาดไม่แสดงเป็นศูนย์ และร้านอื่นเข้าถึงข้อมูลไม่ได้</dd></div>
+        <div><dt>ข้อมูลและสูตรร้าน</dt><dd>เป็นของอาจารย์ 100% ใช้ทำ Pilot นี้เท่านั้น ไม่ใช้ฝึกโมเดล ทำ Benchmark หรือทำเคสตัวอย่าง</dd></div>
+        <div><dt>โค้ด</dt><dd>โค้ดเดิมและสูตรทำเลเป็นของอาจารย์ โค้ดที่ทีมเราสร้างเป็นของทีมเรา ของที่คิดร่วมกันให้ตกลงแยก</dd></div>
+        <div><dt>ความลับ</dt><dd>ทั้งสองฝ่ายไม่เปิดเผยข้อมูลร้าน สูตร ราคาผู้ขาย และโค้ดของกันและกัน</dd></div>
+        <div><dt>ลบข้อมูล</dt><dd>ลบไฟล์ดิบ ฐานข้อมูล และสำเนาสำรองภายใน 30 วันหลังจบหรือเลิก พร้อมคืน CSV ถ้าขอ</dd></div>
+      </dl>
+      <p class="note" style="margin-top:18px">รอบนี้ยังไม่ผูกพันเรื่องสิทธิ์ใช้ระยะยาว ส่วนแบ่งรายได้ หุ้น หรือผลลัพธ์ของทำเล</p>
+    </article>
+    <div class="card files">
+      <h3>ไฟล์ที่ขอ 9 รายการ</h3>
+      <p class="muted small">เฉพาะครัวกลางกับ 1 สาขา ช่วง 21–27 ธ.ค. อันไหนไม่มีตอบว่า "ไม่มี" ได้เลย</p>
+      <h4>FoodStory</h4>
+      <ol><li>ยอดขายรายชั่วโมง</li><li>ยอดขายรายเมนู</li><li>รายละเอียดบิล มีเวลา เมนู และบิลยกเลิก</li><li>อีเมลรายงานอัตโนมัติฉบับจริง 1 ฉบับ พร้อมไฟล์แนบ</li></ol>
+      <h4>Food Market Hub</h4>
+      <ol start="5"><li>รายการ PO</li><li>รายการรับของ GR/DO</li><li>สต็อกหรือผลนับล่าสุด และอีเมลรายงานจริง 1 ฉบับ</li></ol>
+      <h4>ครัวกลาง</h4>
+      <ol start="8"><li>สูตรเมนูขายดี 5 จาน ใช้ชื่อแทนส่วนที่เป็นความลับได้</li><li>บันทึกผลิตและส่งสาขา เป็นรูปถ่ายก็ได้</li></ol>
+      <p class="note" style="margin:16px 0">ลบชื่อและเบอร์ลูกค้าหรือพนักงานออกก่อนส่ง และไม่ต้องส่งรหัสผ่าน</p>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/15FFiT077_5_AFV-Gdu2y0_KcaDUzLszRj-K5W6WOaF4/edit" target="_blank" rel="noopener">เปิด Google Sheet เพื่อกรอกและแก้ไข</a>
+    </div>
+  </div>
+  <div class="block card">
+    <h3><label for="line-text">ข้อความ LINE พร้อมส่ง</label></h3>
+<textarea id="line-text" readonly>
+สวัสดีครับอาจารย์ นัทนะครับ ขอบคุณสำหรับสายวันนี้มากครับ
+
+โจทย์แรกที่ผมจับได้คือ อยากเห็นว่าต้นทุนหายที่ขั้นไหน ตั้งแต่รับของ → ครัวกลาง → สาขา → ยอดขาย โดยอาจารย์ยังใช้ FoodStory กับ Food Market Hub เหมือนเดิมครับ
+
+ก่อนสรุปว่าทำอะไรได้แค่ไหน ผมขอดูไฟล์ตัวอย่างก่อนครับ เอาแค่ครัวกลางกับ 1 สาขา ช่วง 21–27 ธ.ค. เป็น Excel/CSV จากระบบได้เลย ไม่ต้องจัดใหม่ครับ
+
+FoodStory
+1) ยอดขายรายชั่วโมง
+2) ยอดขายรายเมนู
+3) รายละเอียดบิล (มีเวลา เมนู และบิลยกเลิก)
+4) อีเมลรายงานอัตโนมัติฉบับจริง 1 ฉบับ พร้อมไฟล์แนบ
+
+Food Market Hub
+5) รายการ PO
+6) รายการรับของ GR/DO
+7) สต็อกหรือผลนับล่าสุด + อีเมลรายงานจริง 1 ฉบับ
+
+ครัวกลาง
+8) สูตรเมนูขายดี 5 จาน (ใช้ชื่อแทนส่วนที่เป็นความลับได้)
+9) บันทึกผลิตและส่งสาขา เป็นรูปถ่ายก็ได้ครับ
+
+แล้วรบกวนขอ Requirement ที่อาจารย์อยากได้ เขียนเป็นข้อสั้น ๆ ได้เลย กับชื่อแพ็กเกจ Food Market Hub ที่ใช้อยู่ครับ
+
+อันไหนไม่มี บอกว่า "ไม่มี" ได้เลยครับ รบกวนลบชื่อ/เบอร์ลูกค้าและพนักงานออกก่อน และไม่ต้องส่งรหัสผ่านนะครับ ตัวเลขไหนไม่สะดวกให้เห็นตอนนี้ ปิดไว้ก่อนได้ รอบนี้ผมใช้ดูรูปแบบข้อมูลเท่านั้นครับ
+
+จากนั้นขอนัดคุย 20 นาที เรื่องขอบเขต Pilot ที่ผมเสนอ (1 ครัวกลาง 1 สาขา 5 วัตถุดิบ) กับสิทธิ์ในข้อมูลและสูตร ว่าใครเห็นได้ เก็บนานแค่ไหน และลบเมื่อไรครับ
+
+ดูไฟล์แล้วผมจะบอกตรง ๆ ว่าอะไรทำได้ อะไรยังขาด แล้วค่อยตกลงเวลาทำงานกันครับ อาจารย์สะดวกคุยวันไหนครับ
+</textarea>
+    <div class="row"><button type="button" class="btn primary" id="line-copy">คัดลอกข้อความ LINE</button><span id="line-status" role="status"></span></div>
+  </div>
+</section>
+</main>
+
+<div id="tooltip" role="tooltip" hidden></div>
+<dialog id="guide" aria-labelledby="guide-title"><div class="guide">
+  <header><h3 id="guide-title">คู่มือหน้านี้</h3><button type="button" class="btn" id="guide-close">ปิด</button></header>
+  <div id="guide-body"></div>
+</div></dialog>
+
+<script>
+// Classic script on purpose: it still runs when the module below is blocked (for example on file://).
+setTimeout(function () { if (!window.__opsReady) document.getElementById('boot').hidden = false; }, 2500);
+</script>
+
+<script type="module">
+import {
+  DEMO_DATASET as D, ENGINE_VERSION, INGEST_STAGES, LOCATION_DISCLAIMER, NA, TRACKED_COST_LABEL,
+  computeLocationScout, computeMenuEngineeringAndBundle, computeProductionBatch, computeSameHourPace,
+  convertThaiDate, parseAndNormalizeCsv, reconcileTrackedItem,
+} from './engine.js';
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (v, min = 0, max = 2) => (isNum(v)
+  ? v.toLocaleString('en-US', { minimumFractionDigits: min, maximumFractionDigits: max }).replace('-', '−') : NA);
+const baht = (v) => (isNum(v) ? `${fmt(v, 2, 2)} บาท` : NA);
+const UNITS = { kg: 'กก.' };
+const qty = (v, unit = 'kg') => (isNum(v) ? `${fmt(v, 0, 3)} ${esc(UNITS[unit] ?? unit)}` : NA);
+const pct = (v) => (isNum(v) ? `${fmt(v)}%` : NA);
+const signed = (v) => (isNum(v) ? `${v > 0 ? '+' : ''}${fmt(v)}%` : NA);
+const tip = (text) => `<button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="${esc(text)}">?</button>`;
+const ledger = (rows) => `<dl class="ledger">${rows.map(([k, v, sum]) => (
+  `<div${sum ? ' class="sum"' : ''}><dt>${k}</dt><dd>${v}</dd></div>`)).join('')}</dl>`;
+
+// blank -> null (missing, never 0) | invalid -> undefined | otherwise a number >= 0
+function readNum(input) {
+  const raw = input.value.trim();
+  const bad = input.validity.badInput || (raw !== '' && !(Number.isFinite(Number(raw)) && Number(raw) >= 0));
+  input.setAttribute('aria-invalid', String(bad));
+  if (bad) return undefined;
+  return raw === '' ? null : Number(raw);
+}
+
+$('demo-notice').textContent = D.notice;
+$('pilot-scope').textContent = `${D.kitchen.name} → ${D.branch.name} · 21–27 ธ.ค. 2569 · เลือกวัตถุดิบเพื่อดูครบ 4 ขั้น`;
+
+/* ---------- tab 1: reconciliation ---------- */
+const STATUS = {
+  ok: ['ok', 'อยู่ในช่วงคลาดเคลื่อน'],
+  check_portion: ['check', 'ควรตรวจปริมาณต่อจาน'],
+  unexplained_review: ['open', 'ยังอธิบายไม่ได้'],
+};
+const BATCH_OF = { SHRIMP: 'shrimp', SAUCE: 'sauce' };
+let items = structuredClone(D.trackedItems);
+let selected = items[0].itemId;
+
+const statusTag = (r) => {
+  const [cls, text] = r.dataComplete ? STATUS[r.status] : ['na', 'ข้อมูลไม่ครบ'];
+  return `<span class="tag ${cls}">${text}</span>`;
+};
+
+function renderRecon() {
+  const results = items.map((spec) => ({ spec, r: reconcileTrackedItem(spec) }));
+  $('recon-body').innerHTML = results.map(({ spec, r }) => {
+    const q = r.quantities;
+    const u = spec.unit;
+    return `<tr data-id="${esc(spec.itemId)}" class="${spec.itemId === selected ? 'on' : ''}">
+      <td class="wide"><button type="button" class="pick" aria-controls="trace" aria-pressed="${spec.itemId === selected}">${esc(spec.name)}<span>${esc(spec.lotNo)}</span></button></td>
+      <td class="r" data-l="ส่งถึงสาขา">${qty(spec.transfer.receivedQty, u)}</td>
+      <td class="r" data-l="ใช้จริง">${qty(q?.actualUsage, u)}</td>
+      <td class="r" data-l="ตามสูตร">${qty(q?.theoreticalUsage, u)}</td>
+      <td class="r" data-l="ตักเกินสูตร">${qty(q?.overPortion, u)}</td>
+      <td class="r" data-l="ส่วนที่เหลือ">${qty(q?.unexplained, u)}${q ? ` <span class="small muted">±${fmt(q.uncertainty, 0, 3)}</span>` : ''}</td>
+      <td class="r" data-l="คิดเป็นเงิน">${baht(r.impactThb?.unexplained)}</td>
+      <td class="wide">${statusTag(r)}</td></tr>`;
+  }).join('');
+
+  const complete = results.every(({ r }) => r.dataComplete);
+  const total = (key) => (complete ? results.reduce((sum, { r }) => sum + r.impactThb[key], 0) : null);
+  $('k-actual').textContent = baht(total('trackedUsageCost'));
+  $('k-theory').textContent = baht(total('theoreticalCost'));
+  $('k-review').textContent = `${results.filter(({ r }) => r.status !== 'ok').length} จาก ${results.length}`;
+}
+
+function gapLine(stage, unit, note = '') {
+  if (!stage) return '<p class="gap">N/A ข้อมูลไม่ครบ</p>';
+  return `<p class="gap ${stage.withinUncertainty ? 'ok' : ''}">${stage.withinUncertainty ? 'อยู่ในช่วงคลาดเคลื่อน' : 'ยังอธิบายไม่ได้'}
+    <span>ส่วนต่าง ${qty(stage.gapQty, unit)} ช่วงคลาดเคลื่อน ±${qty(stage.uncertaintyQty, unit)}${note}</span></p>`;
+}
+
+function renderBatch(id) {
+  const source = D.productionBatches[BATCH_OF[id]];
+  if (!source) return '<p class="note" style="margin-top:24px">รายการนี้ส่งผ่านครัวกลางโดยไม่แปรรูป จึงไม่มี Yield หรือต้นทุนผลิตให้คำนวณ</p>';
+  const b = computeProductionBatch(source);
+  const unit = b.outputs[0].unit;
+  const std = b.costViews.standard;
+  const naive = b.totalOutputQty * source.inputs.length;
+  return `<div class="batch">
+    <div>
+      <h4>ล็อตผลิต ${esc(b.batchId)}</h4>
+      <table><thead><tr><th scope="col">วัตถุดิบเข้า</th><th scope="col" class="r">ปริมาณ</th><th scope="col" class="r">ต้นทุน</th></tr></thead><tbody>
+        ${source.inputs.map((i) => `<tr><td>${esc(i.name)}</td><td class="r">${qty(i.qty, i.unit)}</td><td class="r">${baht(i.costThb)}</td></tr>`).join('')}
+        <tr><td><b>ผลผลิต ${esc(b.outputs[0].name)}</b></td><td class="r"><b>${qty(b.totalOutputQty, unit)}</b></td><td class="r"><b>${baht(b.totalOutputCost)}</b></td></tr>
+      </tbody></table>
+      ${source.inputs.length > 1 ? `<p class="note" style="margin-top:10px">ใช้วัตถุดิบ ${source.inputs.length} ตัว แต่ผลผลิตนับครั้งเดียว ได้ ${qty(b.totalOutputQty, unit)} ไม่ใช่ ${qty(naive, unit)}</p>` : ''}
+      <p class="small muted" style="margin-top:8px">${source.losses.map((l) => `${esc(l.reason)} ${qty(l.qty, unit)}`).join(', ')}</p>
+    </div>
+    <div>
+      <div class="yield">
+        <div><span class="small muted">ได้จริงจากน้ำหนักเข้า (Physical Yield)${tip('น้ำหนักผลผลิต หารน้ำหนักวัตถุดิบเข้า บอกว่าหายไปเท่าไรระหว่างแปรรูป')}</span><div class="num-lg">${pct(b.physicalYieldPct)}</div></div>
+        <div><span class="small muted">เทียบเป้าที่ตั้งไว้ (Target Achievement)${tip('น้ำหนักผลผลิต หารน้ำหนักเป้าหมาย เป็นคนละค่ากับ Physical Yield ห้ามใช้แทนกัน')}</span><div class="num-lg">${pct(b.targetAchievementPct)}</div></div>
+      </div>
+      <table><thead><tr><th scope="col">มุมมองต้นทุน เลือกใช้ทีละแบบ</th><th scope="col" class="r">รวม</th></tr></thead><tbody>
+        <tr><td><b>ต้นทุนจริง</b><br><span class="small muted">${fmt(b.totalOutputQty, 0, 3)} × ${fmt(b.actualUnitCostThb, 2, 2)} รวมน้ำหนักที่หายแล้ว</span></td><td class="r">${baht(b.costViews.actual.totalThb)}</td></tr>
+        ${std ? `<tr><td><b>ต้นทุนมาตรฐาน</b><br><span class="small muted">${fmt(b.totalOutputQty, 0, 3)} × ${fmt(b.standardUnitCostThb, 2, 2)} + ผลต่าง Yield ${fmt(std.yieldVarianceThb, 2, 2)}</span></td><td class="r">${baht(std.totalThb)}</td></tr>` : ''}
+        ${b.yieldVarianceThb > 0 ? `<tr class="ban"><td><b>ห้ามบวกข้ามแบบ</b><br><span class="small">ต้นทุนจริง + ผลต่าง Yield จะนับน้ำหนักที่หายซ้ำ</span></td><td class="r"><s>${baht(b.costViews.actual.totalThb + b.yieldVarianceThb)}</s></td></tr>` : ''}
+      </tbody></table>
+      <p class="gap ${b.costBalanced ? 'ok' : ''}">${b.costBalanced ? 'ต้นทุนเข้าเท่ากับต้นทุนออก' : 'ต้นทุนเข้ากับออกไม่เท่ากัน'}<span>ต่างกัน ${baht(b.costDifferenceThb)}</span></p>
+    </div></div>`;
+}
+
+function renderTrace() {
+  const spec = items.find((i) => i.itemId === selected);
+  const r = reconcileTrackedItem(spec);
+  const { receipt: g, kitchen: k, transfer: t, branch: b, unit: u } = spec;
+  const q = r.quantities;
+  const [s1, s2, s3, s4] = r.stages ?? [];
+  const made = g.acceptedQty === 0 && k.processOutputQty > 0;
+  const batch = BATCH_OF[spec.itemId] ? computeProductionBatch(D.productionBatches[BATCH_OF[spec.itemId]]) : null;
+
+  $('trace-title').innerHTML = `<h3>${esc(spec.name)} <span class="small muted">ล็อต ${esc(spec.lotNo)}</span></h3>
+    <p style="margin:6px 0">${statusTag(r)}</p><p class="muted">${esc(r.message)}</p>`;
+  $('trace-body').innerHTML = `<ol class="steps">
+    <li data-n="1"><h4>รับของ (GR)</h4>${made
+    ? `<p class="muted" style="margin-top:8px">ของรายการนี้ผลิตในครัวกลางจากวัตถุดิบ ${D.productionBatches[BATCH_OF[spec.itemId]].inputs.length} ตัว จึงไม่มีใบรับจากผู้ขายโดยตรง</p>`
+    : ledger([['ผู้ขายส่งมา', qty(g.deliveredQty, u)], ['ตีกลับ', qty(g.rejectedQty, u)], ['รับเข้า', qty(g.acceptedQty, u), 1]]) + gapLine(s1, u)}</li>
+    <li data-n="2"><h4>ครัวกลาง</h4>${ledger([
+    ['ต้นงวด', qty(k.openingQty, u)],
+    ...(k.processInputQty > 0 ? [['เบิกแปรรูป', qty(k.processInputQty, u)]] : []),
+    ...(k.processOutputQty > 0 ? [['ผลิตได้', qty(k.processOutputQty, u)]] : []),
+    ...(batch ? [['Physical Yield', pct(batch.physicalYieldPct)], ['เทียบเป้า', pct(batch.targetAchievementPct)]] : []),
+    ['ส่งสาขา', qty(k.shippedQty, u)], ['ควรเหลือ', qty(q?.kitchenExpectedClosing, u)], ['นับได้', qty(k.closingQty, u), 1],
+  ])}${gapLine(s2, u)}</li>
+    <li data-n="3"><h4>สาขา</h4>${ledger([
+    ['ครัวกลางส่ง', qty(k.shippedQty, u)], ['สาขารับ', qty(t.receivedQty, u)], ['ส่งคืน', qty(t.returnedQty, u)],
+    ['ต้นงวดสาขา', qty(b.openingQty, u)], ['นับปลายงวด', qty(b.closingQty, u)], ['ใช้จริง', qty(q?.actualUsage, u), 1],
+  ])}${gapLine(s3, u, ' ระหว่างขนส่ง')}</li>
+    <li data-n="4"><h4>ยอดขาย</h4>${ledger([
+    ...spec.usage.map((l) => [`${esc(l.menu)} ${fmt(l.preparedQty)} จาน × ${fmt(l.standardQtyPerPortion, 0, 3)}`, qty(l.preparedQty * l.standardQtyPerPortion, u)]),
+    ['ควรใช้ตามสูตร', qty(q?.theoreticalUsage, u), 1], ['ของเสียที่จดไว้', qty(b.recordedWasteQty, u)],
+    ['อาหารพนักงาน', qty(b.staffMealQty, u)], ['ตักเกินจากผลสุ่มชั่ง', qty(q?.overPortion, u)],
+    ['ส่วนที่เหลือ', `${qty(q?.unexplained, u)}<br>${baht(r.impactThb?.unexplained)}`, 1],
+  ])}${gapLine(s4, u)}</li></ol>${renderBatch(spec.itemId)}`;
+}
+
+function fillWhatIf() {
+  const spec = items.find((i) => i.itemId === selected);
+  for (const [id, value] of [['w-received', spec.transfer.receivedQty], ['w-closing', spec.branch.closingQty]]) {
+    $(id).value = value ?? '';
+    $(id).setAttribute('aria-invalid', 'false');
+  }
+}
+function selectItem(id) {
+  selected = id;
+  for (const row of $('recon-body').rows) {
+    row.classList.toggle('on', row.dataset.id === id);
+    row.querySelector('.pick').setAttribute('aria-pressed', String(row.dataset.id === id));
+  }
+  fillWhatIf();
+  renderTrace();
+}
+$('recon-body').addEventListener('click', (event) => {
+  const row = event.target.closest('tr');
+  if (!row) return;
+  selectItem(row.dataset.id);
+  $('trace').scrollIntoView({ block: 'start' });
+});
+$('whatif').addEventListener('submit', (event) => event.preventDefault());
+$('whatif').addEventListener('input', () => {
+  const received = readNum($('w-received'));
+  const closing = readNum($('w-closing'));
+  if (received === undefined || closing === undefined) return;
+  const spec = items.find((i) => i.itemId === selected);
+  spec.transfer.receivedQty = received;
+  spec.branch.closingQty = closing;
+  renderRecon();
+  renderTrace();
+});
+$('w-reset').addEventListener('click', () => {
+  const original = D.trackedItems.find((i) => i.itemId === selected);
+  items = items.map((i) => (i.itemId === selected ? structuredClone(original) : i));
+  fillWhatIf();
+  renderRecon();
+  renderTrace();
+});
+
+/* ---------- tab 1: CSV ---------- */
+const csvBytes = new TextEncoder().encode(D.csv.text);
+const csvLines = D.csv.text.split('\r\n');
+const baseline = parseAndNormalizeCsv(csvBytes, D.csv.options);
+const published = { sha: [], semantic: [] };
+const utf8 = (lines) => new TextEncoder().encode(lines.join('\n'));
+const SAMPLES = {
+  valid: { name: 'ไฟล์ปกติ.csv', bytes: csvBytes },
+  // Drop one byte from the first Thai character, as a damaged transfer would.
+  encoding: { name: 'ภาษาไทยเสียหาย.csv', bytes: csvBytes.filter((_, i) => i !== 2) },
+  duplicate: { name: 'ไฟล์เดิมส่งซ้ำ.csv', bytes: csvBytes, known: true },
+  semantic: {
+    name: 'ข้อมูลเดิม-สลับแถว-ใช้-คศ.csv',
+    known: true,
+    bytes: utf8([csvLines[0], '27/12/2026,SMK,B001,1,ผัดไทยธรรมดา,10,1000', '26/12/2026,SMK,B001,2,หอยทอด,1,120', '26/12/2026,SMK,B001,1,ผัดไทยกุ้งสด,2,240']),
+  },
+  gap: { name: 'ขาดวันที่-27.csv', bytes: utf8(csvLines.filter((line) => !line.startsWith('27/12'))) },
+};
+const STAGE_STATUS = { passed: 'ผ่าน', failed: 'หยุด', pending: 'รอ', skipped: 'ข้าม' };
+const CSV_STATUS = {
+  ready_to_publish: ['ok', 'ผ่านครบ พร้อมเผยแพร่'], duplicate: ['open', 'ข้อมูลซ้ำ ยอดไม่เพิ่ม'],
+  quarantined: ['check', 'พักไฟล์ไว้ ยังไม่นำเข้า'], awaiting_reconciliation: ['na', 'รอหลักฐานตรวจยอด'],
+};
+
+function showCsv(name, r, done = false) {
+  const [cls, label] = done ? ['ok', 'เผยแพร่แล้ว (จำลอง)'] : CSV_STATUS[r.status];
+  const dateColumn = D.csv.options.dateColumns[0];
+  const totals = r.computedTotals;
+  $('csv-result').innerHTML = `
+    <div class="row"><h4>${esc(name)}</h4><span class="tag ${cls}">${label}</span></div>
+    ${r.quarantined ? `<p class="note stop" style="margin-top:12px">หยุดที่ขั้น ${esc(r.quarantined.stage)}: ${esc(r.quarantined.reason)}</p>` : ''}
+    <ol class="pipe">${INGEST_STAGES.map((stage) => {
+    const step = r.trace.find((entry) => entry.stage === stage);
+    const publishedNow = done && stage === 'Atomic Publish';
+    const status = publishedNow ? 'passed' : step.status;
+    const detail = publishedNow ? `บันทึกในหน้านี้ ${r.rowCount} แถว` : stage === 'Raw' && r.sha256 ? 'เก็บลายนิ้วมือไฟล์แล้ว' : step.detail;
+    return `<li class="${status}"><b>${stage}</b><em>${STAGE_STATUS[status]}</em><div class="why">${esc(detail ?? '')}</div></li>`;
+  }).join('')}</ol>
+    <dl class="hashes">
+      <div><dt>SHA-256${tip('ลายนิ้วมือของไฟล์ทุกไบต์ ใช้จับไฟล์เดิมที่ส่งซ้ำ')}</dt><dd>${esc(r.sha256 ?? NA)}</dd></div>
+      <div><dt>Semantic Hash${tip('ลายนิ้วมือของข้อมูลข้างใน ไม่สนลำดับแถว รูปแบบตัวเลข หรือ พ.ศ./ค.ศ. ใช้จับข้อมูลเดิมที่มาในไฟล์ใหม่')}</dt><dd>${esc(r.semanticHash ?? 'ยังไม่ถึงขั้นคำนวณ')}</dd></div>
+    </dl>
+    ${r.rows.length ? `<div class="scroll"><table><thead><tr><th scope="col">วันที่ในไฟล์ → ที่เก็บ</th><th scope="col">บิล</th><th scope="col">เมนู</th><th scope="col" class="r">จำนวน</th><th scope="col" class="r">ยอดสุทธิ</th></tr></thead><tbody>
+      ${r.rows.slice(0, 20).map((row) => `<tr><td><span class="era">${esc(row.originalDate)} → ${esc(row[dateColumn])}</span></td><td>${esc(row['เลขที่บิล'])}</td><td>${esc(row['เมนู'])}</td><td class="r">${fmt(row['จำนวน'])}</td><td class="r">${fmt(row['ยอดสุทธิ'], 2, 2)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="small muted" style="margin-top:8px">รวม ${fmt(totals.rowCount)} แถว ${fmt(totals.billCount)} บิล ${baht(totals.sums['ยอดสุทธิ'])}${r.rows.length > 20 ? ' แสดง 20 แถวแรก' : ''}</p>` : '<p class="muted">ไม่มีแถวใดถูกนำเข้าจากไฟล์นี้</p>'}
+    ${r.publishable && !done ? '<p style="margin-top:14px"><button type="button" class="btn primary" id="csv-publish">เผยแพร่ทั้งชุด (จำลอง)</button></p>' : ''}
+    ${published.sha.length ? '<p style="margin-top:14px"><button type="button" class="btn" id="csv-clear">ล้างประวัติที่เผยแพร่</button></p>' : ''}`;
+  $('csv-publish')?.addEventListener('click', () => {
+    published.sha.push(r.sha256);
+    published.semantic.push(r.semanticHash);
+    showCsv(name, r, true);
+  });
+  $('csv-clear')?.addEventListener('click', () => {
+    published.sha = [];
+    published.semantic = [];
+    runSample('valid');
+  });
+}
+function runCsv({ name, bytes, known = false }) {
+  const result = parseAndNormalizeCsv(bytes, {
+    ...D.csv.options, receivedAt: new Date().toISOString(),
+    knownSha256: known ? [...published.sha, baseline.sha256] : published.sha,
+    knownSemanticHashes: known ? [...published.semantic, baseline.semanticHash] : published.semantic,
+  });
+  showCsv(name, result);
+}
+function markSample(key) {
+  for (const button of $('samples').children) button.setAttribute('aria-pressed', String(button.dataset.s === key));
+}
+function runSample(key) { markSample(key); runCsv(SAMPLES[key]); }
+async function runFile(file) {
+  if (!file) return;
+  markSample(null);
+  try {
+    runCsv({ name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
+  } catch (error) {
+    $('csv-result').innerHTML = `<p class="note stop">เปิดไฟล์ไม่ได้: ${esc(error.message)}</p>`;
+  }
+}
+$('samples').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-s]');
+  if (button) runSample(button.dataset.s);
+});
+$('file').addEventListener('change', (event) => { runFile(event.target.files[0]); event.target.value = ''; });
+for (const type of ['dragenter', 'dragover', 'dragleave', 'drop']) {
+  $('drop').addEventListener(type, (event) => {
+    event.preventDefault();
+    $('drop').classList.toggle('over', type === 'dragenter' || type === 'dragover');
+    if (type === 'drop') runFile(event.dataTransfer.files[0]);
+  });
+}
+$('csv-download').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([csvBytes], { type: 'text/csv' }));
+  Object.assign(document.createElement('a'), { href: url, download: 'naithongdee-demo-bill-lines.csv' }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+const DATE_REASON = {
+  invalid_time: 'เวลาไม่ถูกต้อง', year_only: 'มีแค่ปี', format_mismatch: 'รูปแบบไม่ตรงกับ วัน/เดือน/ปี',
+  two_digit_year: 'ปีมีแค่ 2 หลัก ไม่รู้ว่าเป็น พ.ศ. หรือ ค.ศ.', unrecognized_date: 'อ่านเป็นวันที่ไม่ได้',
+  year_out_of_range: 'ปีอยู่นอกช่วงที่รองรับ', invalid_calendar_date: 'ไม่มีวันนี้ในปฏิทิน',
+};
+function renderDate() {
+  const d = convertThaiDate($('date-in').value, { dateFormat: D.csv.options.dateFormat });
+  $('date-out').innerHTML = d.ok
+    ? `<span class="era">${esc(d.originalDate)} → ${esc(d.isoDate)}</span><br><span class="small muted">${d.era === 'BE' ? 'พบเป็น พ.ศ. จึงลบ 543 ครั้งเดียว' : 'เป็น ค.ศ. อยู่แล้ว จึงไม่ลบซ้ำ'} และเก็บค่าต้นฉบับไว้</span>`
+    : `ไม่แปลงให้: ${esc(DATE_REASON[d.reason] ?? d.reason)}`;
+}
+$('date-in').addEventListener('input', renderDate);
+
+/* ---------- tab 2: pace ---------- */
+const PACE_DATE = D.pace.today.date;
+const YESTERDAY = '2026-12-28';
+const hourly = (values, factor = 1) => Object.fromEntries(values.map((v, i) => [10 + i, v * factor]));
+const NORMAL_DAY = [2700, 5300, 8000, 5500, 2500, 2000, 2500, 5000, 7000, 6500, 3000];
+const exampleDay = (date, hours) => ({ date, dayType: 'normal', openHour: 10, closeHour: 21, hourly: hours });
+const PACE_SETS = {
+  // Illustration from the proposal: yesterday 15,000 by 13:00 and 50,000 all day; normal days average 16,000 by 13:00.
+  example: {
+    cutoff: 13, sales: 18000,
+    history: [
+      exampleDay(YESTERDAY, hourly([2500, 5000, 7500, 5500, 2500, 2000, 2500, 5500, 7500, 6500, 3000])),
+      ...[['2026-12-22', 0.96], ['2026-12-15', 1.04], ['2026-12-08', 0.98], ['2026-12-01', 1.02]]
+        .map(([date, factor]) => exampleDay(date, hourly(NORMAL_DAY, factor))),
+    ],
+  },
+  engine: {
+    cutoff: D.pace.cutoffHour, history: D.pace.historyDays,
+    sales: Object.values(D.pace.today.hourly).reduce((a, b) => a + b, 0),
+  },
+};
+const PACE_OPEN = D.pace.today.openHour;
+const PACE_CLOSE = 21;
+const clock = (h) => `${String(h).padStart(2, '0')}:00`;
+$('p-hour').innerHTML = Array.from({ length: PACE_CLOSE - PACE_OPEN }, (_, i) => PACE_OPEN + 1 + i)
+  .map((h) => `<option value="${h}">${clock(h)} น.</option>`).join('');
+
+// The staff form gives one running total, so spread it over the open hours. The engine only uses the sum.
+function todayFrom(sales, cutoff) {
+  const count = cutoff - PACE_OPEN;
+  const hours = sales === null ? {} : Object.fromEntries(Array.from({ length: count }, (_, i) => [PACE_OPEN + i, sales / count]));
+  return { date: PACE_DATE, openHour: PACE_OPEN, hourly: hours };
+}
+const PACE_REASON = {
+  today_coverage_incomplete: 'ยังไม่ได้กรอกยอดของวันนี้', yesterday_missing: 'ไม่มีข้อมูลเมื่อวาน',
+  yesterday_coverage_incomplete_to_cutoff: 'ข้อมูลเมื่อวานขาดบางชั่วโมง จึงไม่เทียบกับเมื่อวาน',
+  baseline_below_3_days: 'มีวันปกติไม่ถึง 3 วัน จึงยังไม่คาดการณ์',
+};
+const DAY_REASON = {
+  day_type_holiday: 'วันหยุด', day_type_unknown: 'ไม่รู้สถานะวัน',
+  coverage_incomplete_to_cutoff: 'ข้อมูลขาด', coverage_incomplete_full_day: 'ข้อมูลขาด',
+};
+const thaiDay = (iso) => `${Number(iso.slice(8))}/${Number(iso.slice(5, 7))}`;
+
+function renderPace() {
+  const sales = readNum($('p-sales'));
+  if (sales === undefined) return;
+  const cutoff = Number($('p-hour').value);
+  const history = structuredClone(PACE_SETS[$('p-set').value].history);
+  if ($('p-gap').checked) delete history.find((day) => day.date === YESTERDAY).hourly[11];
+  const r = computeSameHourPace(todayFrom(sales, cutoff), cutoff, history);
+  const tone = (v) => (!isNum(v) || v === 0 ? 'flat' : v < 0 ? 'down' : '');
+
+  $('pace-out').innerHTML = `
+    <div class="bad"><span class="small">เทียบยอดเมื่อวานทั้งวัน${tip('แบบที่รายงาน FoodStory อาจทำให้เข้าใจผิด เพราะเอายอดที่ยังไม่จบวันไปเทียบกับยอดเต็มวัน')}</span><div class="num-lg">${signed(r.foodStoryMisleadingPct)}</div><span class="small muted">ยอดบางส่วนของวันเทียบกับยอดเต็มวัน อ่านแล้วเข้าใจผิด</span></div>
+    <div class="good">
+      <div><span class="small">เทียบเมื่อวานเวลาเดียวกัน</span><div class="num-lg ${tone(r.vsYesterdayPct)}">${signed(r.vsYesterdayPct)}</div></div>
+      <div><span class="small">เทียบวันปกติ 4 สัปดาห์${tip('ใช้วันเดียวกันของสัปดาห์ก่อน ถ้ามีไม่ถึง 3 วันจึงใช้วันปกติทั้งหมด วันหยุดและวันที่ไม่รู้สถานะไม่ถูกนำมาเป็นฐาน')}</span><div class="num-lg ${tone(r.vs4WeekPct)}">${signed(r.vs4WeekPct)}</div></div>
+      <div><span class="small">คาดยอดสิ้นวัน${tip('ยอดถึงตอนนี้ หารด้วยสัดส่วนที่วันปกติขายได้ถึงเวลาเดียวกัน เป็นค่าประมาณ ไม่ใช่คำรับรอง')}</span><div class="num-lg flat">${isNum(r.forecastFullDay) ? `${fmt(r.forecastFullDay, 0, 0)} <small>บาท</small>` : NA}</div></div>
+    </div>`;
+  const parts = [];
+  if (isNum(r.baselineAverage)) {
+    parts.push(`ฐานคือ ${r.baselineMethod === 'same_weekday_4_weeks' ? 'วันเดียวกันของสัปดาห์' : 'วันปกติทั้งหมด'} ${r.baselineDayCount} วัน เฉลี่ย ${fmt(r.baselineAverage, 0, 0)} บาทถึง ${clock(cutoff)} น.`);
+  }
+  if (r.excludedDays.length) {
+    parts.push(`ไม่นำมาเป็นฐาน: ${r.excludedDays.map((d) => `${thaiDay(d.date)} (${DAY_REASON[d.reason] ?? d.reason})`).join(', ')}`);
+  }
+  parts.push(...r.reasons.map((reason) => PACE_REASON[reason] ?? reason));
+  $('pace-note').textContent = parts.join(' · ');
+  drawPace(history, cutoff, sales, r);
+}
+
+function drawPace(history, cutoff, sales, r) {
+  const box = $('pace-chart');
+  const W = Math.max(270, box.clientWidth || 600);
+  const [H, left, right, top, bottom] = [260, 54, 12, 12, 28];
+  const yesterday = [[PACE_OPEN, 0]];
+  const past = history.find((day) => day.date === YESTERDAY);
+  for (let h = PACE_OPEN; h < PACE_CLOSE && isNum(past.hourly[h]); h += 1) yesterday.push([h + 1, yesterday.at(-1)[1] + past.hourly[h]]);
+  const normal = [[PACE_OPEN, 0]];
+  for (let h = PACE_OPEN + 1; h <= PACE_CLOSE; h += 1) {
+    const average = computeSameHourPace(todayFrom(1000, h), h, history).baselineAverage;
+    if (isNum(average)) normal.push([h, average]);
+  }
+  const forecast = isNum(r.forecastFullDay) ? r.forecastFullDay : 0;
+  const peak = Math.max(10000, sales ?? 0, forecast, yesterday.at(-1)[1], normal.at(-1)[1]) * 1.06;
+  const step = 5000 * Math.max(1, Math.ceil(peak / 20000));
+  const x = (h) => left + ((h - PACE_OPEN) / (PACE_CLOSE - PACE_OPEN)) * (W - left - right);
+  const y = (v) => H - bottom - (v / peak) * (H - top - bottom);
+  const path = (points) => points.map(([h, v], i) => `${i ? 'L' : 'M'}${x(h).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  const grid = [];
+  for (let v = 0; v <= peak; v += step) {
+    grid.push(`<line x1="${left}" x2="${W - right}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8F0"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`);
+  }
+  const labels = [];
+  for (let h = PACE_OPEN; h <= PACE_CLOSE; h += W < 480 ? 3 : 1) labels.push(`<text x="${x(h)}" y="${H - 7}" text-anchor="middle">${h}</text>`);
+  const today = sales === null ? '' : `
+    <path d="${path([[PACE_OPEN, 0], [cutoff, sales]])}" fill="none" stroke="#C2410C" stroke-width="3"/>
+    ${forecast ? `<path d="${path([[cutoff, sales], [PACE_CLOSE, forecast]])}" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="5 5"/>` : ''}
+    <circle cx="${x(cutoff)}" cy="${y(sales)}" r="6" fill="#C2410C" stroke="#fff" stroke-width="2"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="กราฟยอดขายสะสมรายชั่วโมง วันนี้เทียบเมื่อวานและค่าเฉลี่ยวันปกติ" font-family="Sarabun,sans-serif" font-size="13" fill="#526074">
+    ${grid.join('')}${labels.join('')}
+    <line x1="${x(cutoff)}" x2="${x(cutoff)}" y1="${top}" y2="${H - bottom}" stroke="#CBD5E1"/>
+    <path d="${path(yesterday)}" fill="none" stroke="#94A3B8" stroke-width="2"/>
+    <path d="${path(normal)}" fill="none" stroke="#1E293B" stroke-width="2"/>${today}</svg>`;
+}
+function loadPaceSet() {
+  const set = PACE_SETS[$('p-set').value];
+  $('p-hour').value = String(set.cutoff);
+  $('p-sales').value = set.sales;
+  $('p-range').value = set.sales;
+  renderPace();
+}
+$('pace-form').addEventListener('submit', (event) => event.preventDefault());
+$('pace-form').addEventListener('input', (event) => {
+  if (event.target.id === 'p-set') { loadPaceSet(); return; }
+  if (event.target.id === 'p-range') $('p-sales').value = event.target.value;
+  if (event.target.id === 'p-sales') $('p-range').value = event.target.value || 0;
+  renderPace();
+});
+
+/* ---------- tab 2: menu + bundle ---------- */
+const QUADS = [
+  ['Plowhorse', 'ขายดี กำไรบาง', 'ลองปรับราคาหรือลดต้นทุน'],
+  ['Star', 'ขายดี กำไรดี', 'รักษาคุณภาพและวางให้เห็นง่าย'],
+  ['Dog', 'ขายน้อย กำไรน้อย', 'ทบทวนว่าควรเก็บไว้ไหม'],
+  ['Puzzle', 'กำไรดี แต่ขายน้อย', 'ลองให้พนักงานแนะนำ'],
+];
+$('menu-body').innerHTML = D.menuItems.map((item, i) => `<tr>
+  <td class="wide"><b>${esc(item.name)}</b></td>
+  ${[['qtySold', 'ขายได้'], ['priceThb', 'ราคา'], ['costThb', 'ต้นทุน']].map(([key, label]) => (
+    `<td class="r" data-l="${label}"><input type="number" min="0" step="1" inputmode="decimal" data-i="${i}" data-k="${key}" value="${item[key]}" aria-label="${label} ${esc(item.name)}"></td>`)).join('')}
+  <td class="r" data-l="เหลือต่อจาน" id="m-cm-${i}"></td><td class="r" data-l="สัดส่วนขาย" id="m-sh-${i}"></td><td data-l="กลุ่ม" id="m-q-${i}"></td></tr>`).join('');
+const QUAD_CLASS = { Star: 'ok', Plowhorse: 'check', Puzzle: 'open', Dog: 'na' };
+
+function renderMenu() {
+  const menu = structuredClone(D.menuItems);
+  for (const input of $('menu-body').querySelectorAll('input')) menu[input.dataset.i][input.dataset.k] = readNum(input) ?? null;
+  const group = computeMenuEngineeringAndBundle(menu).menuGroups[0];
+  const ok = group.status === 'ok';
+  menu.forEach((_, i) => {
+    const row = group.items[i];
+    $(`m-cm-${i}`).textContent = ok ? baht(row.cmThb) : NA;
+    $(`m-sh-${i}`).textContent = ok ? pct(row.sharePct) : NA;
+    $(`m-q-${i}`).innerHTML = `<span class="tag ${ok ? QUAD_CLASS[row.quadrant] : 'na'}">${ok ? row.quadrant : NA}</span>`;
+  });
+  $('quad').innerHTML = QUADS.map(([key, title, advice]) => {
+    const names = group.items.filter((row) => row.quadrant === key).map((row) => esc(row.name));
+    return `<div class="${key}"><b>${key}</b> <span class="muted">${title}</span><strong>${names.join('<br>') || '–'}</strong>${names.length ? advice : ''}</div>`;
+  }).join('');
+  $('menu-note').textContent = ok
+    ? `เส้นแบ่ง: สัดส่วนขาย ${pct(group.popularityThresholdPct)} และเหลือ ${baht(group.weightedAverageCmThb)} ต่อจาน`
+    : group.reason === 'no_sales' ? 'ยังไม่มียอดขาย จึงไม่จัดกลุ่ม' : `ข้อมูลไม่ครบ จึงไม่จัดกลุ่ม: ${group.incompleteItems.join(', ')}`;
+}
+$('menu-body').addEventListener('input', renderMenu);
+
+const bundleTotal = D.bundle.components.reduce((sum, c) => sum + c.priceThb, 0);
+$('bundle-parts').innerHTML = `<h4>${esc(D.bundle.name)}</h4>${ledger([
+  ...D.bundle.components.map((c) => [`${esc(c.name)} <span class="small">ต้นทุน ${fmt(c.costThb)}</span>`, baht(c.priceThb)]),
+  ['ซื้อแยกครบทุกอย่าง', baht(bundleTotal), 1]])}`;
+$('b-price').value = D.bundle.bundlePriceThb;
+$('b-from').value = D.bundle.upgradeFromCmThb;
+$('b-share').value = D.bundle.expectedUpgradeSharePct;
+const VERDICT = {
+  profit_safe: ['ok', 'กำไรไม่ลดตามที่คาดไว้'], loses_profit: ['check', 'กำไรลดลงตามที่คาดไว้'],
+  not_profitable: ['check', 'ราคานี้ไม่มีจุดคุ้ม'], needs_test: ['na', 'ต้องทดลองก่อน'],
+};
+function renderBundle() {
+  const price = readNum($('b-price'));
+  const from = readNum($('b-from'));
+  if (price == null || from == null) {
+    $('bundle-out').innerHTML = '<p class="note">กรอกราคาเซตและกำไรของบิลเดิมให้ครบก่อน จึงจะคำนวณได้</p>';
+    return;
+  }
+  const share = Number($('b-share').value);
+  const { bundle: b } = computeMenuEngineeringAndBundle([], {
+    ...D.bundle, bundlePriceThb: price, upgradeFromCmThb: from, expectedUpgradeSharePct: share,
+  });
+  const [cls, text] = VERDICT[b.verdict];
+  $('bundle-out').innerHTML = `
+    <span class="muted">ต้องมีคนอัปเกรดอย่างน้อย${tip('สัดส่วนต่ำสุดของคนซื้อเซตที่เคยซื้อบิลเล็กกว่า ถ้าต่ำกว่านี้ส่วนลดที่ให้คนซื้อครบอยู่แล้วจะกินกำไรที่ได้เพิ่ม')}</span>
+    <div class="num-lg" style="font-size:2.7rem">${pct(b.minUpgradeSharePct)}</div>
+    <p>ของคนที่ซื้อเซต จึงจะไม่เสียกำไร</p>
+    ${b.feasible ? `<div class="even" role="img" aria-label="จุดคุ้ม ${pct(b.minUpgradeSharePct)} คาดไว้ ${share}%"><div class="lose" style="width:${b.minUpgradeSharePct}%"></div><div class="me" style="left:${share}%"></div></div>
+    <div class="axis"><span>กำไรลด</span><span>กำไรเพิ่ม</span></div>` : ''}
+    ${ledger([
+    ['กำไรของเซต 1 ชุด', baht(b.bundleCmThb)], ['กำไรถ้าซื้อแยกครบ', baht(b.separateCmThb)],
+    ['คนอัปเกรด ได้กำไรเพิ่มต่อบิล', baht(b.gainPerUpgradeThb)], ['คนที่เคยซื้อครบ เสียกำไรต่อบิล', baht(b.lossPerCannibalizedThb)],
+    [`ถ้าคนอัปเกรด ${share}% กำไรเปลี่ยนต่อเซต`, baht(b.expectedProfitChangePerBundleThb), 1],
+  ])}<p style="margin-top:14px"><span class="tag ${cls}">${text}</span></p>`;
+}
+for (const id of ['b-price', 'b-from', 'b-share']) $(id).addEventListener('input', renderBundle);
+
+/* ---------- tab 3: location ---------- */
+const L = D.location;
+const AVG_BILL = 120;
+const LOC_FIELDS = [
+  ['rent', 'ค่าเช่าต่อเดือน (บาท)', 0, 200000, 1000, L.rentPerMonth],
+  ['fixed', 'ค่าใช้จ่ายคงที่อื่นต่อเดือน (บาท)', 0, 300000, 1000, L.fixedCostPerMonth - L.rentPerMonth, 'ค่าแรงประจำ ค่าน้ำไฟขั้นต่ำ ระบบ และอื่น ๆ ที่จ่ายแม้ขายไม่ได้ ไม่รวมค่าเช่า'],
+  ['invest', 'เงินลงทุนเปิดร้าน (บาท)', 0, 3000000, 10000, L.investment],
+  ['bill', 'ยอดเฉลี่ยต่อบิล (บาท)', 0, 500, 1, AVG_BILL],
+  ['variable', 'ต้นทุนผันแปร (% ของยอดขาย)', 0, 120, 1, 100 - (L.contributionMarginPerBill * 100) / AVG_BILL, 'วัตถุดิบ บรรจุภัณฑ์ ค่าคอมมิชชันเดลิเวอรี และอื่น ๆ ที่เพิ่มตามยอดขาย ลองเลื่อนถึง 100% เพื่อดูระบบหยุดคำนวณ'],
+  ['days', 'เปิดกี่วันต่อเดือน', 1, 31, 1, L.operatingDaysPerMonth],
+  ['months', 'อยากคืนทุนใน (เดือน)', 1, 60, 1, L.paybackMonths],
+];
+$('loc-form').innerHTML = `<h3>กรอกสมมติฐาน</h3>${LOC_FIELDS.map(([id, label, min, max, step, value, help]) => `
+  <div class="field"><div class="lab"><label for="l-${id}">${label}</label>${help ? tip(help) : ''}</div>
+  <div class="pair"><input type="number" id="l-${id}" min="${min}" step="any" value="${value}" inputmode="decimal">
+  <input type="range" data-for="l-${id}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="เลื่อน${label}"></div></div>`).join('')}`;
+$('loc-legal').textContent = LOCATION_DISCLAIMER;
+
+function renderLocation() {
+  const v = Object.fromEntries(LOC_FIELDS.map(([id]) => [id, readNum($(`l-${id}`))]));
+  const out = $('loc-out');
+  if (Object.values(v).some((value) => value == null)) {
+    out.innerHTML = '<p class="note stop">กรอกตัวเลขให้ครบทุกช่องก่อน ระบบจะไม่เดาค่าที่ขาดเป็นศูนย์</p>';
+    return;
+  }
+  const margin = (v.bill * (100 - v.variable)) / 100;
+  const run = (days) => computeLocationScout({
+    fixedCostPerMonth: v.rent + v.fixed, rentPerMonth: v.rent, contributionMarginPerBill: margin,
+    investment: v.invest, paybackMonths: v.months, operatingDaysPerMonth: days,
+  });
+  let r;
+  try { r = run(v.days); } catch {
+    out.innerHTML = '<p class="note stop">วันเปิดต้องอยู่ระหว่าง 1–31 วัน และระยะคืนทุนต้องมากกว่า 0 เดือน</p>';
+    return;
+  }
+  const summary = `<p style="margin-bottom:14px">เงินเหลือต่อบิล <b>${baht(margin)}</b>${tip('ยอดเฉลี่ยต่อบิล หักต้นทุนผันแปร เงินส่วนนี้ใช้จ่ายค่าใช้จ่ายคงที่และคืนทุน')} ค่าใช้จ่ายคงที่รวม <b>${baht(v.rent + v.fixed)}</b> ต่อเดือน</p>`;
+  if (!r.feasible) {
+    out.innerHTML = `${summary}<div class="note stop"><h3>หยุดคำนวณ</h3><p>${esc(r.reason)}</p><p>ขายเพิ่มก็ไม่ช่วย ต้องปรับราคาหรือลดต้นทุนผันแปรก่อน</p></div>`;
+    return;
+  }
+  // The engine always adds 26 days. If 26 is the chosen value, show 30 beside it.
+  const scenarios = v.days === 26 ? run(30).scenarios : r.scenarios;
+  const row = (rent) => r.sensitivity.filter((cell) => cell.rentChangePct === rent);
+  const base = r.sensitivity.find((cell) => cell.rentChangePct === 0 && cell.cmChangePct === 0);
+  const change = (p) => (p === 0 ? 'เท่าเดิม' : signed(p));
+  out.innerHTML = `${summary}<div class="days">${scenarios.map((s) => `<div class="card"><h4>เปิด ${fmt(s.operatingDaysPerMonth)} วันต่อเดือน</h4><div class="two">
+      <div><span class="small muted">เท่าทุน</span><div class="num-lg">${fmt(s.breakEvenBillsPerDay)} <small>บิล/วัน</small></div></div>
+      <div><span class="small muted">คืนทุนใน ${fmt(v.months)} เดือน</span><div class="num-lg">${fmt(s.paybackBillsPerDay)} <small>บิล/วัน</small></div></div></div></div>`).join('')}</div>
+    <div class="card" style="margin-top:16px"><h4>ถ้าค่าเช่าหรือเงินเหลือต่อบิลเปลี่ยน</h4>
+      <p class="small muted" style="margin:4px 0 12px">แต่ละช่องคือ เท่าทุน / คืนทุน หน่วยเป็นบิลต่อวัน เมื่อเปิด ${fmt(v.days)} วัน</p>
+      <table class="matrix"><thead><tr><th scope="col">ค่าเช่า</th>${row(0).map((c) => `<th scope="col">เหลือต่อบิล ${change(c.cmChangePct)}<br>${fmt(c.cmPerBill)} บาท</th>`).join('')}</tr></thead><tbody>
+      ${[-20, 0, 20].map((rent) => `<tr><th scope="row">${change(rent)}<br><span class="small muted">${fmt(row(rent)[0].rentPerMonth, 0, 0)}</span></th>${row(rent).map((c) => {
+    const cls = c === base ? 'base' : c.paybackBillsPerDay > base.paybackBillsPerDay ? 'hard' : 'easy';
+    return `<td class="${cls}">${fmt(c.breakEvenBillsPerDay)} / ${fmt(c.paybackBillsPerDay)}</td>`;
+  }).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+$('loc-form').addEventListener('submit', (event) => event.preventDefault());
+$('loc-form').addEventListener('input', (event) => {
+  const el = event.target;
+  if (el.dataset.for) $(el.dataset.for).value = el.value;
+  else $('loc-form').querySelector(`[data-for="${el.id}"]`).value = el.value || 0;
+  renderLocation();
+});
+
+/* ---------- tab 4: copy ---------- */
+$('line-text').value = $('line-text').value.trim();
+$('line-copy').addEventListener('click', async () => {
+  const box = $('line-text');
+  let ok = true;
+  try { await navigator.clipboard.writeText(box.value); } catch {
+    box.select();
+    ok = document.execCommand('copy');
+  }
+  $('line-status').textContent = ok ? 'คัดลอกแล้ว นำไปวางใน LINE ได้เลย' : 'คัดลอกอัตโนมัติไม่ได้ เลือกข้อความในกล่องแล้วคัดลอกเอง';
+});
+
+/* ---------- guide + number check ---------- */
+const GUIDES = {
+  pilot: ['กระทบยอด 1 ล็อต', [
+    'เลือกวัตถุดิบในตาราง ระบบจะเปิดเส้นทาง รับของ → ครัวกลาง → สาขา → ยอดขาย',
+    'ลองเปลี่ยน "สาขารับได้" หรือ "นับปลายงวดได้" แล้วดูว่าส่วนต่างย้ายไปอยู่ขั้นไหน ลบตัวเลขออกเพื่อดูว่าข้อมูลที่ขาดจะขึ้น N/A',
+    '"ยังอธิบายไม่ได้" แปลว่าส่วนต่างเกินช่วงคลาดเคลื่อน ให้ตรวจเอกสาร การนับ และสูตรอีกครั้ง ไม่ได้บอกว่าใครทำอะไร',
+    'กดไฟล์ตัวอย่างทีละแบบ เพื่อดูว่าระบบหยุดไฟล์เสีย ไฟล์ซ้ำ และไฟล์ที่ข้อมูลขาดที่ขั้นไหน']],
+  preview: ['จังหวะขาย เมนู และเซต', [
+    'กรอกเวลาและยอดสะสม แล้วเทียบกับยอดถึงเวลาเดียวกัน ไม่ใช่ยอดเต็มวัน',
+    'ติ๊กจำลองข้อมูลหาย เพื่อดูว่าระบบจะไม่เทียบกับข้อมูลที่ไม่ครบ',
+    'แก้ตัวเลขเมนูเพื่อดูว่าเมนูย้ายกลุ่มเมื่อไร',
+    'เลื่อนสัดส่วนคนอัปเกรด ถ้าต่ำกว่าจุดคุ้ม เซตนั้นทำให้กำไรลด']],
+  scout: ['Location Scout', [
+    'กรอกค่าเช่า ค่าใช้จ่าย เงินลงทุน ยอดต่อบิล และต้นทุนผันแปร',
+    'เทียบจำนวนบิลที่ต้องขายเมื่อเปิด 30 วันกับ 26 วัน',
+    'ดูตารางว่าถ้าค่าเช่าขึ้นหรือเงินเหลือต่อบิลลด ต้องขายเพิ่มเท่าไร',
+    'ผลลัพธ์ขึ้นกับตัวเลขที่กรอก ใช้ช่วยคิดเท่านั้น']],
+  agreement: ['ข้อตกลงและไฟล์', [
+    'อ่านร่างข้อตกลงร่วมกัน แล้วเซ็นก่อนนำข้อมูลจริงเข้าระบบ',
+    'กดคัดลอกข้อความ LINE แล้ววางส่งได้ทันที',
+    'ใช้ Google Sheet สำหรับกรอกและแก้ไขรายละเอียด']],
+};
+function numberChecks() {
+  const sauce = computeProductionBatch(D.productionBatches.sauce);
+  const shrimp = computeProductionBatch(D.productionBatches.shrimp);
+  const set = PACE_SETS.example;
+  const pace = computeSameHourPace(todayFrom(set.sales, set.cutoff), set.cutoff, set.history);
+  const { bundle } = computeMenuEngineeringAndBundle([], D.bundle);
+  const [d30, d26] = computeLocationScout(L).scenarios;
+  return [
+    ['ซอสผลิตได้ (กก.)', sauce.totalOutputQty, 8],
+    ['กุ้ง Physical Yield (%)', shrimp.physicalYieldPct, 75],
+    ['กุ้งเทียบเป้า (%)', shrimp.targetAchievementPct, 93.75],
+    ['กุ้งต้นทุนมาตรฐานรวม (บาท)', shrimp.costViews.standard.totalThb, 2500],
+    ['เทียบเต็มวัน (%)', pace.foodStoryMisleadingPct, -64],
+    ['เทียบเมื่อวานเวลาเดียวกัน (%)', pace.vsYesterdayPct, 20],
+    ['เทียบวันปกติ (%)', pace.vs4WeekPct, 12.5],
+    ['จุดคุ้มของเซต (%)', bundle.minUpgradeSharePct, 45.56],
+    ['30 วัน เท่าทุน (บิล/วัน)', d30.breakEvenBillsPerDay, 56],
+    ['30 วัน คืนทุน (บิล/วัน)', d30.paybackBillsPerDay, 71],
+    ['26 วัน เท่าทุน (บิล/วัน)', d26.breakEvenBillsPerDay, 65],
+    ['26 วัน คืนทุน (บิล/วัน)', d26.paybackBillsPerDay, 82],
+  ];
+}
+let current = 'pilot';
+$('guide-open').addEventListener('click', () => {
+  const [title, steps] = GUIDES[current];
+  const checks = numberChecks();
+  const passed = checks.filter(([, got, want]) => got === want).length;
+  $('guide-title').textContent = `คู่มือ: ${title}`;
+  $('guide-body').innerHTML = `<ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+    <h4 style="margin-top:26px">ตรวจตัวเลขเดโมกับค่าที่ตกลงไว้: ตรง ${passed} จาก ${checks.length}</h4>
+    <ul class="checks">${checks.map(([label, got, want]) => `<li><span>${label}<br><span class="muted">คำนวณได้ ${fmt(got)} ควรได้ ${fmt(want)}</span></span><span class="tag ${got === want ? 'ok' : 'check'}" style="align-self:center">${got === want ? 'ตรง' : 'ไม่ตรง'}</span></li>`).join('')}</ul>
+    <p class="small muted" style="margin-top:12px">Engine ${esc(ENGINE_VERSION)} · ${esc(TRACKED_COST_LABEL)}</p>`;
+  $('guide').showModal();
+});
+$('guide-close').addEventListener('click', () => $('guide').close());
+$('guide').addEventListener('click', (event) => { if (event.target === $('guide')) $('guide').close(); });
+
+/* ---------- tooltips ---------- */
+const bubble = $('tooltip');
+let tipOwner = null;
+function hideTip() {
+  tipOwner?.removeAttribute('aria-describedby');
+  tipOwner = null;
+  bubble.hidden = true;
+}
+function showTip(button) {
+  if (tipOwner === button) return;
+  hideTip();
+  tipOwner = button;
+  button.setAttribute('aria-describedby', 'tooltip');
+  bubble.textContent = button.dataset.tip;
+  bubble.style.left = '0px'; // measure at full width before placing it
+  bubble.hidden = false;
+  const a = button.getBoundingClientRect();
+  const b = bubble.getBoundingClientRect();
+  bubble.style.left = `${Math.min(Math.max(12, a.left + a.width / 2 - b.width / 2), document.documentElement.clientWidth - b.width - 12)}px`;
+  bubble.style.top = `${a.top - b.height - 8 > 8 ? a.top - b.height - 8 : a.bottom + 8}px`;
+}
+const tipOf = (event) => (event.target instanceof Element ? event.target.closest('.help-tip') : null);
+document.addEventListener('pointerover', (event) => { const b = tipOf(event); if (b) showTip(b); else if (event.pointerType === 'mouse') hideTip(); });
+document.addEventListener('focusin', (event) => { const b = tipOf(event); if (b) showTip(b); else hideTip(); });
+document.addEventListener('click', (event) => {
+  const b = tipOf(event);
+  if (b) { event.preventDefault(); showTip(b); } else hideTip();
+});
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideTip(); });
+window.addEventListener('scroll', hideTip, { passive: true });
+
+/* ---------- tabs ---------- */
+const TABS = [...document.querySelectorAll('[role=tab]')];
+const tabIds = TABS.map((tab) => tab.getAttribute('aria-controls'));
+function openTab(id, { focus = false, push = true } = {}) {
+  current = id;
+  TABS.forEach((tab, i) => {
+    const on = tabIds[i] === id;
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    $(tabIds[i]).hidden = !on;
+    if (on && focus) tab.focus();
+  });
+  if (push) history.replaceState(null, '', `#${id}`);
+  if (id === 'preview') renderPace(); // the chart needs a visible container to measure
+}
+TABS.forEach((tab, i) => {
+  tab.addEventListener('click', () => openTab(tabIds[i]));
+  tab.addEventListener('keydown', (event) => {
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    openTab(tabIds[(next + TABS.length) % TABS.length], { focus: true });
+  });
+});
+const fromHash = () => {
+  const id = window.location.hash.slice(1);
+  if (tabIds.includes(id)) openTab(id, { push: false });
+};
+window.addEventListener('hashchange', fromHash);
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (current === 'preview') renderPace(); }, 120);
+});
+
+/* ---------- start ---------- */
+renderRecon();
+selectItem(selected);
+runSample('valid');
+renderDate();
+loadPaceSet();
+renderMenu();
+renderBundle();
+renderLocation();
+fromHash();
+window.__opsReady = true;
+$('boot').hidden = true;
+</script>
+</body>
+</html>
