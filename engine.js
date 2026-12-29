@@ -1299,6 +1299,64 @@ export function computeDeliveryChannelMargin(grossSales, ingredientCost, gpRateP
 }
 
 // ---------------------------------------------------------------------------
+// l. Menu names across channels
+// ---------------------------------------------------------------------------
+
+// Only known promo tags are removed. An unknown tag such as "[ไซส์ใหญ่]" may mean another recipe, so it stays.
+const PROMO_PREFIX = /^(?:\[\s*(?:ยอดนิยม|เมนูยอดนิยม|แนะนำ|เมนูแนะนำ|ขายดี|ใหม่|เมนูใหม่|โปรโมชั่น|โปรโมชัน|โปร|ลดราคา)\s*\]\s*)+/;
+
+/**
+ * aliasMap = { 'name on a delivery app, without the promo tag': 'name used in the recipes' }
+ * matchedAlias is false when the name is not in aliasMap: the caller must still check it has a recipe.
+ */
+export function normalizePosMenuName(rawName, aliasMap = {}) {
+  const cleaned = textKey(textKey(rawName).replace(PROMO_PREFIX, '')).replace(/\s+/g, ' ');
+  const alias = Object.entries(aliasMap ?? {}).find(([name]) => textKey(name) === cleaned);
+  return { rawName, normalizedName: alias ? textKey(alias[1]) : cleaned, matchedAlias: alias !== undefined };
+}
+
+// ---------------------------------------------------------------------------
+// Shop figures read from 6 screenshots of the existing dashboard (November averages).
+// Source: data/thongdee_existing_claude_dashboard_notes.md. Ingredient cost is NOT in that source.
+// ---------------------------------------------------------------------------
+
+export const THONGDEE_REAL_PROFILE = Object.freeze({
+  source: 'ภาพหน้าจอ Dashboard เดิมของร้าน 6 ภาพ (ค่าเฉลี่ยเดือน พ.ย.)',
+  openHour: 9,
+  closeHour: 21,
+  deliveryGpPct: 41.8,
+  tuesdayStandardFullDayThb: 18301,
+  tuesday1300ExpectedThb: 6440,
+  tuesday1300SharePct: 35.2,
+  tuesday1300Multiplier: 2.84,
+  tuesday1300SlowSharePct: 32.5,
+  tuesday1300FastSharePct: 37.9,
+  kitchenIdleWindow: '14:00–16:00',
+  // The jumbo example is not in the notes. Confirm it shares the normal recipe before using it for real stock.
+  sampleAliasExamples: [
+    { raw: '[ยอดนิยม] หอยแมลงภู่ทอด', canonical: 'หอยทอด (หอยแมลงภู่)', channel: 'LINE MAN' },
+    { raw: '[แนะนำ] ผัดไทยกุ้งสดจัมโบ้', canonical: 'ผัดไทยกุ้งสด', channel: 'LINE MAN' },
+  ],
+  menuAliasMap: {
+    'หอยแมลงภู่ทอด': 'หอยทอด (หอยแมลงภู่)',
+    'ผัดไทยกุ้งสดจัมโบ้': 'ผัดไทยกุ้งสด',
+  },
+  // dailyQtyEstimated: the screenshots give a price but no daily volume, so the quantity is our estimate.
+  realTopMenus: [
+    { name: 'ผัดไทยกุ้งสด', dailyQty: 38, avgPriceThb: 100, dailyQtyEstimated: false },
+    { name: 'หอยทอด (หอยแมลงภู่)', dailyQty: 42, avgPriceThb: 76, dailyQtyEstimated: false },
+    { name: 'ผัดไทยโบราณ', dailyQty: 38, avgPriceThb: 78, dailyQtyEstimated: false },
+    { name: 'ก๋วยเตี๋ยวคั่วไก่', dailyQty: 19, avgPriceThb: 74, dailyQtyEstimated: false },
+    { name: 'หอยทอดพี่เบิ้ม', dailyQty: 9, avgPriceThb: 120, dailyQtyEstimated: true },
+    { name: 'ผัดไทยไก่ย่าง', dailyQty: 8, avgPriceThb: 112, dailyQtyEstimated: true },
+    { name: 'ขนมผักกาด', dailyQty: 20, avgPriceThb: 50, dailyQtyEstimated: false },
+    { name: 'ข้าวผัดกะเพรา', dailyQty: 10, avgPriceThb: 98, dailyQtyEstimated: false },
+    { name: 'ผัดไทย DIY (เลือกเส้น/เครื่อง)', dailyQty: 15, avgPriceThb: 60, dailyQtyEstimated: false },
+    { name: 'ทะเลดูโอ้ทอด (หอย/หมึก)', dailyQty: 7, avgPriceThb: 120, dailyQtyEstimated: true },
+  ],
+});
+
+// ---------------------------------------------------------------------------
 // Demo data. Synthetic numbers for the UI and tests, not real shop figures.
 // ---------------------------------------------------------------------------
 

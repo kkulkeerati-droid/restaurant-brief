@@ -441,10 +441,19 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
 
   <div class="block">
     <header>
-      <h3>ด่านกันสรุปผิด 3 จุด</h3>
+      <h3>ด่านกันสรุปผิด 4 จุด</h3>
       <p>ส่วนต่างอาจมาจากข้อมูลที่นับไม่ครบ ไม่ใช่ของหาย ลองกดดูว่าระบบหยุดสรุปเมื่อไร</p>
     </header>
     <div class="card guards">
+      <div class="guard">
+        <div>
+          <h4>รวมชื่อเมนูหน้าร้าน ↔ LINE MAN อัตโนมัติ</h4>
+          <p>จานเดียวกันแต่ชื่อต่างกัน ถ้าไม่รวมก่อน สูตร (BOM) จะไม่ตัดวัตถุดิบของออเดอร์ LINE MAN</p>
+          <div class="presets" id="alias-presets" role="group" aria-label="ตัวอย่างชื่อเมนูจาก LINE MAN"></div>
+          <label class="field"><span class="lab">ชื่อที่มาจาก LINE MAN</span><input type="text" id="a-raw" maxlength="200" autocomplete="off"></label>
+        </div>
+        <div id="alias-out" aria-live="polite"></div>
+      </div>
       <div class="guard">
         <div>
           <h4>ตัวเลือกเสริมและเซต</h4>
@@ -536,6 +545,10 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
     <p>ตัวอย่างหน้าจอของ Phase 2 จะเปิดใช้จริงเมื่อ Pilot ผ่าน และมียอดรายชั่วโมงที่ครบอย่างน้อย 3 วัน</p>
   </div></div>
 
+  <div class="presets" data-shop-presets role="group" aria-label="เลือกชุดตัวเลขที่ใช้สาธิต">
+    <button type="button" class="btn" data-shop="real">โหลดค่าจริงร้านนายทองดี (GP 41.8% · อังคาร ฿18,301)</button>
+    <button type="button" class="btn" data-shop="generic">ตัวอย่างทั่วไป (GP 25%)</button>
+  </div>
   <div class="pace">
     <form class="card stackform" id="pace-form" novalidate>
       <h3>พนักงานกรอก 2 ตัวเลข</h3>
@@ -548,16 +561,12 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
       <label class="field"><span class="lab">2. จำนวนบิลสะสม</span><input type="number" id="p-bills" min="0" step="1" inputmode="numeric"></label>
       <div><button type="submit" class="btn primary" id="p-save">บันทึกยอดรอบนี้</button><p id="p-status" role="status" class="small" style="margin-top:8px"></p></div>
       <label class="field"><span class="lab">ข้อมูลย้อนหลังที่ใช้เทียบ</span>
-        <select id="p-set"><option value="example">ชุดตัวอย่างในข้อเสนอ</option><option value="engine">ชุดเดโม 28 วัน</option></select></label>
+        <select id="p-set"><option value="example">ชุดตัวอย่างในข้อเสนอ</option><option value="engine">ชุดเดโม 28 วัน</option><option value="real">ค่าจริงร้านนายทองดี วันอังคาร</option></select></label>
       <label class="check"><input type="checkbox" id="p-gap"><span>จำลองว่าข้อมูลเมื่อวานช่วง 11 โมงหายไป</span></label>
     </form>
     <div class="card">
       <div class="versus" id="pace-out"></div>
-      <div class="legend">
-        <span><i style="color:#C2410C"></i>วันนี้และคาดการณ์</span>
-        <span><i style="color:#141E30"></i>ค่าเฉลี่ยวันปกติ</span>
-        <span><i style="color:#94A3B8"></i>เมื่อวาน</span>
-      </div>
+      <div class="legend" id="pace-legend"></div>
       <div id="pace-chart" class="chart"></div>
       <p class="small muted" id="pace-note" style="margin-top:10px"></p>
     </div>
@@ -588,15 +597,19 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
 
   <div class="block">
     <header>
-      <h3>ต้นทุนเดลิเวอรี 30% หรือ 40% กันแน่</h3>
+      <h3 id="gp-title">ต้นทุนเดลิเวอรี 30% หรือ 40% กันแน่</h3>
       <p>อาหารจานเดิม ต้นทุนเท่าเดิม แต่เปอร์เซ็นต์เปลี่ยนตามตัวหาร ต้องเทียบทุกช่องทางบนฐานเดียวกัน</p>
     </header>
+    <div class="presets" data-shop-presets role="group" aria-label="เลือกชุดตัวเลข GP">
+      <button type="button" class="btn" data-shop="real">โหลดค่าจริงร้านนายทองดี (GP 41.8% · อังคาร ฿18,301)</button>
+      <button type="button" class="btn" data-shop="generic">ตัวอย่างทั่วไป (GP 25%)</button>
+    </div>
     <div class="card bundle">
       <div class="stackform" id="gp-form">
         <label class="field"><span class="lab">ราคาขายบนแอป (บาท)</span><input type="number" id="g-gross" min="0" step="any" value="120" inputmode="decimal"></label>
         <label class="field"><span class="lab">ต้นทุนวัตถุดิบ (บาท)</span><input type="number" id="g-cost" min="0" step="any" value="36" inputmode="decimal"></label>
         <div class="field"><div class="lab"><label for="g-rate">ค่า GP ของแพลตฟอร์ม <b id="g-rate-text"></b></label><button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="ทุกอย่างที่แพลตฟอร์มหักจากยอดขาย รวม VAT ของค่าธรรมเนียมถ้ามี ให้ดูอัตราจริงจากใบแจ้งยอด">?</button></div>
-          <input type="range" id="g-rate" min="0" max="60" step="1" value="25"></div>
+          <input type="range" id="g-rate" min="0" max="60" step="0.1" value="25"></div>
       </div>
       <div><div id="gp-out"></div><div class="chart dim" id="gp-chart" style="margin-top:18px"></div><p class="small muted" id="gp-note" style="margin-top:10px"></p></div>
     </div>
@@ -731,9 +744,9 @@ setTimeout(function () { if (!window.__opsReady) document.getElementById('boot')
 
 <script type="module">
 import {
-  DEMO_DATASET as D, ENGINE_VERSION, INGEST_STAGES, LOCATION_DISCLAIMER, MAX_CAPTURE_RATE_PCT, NA, TRACKED_COST_LABEL,
-  computeDeliveryChannelMargin, computeLocationScout, computeMenuEngineeringAndBundle, computeModifierAwareUsage,
-  computeProductionBatch, computeSameHourPace, convertThaiDate, parseAndNormalizeCsv, reconcileCashMarketSlips,
+  DEMO_DATASET as D, ENGINE_VERSION, INGEST_STAGES, LOCATION_DISCLAIMER, MAX_CAPTURE_RATE_PCT, NA, THONGDEE_REAL_PROFILE as REAL,
+  TRACKED_COST_LABEL, computeDeliveryChannelMargin, computeLocationScout, computeMenuEngineeringAndBundle, computeModifierAwareUsage,
+  computeProductionBatch, computeSameHourPace, convertThaiDate, normalizePosMenuName, parseAndNormalizeCsv, reconcileCashMarketSlips,
   reconcileTrackedItem, validateInterBranchReceipts,
 } from './engine.js';
 
@@ -1105,6 +1118,44 @@ $('w-reset').addEventListener('click', () => {
   renderTrace();
 });
 
+/* ---------- tab 1: guardrail, one dish with two channel names ---------- */
+// Portions and the 30/12 channel split are demo figures. Only the names come from the shop.
+const ALIAS_BOM = { 'หอยทอด (หอยแมลงภู่)': { MUSSEL: 0.1 }, 'ผัดไทยกุ้งสด': { SHRIMP: 0.08 } };
+const [STORE_QTY, APP_QTY] = [30, 12];
+$('alias-presets').innerHTML = REAL.sampleAliasExamples.map(({ raw }) => `<button type="button" class="btn" data-raw="${esc(raw)}">${esc(raw)}</button>`).join('');
+function renderAlias() {
+  const r = normalizePosMenuName($('a-raw').value, REAL.menuAliasMap);
+  const recipe = Object.hasOwn(ALIAS_BOM, r.normalizedName) ? ALIAS_BOM[r.normalizedName] : null;
+  for (const button of $('alias-presets').children) button.setAttribute('aria-pressed', String(button.dataset.raw === r.rawName));
+  const [cls, text] = r.matchedAlias ? ['ok', 'จับคู่ชื่อแล้ว'] : recipe ? ['ok', 'ตรงกับชื่อในสูตร'] : ['na', 'รอคนจับคู่'];
+  const names = `<div class="compare">
+    <div><span class="small muted">LINE MAN ส่งมา</span><p class="why"><b>${esc(r.rawName) || '–'}</b></p></div>
+    <div><span class="small muted">ชื่อที่ใช้ตัดสูตร</span><p class="why"><b>${esc(r.normalizedName) || '–'}</b></p><p style="margin-top:6px"><span class="tag ${cls}">${text}</span></p></div></div>`;
+  if (!recipe) {
+    $('alias-out').innerHTML = `${names}<p class="note stop" style="margin-top:12px">ยังไม่มีสูตรของชื่อนี้ ระบบไม่เดาให้ ต้องให้คนจับคู่ก่อนจึงจะตัดวัตถุดิบ</p>`;
+    return;
+  }
+  const [targetItemId] = Object.keys(recipe);
+  const usage = (appName) => computeModifierAwareUsage(
+    [{ menu: r.normalizedName, qty: STORE_QTY }, { menu: appName, qty: APP_QTY }], ALIAS_BOM, {}, { targetItemId });
+  const [before, after] = [usage(r.rawName), usage(r.normalizedName)];
+  const missed = after.targetUsageQty - before.targetUsageQty;
+  $('alias-out').innerHTML = `${names}${ledger([
+    [`ตัด${esc(itemName(targetItemId))} ถ้าไม่รวมชื่อ`, qty(before.targetUsageQty)],
+    [`ตัด${esc(itemName(targetItemId))} หลังรวมชื่อ`, qty(after.targetUsageQty), 1]])}
+    <p class="note" style="margin-top:12px">${missed > 1e-9
+    ? `ถ้าไม่รวมชื่อ ออเดอร์ LINE MAN ${APP_QTY} จานจะไม่ถูกตัดสูตร วัตถุดิบ ${qty(missed)} จะดูเหมือนของหาย ทั้งที่ขายไปแล้ว`
+    : 'ชื่อนี้ตรงกับสูตรอยู่แล้ว จึงตัดวัตถุดิบได้ครบ'}</p>
+    <p class="small muted" style="margin-top:8px">ตัวอย่างสมมติ: หน้าร้าน ${STORE_QTY} จาน LINE MAN ${APP_QTY} จาน${/จัมโบ้/.test(r.rawName) ? ' · จานจัมโบ้ต้องยืนยันก่อนว่าใช้ปริมาณเท่าจานปกติ ถ้าไม่เท่าต้องแยกสูตร' : ''}</p>`;
+}
+$('alias-presets').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-raw]');
+  if (!button) return;
+  $('a-raw').value = button.dataset.raw;
+  renderAlias();
+});
+$('a-raw').addEventListener('input', renderAlias);
+
 /* ---------- tab 1: guardrail 1, modifiers and combos ---------- */
 const PLUS = 'เพิ่มกุ้ง +40g';
 const [PLUS_QTY, PLUS_KG, UNKNOWN_QTY, UNKNOWN_KG] = [10, 0.04, 5, 0.08];
@@ -1435,7 +1486,18 @@ const PACE_SETS = {
     cutoff: D.pace.cutoffHour, history: D.pace.historyDays,
     sales: Object.values(D.pace.today.hourly).reduce((a, b) => a + b, 0),
   },
+  // The screenshots give totals for Tuesday, not hourly history, so this set has its own view.
+  real: { cutoff: 13, sales: REAL.tuesday1300ExpectedThb, history: null },
 };
+const LEGEND = {
+  demo: [['#C2410C', 'วันนี้และคาดการณ์'], ['#141E30', 'ค่าเฉลี่ยวันปกติ'], ['#94A3B8', 'เมื่อวาน']],
+  real: [['#C2410C', 'วันนี้และคาดการณ์'], ['#CBD5E1', 'มาตรฐานวันอังคาร'], ['#141E30', 'ช่วงช้าสุด–เร็วสุด ณ 13:00']],
+};
+const showLegend = (key) => { $('pace-legend').innerHTML = LEGEND[key].map(([color, text]) => `<span><i style="color:${color}"></i>${text}</span>`).join(''); };
+// Hour labels. The last one is anchored to the edge so "21 น." is never cut off.
+function hourAxis(hours, x, W, H) {
+  return hours.map((h, i) => (i === hours.length - 1 ? label(W - 1, H - 7, `${h} น.`, 'end') : label(x(h), H - 7, String(h), 'middle'))).join('');
+}
 const PACE_OPEN = D.pace.today.openHour;
 const PACE_CLOSE = 21;
 const clock = (h) => `${String(h).padStart(2, '0')}:00`;
@@ -1462,6 +1524,9 @@ const thaiDay = (iso) => `${Number(iso.slice(8))}/${Number(iso.slice(5, 7))}`;
 function renderPace() {
   const sales = readNum($('p-sales'));
   if (sales === undefined) return;
+  syncShop();
+  if ($('p-set').value === 'real') { renderRealPace(sales); return; }
+  showLegend('demo');
   const cutoff = Number($('p-hour').value);
   const history = structuredClone(PACE_SETS[$('p-set').value].history);
   if ($('p-gap').checked) delete history.find((day) => day.date === YESTERDAY).hourly[11];
@@ -1509,8 +1574,9 @@ function drawPace(history, cutoff, sales, r) {
   for (let v = 0; v <= peak; v += step) {
     grid.push(`<line x1="${left}" x2="${W - right}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8F0"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`);
   }
-  const labels = [];
-  for (let h = PACE_OPEN; h <= PACE_CLOSE; h += W < 480 ? 3 : 1) labels.push(`<text x="${x(h)}" y="${H - 7}" text-anchor="middle">${h}${h === PACE_CLOSE ? ' น.' : ''}</text>`);
+  const every = W < 480 ? 3 : 1;
+  const ticks = Array.from({ length: PACE_CLOSE - PACE_OPEN }, (_, i) => PACE_OPEN + i).filter((h) => (h - PACE_OPEN) % every === 0);
+  const labels = hourAxis([...ticks, PACE_CLOSE], x, W, H);
   // Hover or tap an hour to read the lines at that same hour.
   const half = (x(PACE_OPEN + 1) - x(PACE_OPEN)) / 2;
   const normalAt = new Map(normal);
@@ -1529,22 +1595,102 @@ function drawPace(history, cutoff, sales, r) {
     ${forecast ? `<path d="${path([[cutoff, sales], [PACE_CLOSE, forecast]])}" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="5 5"/>` : ''}
     <circle cx="${x(cutoff)}" cy="${y(sales)}" r="6" fill="#C2410C" stroke="#fff" stroke-width="2"/>`;
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="กราฟยอดขายสะสมรายชั่วโมง วันนี้เทียบเมื่อวานและค่าเฉลี่ยวันปกติ">
-    ${grid.join('')}${labels.join('')}${label(0, 12, 'บาทสะสม')}
+    ${grid.join('')}${labels}${label(0, 12, 'บาทสะสม')}
     <line x1="${x(cutoff)}" x2="${x(cutoff)}" y1="${top}" y2="${H - bottom}" stroke="#CBD5E1"/>
     <path d="${path(yesterday)}" fill="none" stroke="#94A3B8" stroke-width="2"/>
     <path d="${path(normal)}" fill="none" stroke="${C.navy}" stroke-width="2"/>${today}${dots}${values}${hours.join('')}</svg>`;
 }
+// The shop's own benchmark: known totals at 13:00 and at closing. Nothing between them is invented.
+function renderRealPace(sales) {
+  const { tuesdayStandardFullDayThb: fullDay, tuesday1300ExpectedThb: expected, tuesday1300SlowSharePct: slow, tuesday1300FastSharePct: fast } = REAL;
+  const has = sales !== null;
+  const forecast = has ? sales * (fullDay / expected) : null;
+  const change = has ? Number((((sales - expected) / expected) * 100).toFixed(2)) : null;
+  $('pace-out').innerHTML = `
+    <div><span class="small">มาตรฐานวันอังคาร ถึง 13:00 น.</span><div class="num-lg">${fmt(expected)} <small>บาท</small></div><span class="small muted">${pct(REAL.tuesday1300SharePct)} ของทั้งวัน ${fmt(fullDay)} บาท ตัวคูณ ${fmt(REAL.tuesday1300Multiplier)}x</span></div>
+    <div class="good">
+      <div><span class="small">วันนี้เทียบมาตรฐาน</span><div class="num-lg ${!change ? 'flat' : change < 0 ? 'down' : ''}">${signed(change)}</div></div>
+      <div><span class="small">คาดยอดสิ้นวัน${tip('ยอดถึง 13:00 คูณสัดส่วนยอดเต็มวันต่อยอดถึง 13:00 ของวันอังคารมาตรฐาน เป็นค่าประมาณ ไม่ใช่คำรับรอง')}</span><div class="num-lg flat">${has ? `${fmt(forecast, 0, 0)} <small>บาท</small>` : NA}</div></div>
+      <div><span class="small">ช้าสุด–เร็วสุด ถึง 13:00${tip('สัดส่วนของยอดทั้งวันที่ขายได้ถึง 13:00 ในวันอังคารที่ช้าที่สุดและเร็วที่สุด')}</span><div class="num-lg flat" style="font-size:1.35rem">${slow}%–${fast}%</div>${has ? `<span class="small muted">สิ้นวันราว ${fmt((sales * 100) / fast, 0, 0)}–${fmt((sales * 100) / slow, 0, 0)} บาท</span>` : ''}</div>
+    </div>`;
+  $('pace-note').textContent = `ครัวว่าง ${REAL.kitchenIdleWindow} น. เหมาะกับงานเตรียมของหรือโปรช่วงบ่าย · ที่มา: ${REAL.source} · รู้ยอดจริงเฉพาะ 13:00 และปิดร้าน เส้นระหว่างจุดเป็นเส้นเชื่อม ไม่ใช่ยอดรายชั่วโมง`;
+  showLegend('real');
+  drawRealPace(sales, forecast);
+}
+function drawRealPace(sales, forecast) {
+  const box = $('pace-chart');
+  const W = widthOf(box);
+  const [H, left, right, top, bottom] = [290, 54, 14, 26, 28];
+  const { openHour: open, closeHour: close, tuesdayStandardFullDayThb: fullDay, tuesday1300ExpectedThb: expected } = REAL;
+  const [idleFrom, idleTo] = REAL.kitchenIdleWindow.match(/\d+(?=:)/g).map(Number);
+  const peak = Math.max(fullDay, forecast ?? 0) * 1.06;
+  const step = 5000 * Math.max(1, Math.ceil(peak / 20000));
+  const x = (h) => left + ((h - open) / (close - open)) * (W - left - right);
+  const y = (v) => H - bottom - (v / peak) * (H - top - bottom);
+  let grid = '';
+  for (let v = 0; v <= peak; v += step) grid += rule(left, y(v), W - right, y(v), C.line) + label(left - 8, y(v) + 4, fmt(v), 'end');
+  const every = W < 480 ? 4 : 1;
+  const ticks = Array.from({ length: close - open }, (_, i) => open + i).filter((h) => (h - open) % every === 0);
+  const line = (points, stroke, extra) => `<polyline points="${points.map(([h, v]) => `${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${stroke}" ${extra}/>`;
+  const [low, high] = [REAL.tuesday1300SlowSharePct, REAL.tuesday1300FastSharePct].map((share) => (fullDay * share) / 100);
+  const cap = (v) => rule(x(13) - 6, y(v), x(13) + 6, y(v), C.navy, 'stroke-width="2"');
+  // Keep "today" clear of the idle-time label: it sits below the dot, or above it when sales are low.
+  const nearFloor = sales !== null && y(sales) > H - bottom - 45;
+  const today = sales === null ? '' : line([[open, 0], [13, sales]], C.accent, 'stroke-width="3"')
+    + line([[13, sales], [close, forecast]], C.accent, 'stroke-width="2" stroke-dasharray="5 5"')
+    + `<circle cx="${x(13)}" cy="${y(sales)}" r="6" fill="${C.accent}" stroke="#fff" stroke-width="2"/>`
+    + label(x(13) + 12, y(sales) + (nearFloor ? -12 : 20), `วันนี้ ${fmt(sales, 0, 0)}`, 'start', 'w')
+    + (forecast > 0 ? label(W - right, y(forecast) - 9, `คาด ${fmt(forecast, 0, 0)}`, 'end', 'w') : '');
+  box.innerHTML = svg(W, H, `วันอังคารมาตรฐาน ${fmt(expected)} บาทถึง 13:00 และ ${fmt(fullDay)} บาททั้งวัน ครัวว่าง ${REAL.kitchenIdleWindow}`,
+    rect(x(idleFrom), top, x(idleTo) - x(idleFrom), H - top - bottom, '#EEF6F0') + grid + hourAxis([...ticks, close], x, W, H) + label(0, 12, 'บาทสะสม')
+    + line([[open, 0], [13, expected], [close, fullDay]], C.axis, 'stroke-width="8" stroke-linejoin="round"')
+    + rule(x(13), y(low), x(13), y(high), C.navy, 'stroke-width="2"') + cap(low) + cap(high) + today
+    + label((x(idleFrom) + x(idleTo)) / 2, nearFloor ? top + 14 : H - bottom - 8, `ครัวว่าง ${REAL.kitchenIdleWindow}`, 'middle', 'k'));
+}
 function loadPaceSet() {
+  const real = $('p-set').value === 'real';
   const set = PACE_SETS[$('p-set').value];
   $('p-hour').value = String(set.cutoff);
+  $('p-hour').disabled = real; // 13:00 is the only hour the screenshots cover
+  $('p-gap').disabled = real;
+  if (real) $('p-gap').checked = false;
   $('p-sales').value = set.sales;
   $('p-range').value = set.sales;
-  $('p-bills').value = Math.round(set.sales / 120);
+  $('p-bills').value = real ? '' : Math.round(set.sales / 120);
   renderPace();
+}
+
+/* ---------- tab 2: one-click shop figures ---------- */
+const GENERIC_GP = { gross: 120, cost: 36, rate: 25 };
+// 100 baht is the shop's average price for ผัดไทยกุ้งสด. The 30 baht cost is an assumption: the screenshots have no cost.
+const REAL_GP = { gross: 100, cost: 30, rate: REAL.deliveryGpPct };
+function syncShop() {
+  const rate = Number($('g-rate').value);
+  const set = $('p-set').value;
+  const on = { real: set === 'real' && rate === REAL_GP.rate, generic: set === 'example' && rate === GENERIC_GP.rate };
+  for (const button of document.querySelectorAll('[data-shop]')) button.setAttribute('aria-pressed', String(on[button.dataset.shop]));
+  $('demo-notice').textContent = set === 'real' || rate === REAL_GP.rate
+    ? 'ข้อมูลสมมติสำหรับสาธิต ยกเว้นค่าอ้างอิง GP 41.8% และยอดวันอังคารในแท็บ Phase 2 ที่อ่านจากภาพ Dashboard เดิมของร้าน' : D.notice;
+}
+for (const group of document.querySelectorAll('[data-shop-presets]')) {
+  group.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-shop]');
+    if (!button) return;
+    const real = button.dataset.shop === 'real';
+    const gp = real ? REAL_GP : GENERIC_GP;
+    $('g-gross').value = gp.gross;
+    $('g-cost').value = gp.cost;
+    $('g-rate').value = gp.rate;
+    $('p-set').value = real ? 'real' : 'example';
+    $('p-status').textContent = '';
+    loadPaceSet();
+    renderGp();
+  });
 }
 $('pace-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const say = (text) => { $('p-status').textContent = text; };
+  if ($('p-set').value === 'real') { say('ชุดค่าจริงใช้อ้างอิงเท่านั้น จึงไม่บันทึก เลือกชุดอื่นเพื่อลองบันทึกยอด'); return; }
   const sales = readNum($('p-sales'));
   const bills = readNum($('p-bills'));
   if (sales == null || bills == null || !Number.isInteger(bills) || (bills === 0 && sales > 0)) {
@@ -1605,6 +1751,14 @@ function renderMenu() {
 $('menu-body').addEventListener('input', renderMenu);
 
 const QUAD_COLOR = { Star: C.sage, Plowhorse: C.accent, Puzzle: C.navy, Dog: C.grey };
+const ruler = document.createElement('canvas').getContext('2d');
+function textBox(px, baseline, text, anchor = 'start') {
+  ruler.font = '600 13px Sarabun, "Noto Sans Thai", sans-serif';
+  const w = ruler.measureText(text).width + 4;
+  const l = anchor === 'end' ? px - w : anchor === 'middle' ? px - w / 2 : px;
+  return { l, r: l + w, t: baseline - 15, b: baseline + 5 };
+}
+const overlaps = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
 function drawMenu(group) {
   const box = $('menu-chart');
   if (group.status !== 'ok') {
@@ -1620,22 +1774,34 @@ function drawMenu(group) {
   const x = (v) => left + ((v - x0) / (x1 - x0)) * (W - left - right);
   const y = (v) => H - bottom - (v / y1) * (H - top - bottom);
   const [cx, cy] = [x(group.weightedAverageCmThb), y(group.popularityThresholdPct)];
-  const placed = [];
-  const points = group.items.map((row, i) => ({ row, i, px: x(row.cmThb), py: y(row.sharePct) })).sort((a, b) => b.py - a.py).map((p) => {
-    const flip = p.px > left + (W - left - right) * 0.55;
-    let ty = p.py + 5;
-    while (placed.some((q) => Math.abs(q.ty - ty) < 16 && Math.abs(q.px - p.px) < 150)) ty -= 16;
-    placed.push({ px: p.px, ty });
+  const corners = [[left + 7, top + 14, 'Plowhorse', 'start'], [W - right - 5, top + 14, 'Star', 'end'],
+    [left + 7, cy + 17, 'Dog', 'start'], [W - right - 5, cy + 17, 'Puzzle', 'end']];
+  const dots = group.items.map((row, i) => ({ row, i, px: x(row.cmThb), py: y(row.sharePct) }));
+  const taken = [...corners.map((corner) => textBox(...corner)), ...dots.map((p) => ({ l: p.px - 9, r: p.px + 9, t: p.py - 9, b: p.py + 9 }))];
+  // Try both sides of the dot, then small steps up and down. With no free space the name stays in the tooltip and table.
+  const place = (p) => {
+    const sides = p.px > left + (W - left - right) * 0.55 ? ['end', 'start'] : ['start', 'end'];
+    for (const dy of [0, -18, 18, -34, 34]) {
+      for (const anchor of sides) {
+        const spot = [p.px + (anchor === 'end' ? -13 : 13), p.py + 5 + dy];
+        const box2 = textBox(...spot, p.row.name, anchor);
+        if (box2.l < left + 2 || box2.r > W || box2.t < 0 || box2.b > H - bottom + 3 || taken.some((other) => overlaps(box2, other))) continue;
+        taken.push(box2);
+        return label(...spot, p.row.name, anchor, 'k');
+      }
+    }
+    return '';
+  };
+  const points = dots.sort((a, b) => b.py - a.py).map((p) => {
     const text = `${p.row.name} เหลือ ${baht(p.row.cmThb)} ต่อจาน สัดส่วนขาย ${pct(p.row.sharePct)} กลุ่ม ${p.row.quadrant}`;
-    return mark(text, `<circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="20" class="hit"/><circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="8" fill="${QUAD_COLOR[p.row.quadrant]}" stroke="#fff" stroke-width="2"/>${label(p.px + (flip ? -13 : 13), ty, p.row.name, flip ? 'end' : 'start', 'k')}`, `data-i="${p.i}"`);
+    return mark(text, `<circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="20" class="hit"/><circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="8" fill="${QUAD_COLOR[p.row.quadrant]}" stroke="#fff" stroke-width="2"/>${place(p)}`, `data-i="${p.i}"`);
   }).join('');
   box.innerHTML = svg(W, H, 'แผนที่เมนู 4 กลุ่ม แกนนอนคือเงินเหลือต่อจาน แกนตั้งคือสัดส่วนขาย',
     rect(cx, top, W - right - cx, cy - top, '#EEF6F0') + rule(left, top, left, H - bottom) + rule(left, H - bottom, W - right, H - bottom)
     + rule(left, cy, W - right, cy, C.grey, 'stroke-dasharray="4 4"') + rule(cx, top, cx, H - bottom, C.grey, 'stroke-dasharray="4 4"')
     + label(0, 12, 'สัดส่วนขาย') + label(left - 6, cy + 4, `${fmt(group.popularityThresholdPct, 0, 1)}%`, 'end') + label(left - 6, H - bottom + 4, '0', 'end')
-    + label(cx, H - bottom + 18, `เฉลี่ย ${fmt(group.weightedAverageCmThb, 0, 1)}`, 'middle') + label(W - right, H - 6, 'เหลือต่อจาน (บาท) มากขึ้น →', 'end')
-    + label(left + 7, top + 14, 'Plowhorse') + label(W - right - 5, top + 14, 'Star', 'end')
-    + label(left + 7, cy + 17, 'Dog') + label(W - right - 5, cy + 17, 'Puzzle', 'end') + points);
+    + label(Math.min(Math.max(cx, left + 32), W - 40), H - bottom + 18, `เฉลี่ย ${fmt(group.weightedAverageCmThb, 0, 1)}`, 'middle') + label(W - right, H - 6, 'เหลือต่อจาน (บาท) มากขึ้น →', 'end')
+    + corners.map((corner) => label(...corner)).join('') + points);
 }
 // Pointing at a row lights its dot, and pointing at a dot lights its row.
 function linkMenu(index) {
@@ -1654,13 +1820,17 @@ function renderGp() {
   const cost = readNum($('g-cost'));
   const rate = Number($('g-rate').value);
   $('g-rate-text').textContent = `${rate}%`;
+  syncShop();
   if (!gross || cost == null) {
+    $('gp-title').textContent = 'ต้นทุนเดลิเวอรีกี่เปอร์เซ็นต์กันแน่';
     $('gp-out').innerHTML = '<p class="note">กรอกราคาขายที่มากกว่า 0 และต้นทุนก่อน จึงจะคำนวณได้</p>';
     $('gp-chart').innerHTML = '';
     $('gp-note').textContent = '';
     return;
   }
   const m = computeDeliveryChannelMargin(gross, cost, rate);
+  $('gp-title').textContent = m.foodCostPctOnGross === m.foodCostPctOnNet ? 'ต้นทุนเดลิเวอรีกี่เปอร์เซ็นต์กันแน่'
+    : `ต้นทุนเดลิเวอรี ${pct(m.foodCostPctOnGross)} หรือ ${pct(m.foodCostPctOnNet)} กันแน่`;
   $('gp-out').innerHTML = `<div class="compare">
     <div><span class="small muted">เทียบราคาเต็ม (Gross)</span><div class="num-lg">${pct(m.foodCostPctOnGross)}</div><p class="small">${fmt(cost)} ÷ ${fmt(gross)} บาท</p></div>
     <div><span class="small muted">เทียบเงินที่ได้รับจริง (Net)</span><div class="num-lg" style="color:var(--accent)">${pct(m.foodCostPctOnNet)}</div><p class="small">${fmt(cost)} ÷ ${fmt(m.netPayoutThb)} บาท หลังหัก GP</p></div></div>`;
@@ -1677,7 +1847,7 @@ function renderGp() {
       + (whole < gross && fee > 0 ? mark(`แพลตฟอร์มหัก ${baht(m.platformFeeThb)}`, rect(end + 2, top + 22, fee - 2, 38, '#F5F1EA', `stroke="${C.grey}" stroke-dasharray="4 3"`) + (fee > 56 ? label(end + 2 + fee / 2, top + 46, `GP ${fmt(m.platformFeeThb)}`, 'middle') : '')) : '');
   };
   box.innerHTML = svg(W, 146, 'เทียบต้นทุนวัตถุดิบบนราคาเต็มกับเงินที่ได้รับจริง', bar(0, `ราคาเต็ม ${fmt(gross)} บาท`, gross, m.foodCostPctOnGross) + bar(78, `ได้รับจริง ${fmt(m.netPayoutThb)} บาท`, m.netPayoutThb, m.foodCostPctOnNet));
-  $('gp-note').textContent = `${m.message} · เหลือหลังหักวัตถุดิบและ GP ${baht(m.marginAfterFeeThb)} ยังไม่หักค่าแรง ค่าเช่า และบรรจุภัณฑ์`;
+  $('gp-note').textContent = `${m.message} · เหลือหลังหักวัตถุดิบและ GP ${baht(m.marginAfterFeeThb)} ยังไม่หักค่าแรง ค่าเช่า และบรรจุภัณฑ์${rate === REAL_GP.rate ? ' · GP 41.8% มาจาก Dashboard เดิมของร้าน ส่วนต้นทุนวัตถุดิบเป็นค่าสมมติ รอใส่ต้นทุนจริงต่อจาน' : ''}`;
 }
 $('gp-form').addEventListener('input', renderGp);
 
@@ -1897,9 +2067,10 @@ const GUIDES = {
     'ลองเปลี่ยน "สาขารับได้" หรือ "นับปลายงวดได้" แล้วดูว่าส่วนต่างย้ายไปอยู่ขั้นไหน ลบตัวเลขออกเพื่อดูว่าข้อมูลที่ขาดจะขึ้น N/A',
     'สลับกราฟระหว่าง กก. กับ บาท แล้วกดแท่งเพื่อชี้ขั้นนั้นในรายละเอียดด้านล่าง',
     '"ยังอธิบายไม่ได้" แปลว่าส่วนต่างเกินช่วงคลาดเคลื่อน ให้ตรวจเอกสาร การนับ และสูตรอีกครั้ง ไม่ได้บอกว่าใครทำอะไร',
-    'ลองด่านกันสรุปผิดทั้ง 3 จุด: ตัวเลือกเสริม บิลตลาดสด และของที่ส่งระหว่างสาขา',
+    'ลองด่านกันสรุปผิดทั้ง 4 จุด: ชื่อเมนูหน้าร้านกับ LINE MAN ตัวเลือกเสริม บิลตลาดสด และของที่ส่งระหว่างสาขา',
     'กดไฟล์ตัวอย่างทีละแบบ เพื่อดูว่าระบบหยุดไฟล์เสีย ไฟล์ซ้ำ และไฟล์ที่ข้อมูลขาดที่ขั้นไหน']],
   preview: ['จังหวะขาย เมนู และเซต', [
+    'กด "โหลดค่าจริงร้านนายทองดี" เพื่อดู GP 41.8% และมาตรฐานวันอังคารของร้าน กดตัวอย่างทั่วไปเพื่อกลับ',
     'กรอกเวลาและยอดสะสม แล้วเทียบกับยอดถึงเวลาเดียวกัน ไม่ใช่ยอดเต็มวัน',
     'ติ๊กจำลองข้อมูลหาย เพื่อดูว่าระบบจะไม่เทียบกับข้อมูลที่ไม่ครบ',
     'แก้ตัวเลขเมนูเพื่อดูว่าเมนูย้ายกลุ่มเมื่อไร ชี้ที่แถวเพื่อดูจุดบนกราฟ',
@@ -1931,6 +2102,7 @@ function numberChecks() {
     ['ส่ง 10 รับ 16 เกินไป (กก.)', validateInterBranchReceipts(10, [{ receivedQty: 16 }]).overReceivedQty, 6],
     ['GP 25% ต้นทุนบนราคาเต็ม (%)', delivery.foodCostPctOnGross, 30],
     ['GP 25% ต้นทุนบนเงินที่ได้จริง (%)', delivery.foodCostPctOnNet, 40],
+    ['GP 41.8% ต้นทุนบนเงินที่ได้จริง (%)', computeDeliveryChannelMargin(REAL_GP.gross, REAL_GP.cost, REAL_GP.rate).foodCostPctOnNet, 51.55],
     ['ซอสผลิตได้ (กก.)', sauce.totalOutputQty, 8],
     ['กุ้ง Physical Yield (%)', shrimp.physicalYieldPct, 75],
     ['กุ้งเทียบเป้า (%)', shrimp.targetAchievementPct, 93.75],
@@ -2038,6 +2210,8 @@ window.addEventListener('resize', () => {
 /* ---------- start ---------- */
 renderRecon();
 selectItem(selected);
+$('a-raw').value = REAL.sampleAliasExamples[0].raw;
+renderAlias();
 renderModifier();
 renderCash();
 loadMove('over');
@@ -2049,6 +2223,7 @@ renderBundle();
 renderGp();
 renderLocation();
 fromHash();
+document.fonts?.ready.then(redraw); // label widths change once Sarabun arrives
 window.__opsReady = true;
 $('boot').hidden = true;
 probe();
