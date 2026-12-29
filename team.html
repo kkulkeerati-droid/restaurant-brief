@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Restaurant Funnel Discovery Brief</title>
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- โหลดฟอนต์แบบไม่บล็อกหน้า: เน็ตร้านช้าหรือหลุดก็ยังเปิดฟอร์มได้ทันที -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#FAF8F5; --card:#FFF; --line:#E7E2D9; --line-strong:#CDC5B8; --wash:#F4F0E9;
+  --ink:#1C1917; --muted:#665F57;
+  --terra:#C2410C; --terra-deep:#9A3412; --terra-wash:#FDF3EC;
+  --teal:#0F766E; --teal-wash:#EDF6F4; --amber:#854D0E;
+  --r:8px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:400 16px/1.6 "IBM Plex Sans Thai","Prompt","Sukhumvit Set","Thonburi","Leelawadee UI","Noto Sans Thai",sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--muted)}
+.num{text-align:right}
+
+/* ---------- ส่วนหัว ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0 18px}
+.top h1{font-size:22px;font-weight:600;line-height:1.35}
+.top p{color:var(--muted);font-size:15px}
+.top-actions{display:flex;gap:8px;flex:none}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--card);font-weight:500;font-size:15px;line-height:1.4;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--wash);border-color:var(--muted)}
+.btn.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn.primary:hover{background:var(--terra-deep);border-color:var(--terra-deep)}
+.btn.quiet{border-color:transparent;background:transparent}
+.btn.quiet:hover{background:var(--wash)}
+.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.presets{display:grid;grid-template-columns:auto 1fr 1fr auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.presets button{border:0;border-right:1px solid var(--line);background:transparent;padding:12px 18px;min-height:52px;text-align:left;font-size:15px;font-weight:500;line-height:1.45}
+.presets button:last-child{border-right:0}
+.presets button:hover{background:var(--wash)}
+.presets button:focus-visible{outline-offset:-3px}
+.presets button[aria-pressed=true]{box-shadow:inset 0 -3px var(--terra);background:var(--terra-wash)}
+
+/* ---------- โครงหน้า ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:32px;align-items:start;padding-top:24px;padding-bottom:72px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 32px 32px;margin-bottom:20px;scroll-margin-top:16px}
+.sec-head{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:baseline;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.sec-no{font-size:22px;font-weight:600;color:var(--terra);line-height:1.4}
+.sec h2{font-size:22px;font-weight:600;line-height:1.4}
+.sec-head p{grid-column:2/-1;color:var(--muted);font-size:15px}
+.sec-count{color:var(--muted);font-size:14px;white-space:nowrap}
+.sec-count.done{color:var(--teal);font-weight:600}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:24px 24px}
+.f{min-width:0;border:0;margin:0;padding:0;scroll-margin-top:90px}
+.f.full{grid-column:1/-1}
+.lab{display:flex;align-items:center;gap:8px;font-weight:500;font-size:16px;margin-bottom:7px;line-height:1.5}
+.hint{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.55}
+.err{color:var(--terra-deep);font-size:14px;margin-top:6px}
+.inp{width:100%;min-height:46px;padding:9px 13px;border:1px solid var(--line-strong);border-radius:var(--r);background:#fff;font-size:16px}
+.inp:hover{border-color:var(--muted)}
+.inp:focus{outline:2px solid var(--terra);outline-offset:-1px;border-color:var(--terra)}
+.inp::placeholder{color:#8A8279}
+.inp[aria-invalid=true]{border-color:var(--terra);background:var(--terra-wash)}
+textarea.inp{min-height:92px;resize:vertical;line-height:1.6}
+.title-inp{font-size:28px;font-weight:600;line-height:1.4;border-width:0 0 2px;border-radius:0;padding:4px 0 8px;border-color:var(--line-strong)}
+.title-inp:focus{outline:0;border-color:var(--terra)}
+.unit{position:relative}
+.unit .inp{padding-right:78px}
+.unit span{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid var(--line-strong);border-radius:var(--r);font-size:15px;line-height:1.4;background:#fff;transition:background .12s}
+.chip:hover span{background:var(--wash)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--terra);outline-offset:2px}
+
+/* ปุ่ม ? */
+.q{position:relative;flex:none;width:22px;height:22px;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--card);color:var(--muted);font-size:13px;font-weight:600;line-height:1}
+.q::after{content:"";position:absolute;inset:-11px}
+.q:hover,.q[aria-expanded=true]{border-color:var(--terra);color:var(--terra)}
+#tip{position:fixed;z-index:60;max-width:min(330px,calc(100vw - 24px));background:var(--ink);color:#FAF8F5;border-radius:var(--r);padding:12px 15px;font-size:15px;line-height:1.6;box-shadow:0 8px 24px rgba(28,25,23,.2)}
+#tip b{display:block;font-weight:600;margin-bottom:2px}
+
+/* ---------- ตารางกรอก ---------- */
+.grid-table{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.gt-head,.gt-row{display:grid;gap:10px;align-items:center;padding:10px 12px}
+.gt-head{background:var(--wash);font-size:14px;font-weight:500;color:var(--muted);line-height:1.45}
+.gt-row{border-top:1px solid var(--line)}
+.gt-row .inp{padding:8px 10px}
+.gt-row .cell-lab{display:none;font-size:14px;color:var(--muted)}
+.gt-row .out{font-weight:600;text-align:right;white-space:nowrap}
+.menus>*{grid-template-columns:minmax(110px,1.7fr) 1fr 1fr 1fr 84px 92px 36px}
+.jobs>*{grid-template-columns:minmax(96px,1.3fr) 1fr 1fr 1.1fr 1.1fr 84px 36px}
+.cap>*{grid-template-columns:64px 1fr 1fr 1fr minmax(150px,1.5fr)}
+.cap .out{white-space:normal;font-size:14px;line-height:1.45}
+.good{color:var(--teal)} .bad{color:var(--terra-deep)}
+.del{width:36px;height:44px;border:0;background:transparent;border-radius:var(--r);color:var(--muted);font-size:20px;line-height:1}
+.del:hover{background:var(--terra-wash);color:var(--terra-deep)}
+.under{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px}
+.under .btn{flex:none}
+.under p{font-size:15px;padding-top:9px}
+
+/* ---------- อัปโหลดไฟล์ ---------- */
+.drop{border:1.5px dashed var(--line-strong);border-radius:var(--r);background:var(--paper);padding:22px 20px;text-align:center;transition:background .15s,border-color .15s}
+.drop.over{border-color:var(--terra);background:var(--terra-wash)}
+.drop>b{display:block;font-weight:600}
+.drop .hint{margin-top:2px}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.up-msg{list-style:none;margin:14px 0 0;padding:0;font-size:15px}
+.up-msg li{padding:3px 0;overflow-wrap:anywhere}
+.up-part{margin-top:26px}
+.up-part h3{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stats div{padding:11px 14px;border-left:1px solid var(--line);min-width:0}
+.stats div:first-child{border-left:0}
+.stats dt{color:var(--muted);font-size:14px}
+.stats dd{margin:0;font-size:20px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.up-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.up-opts label{font-size:14px;color:var(--muted);min-width:0}
+.up-opts .inp{margin-top:4px;color:var(--ink)}
+.sample{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:var(--r)}
+.sample table{width:100%;border-collapse:collapse;font-size:14px}
+.sample caption{text-align:left;padding:8px 12px;color:var(--muted)}
+.sample th,.sample td{padding:7px 12px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
+.sample th{background:var(--wash);font-weight:500}
+.sample .hit{color:var(--teal);font-weight:600}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;list-style:none;margin:12px 0 0;padding:0}
+.files li{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
+.files img,.files .doc{display:grid;place-items:center;width:100%;height:132px;object-fit:contain;background:var(--wash);color:var(--muted);font-weight:600}
+.files .meta{display:grid;grid-template-columns:1fr 36px;align-items:center;padding:8px 6px 0 12px}
+.files .meta b{font-size:14px;font-weight:500;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .meta small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.files .inp{width:auto;margin:8px 12px 12px;padding:8px 10px;font-size:14px}
+
+/* ---------- แผงสรุป ---------- */
+.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 16px - var(--panel-top,16px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel-bar{display:none}
+.panel-body{overflow-y:auto;overscroll-behavior:contain;padding:22px 24px 8px;flex:1;min-height:0}
+.block{padding-bottom:18px;margin-bottom:18px;border-bottom:1px dashed var(--line-strong)}
+.block:last-child{border:0;margin-bottom:0}
+.block h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;margin-bottom:8px}
+.verdict{border-radius:var(--r);padding:14px 16px;background:var(--wash)}
+.verdict strong{display:block;font-size:20px;line-height:1.4;font-weight:600}
+.verdict p{font-size:15px;line-height:1.55;margin-top:3px}
+.verdict.stop{background:var(--terra-wash)} .verdict.stop strong{color:var(--terra-deep)}
+.verdict.go{background:var(--teal-wash)} .verdict.go strong{color:var(--teal)}
+.pct{display:flex;align-items:baseline;justify-content:space-between}
+.pct{font-size:15px}.pct b{font-size:20px;font-weight:600;line-height:1.3}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 16px}
+.bar i{display:block;height:100%;width:100%;background:var(--teal);transform-origin:left;transform:scaleX(0);transition:transform .25s}
+.jump{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:6px;font-size:15px;line-height:1.5}
+.jump:hover{background:var(--wash)}
+.jump span:last-child{color:var(--muted);white-space:nowrap}
+.jump .good{color:var(--teal)!important;font-weight:600}
+.receipt{font-size:15px}
+.receipt+.receipt{margin-top:16px}
+.receipt div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.receipt .total{border-top:1px solid var(--ink);margin-top:5px;padding-top:6px;font-weight:600;align-items:baseline}
+.receipt .total b{font-size:24px;line-height:1.2;font-weight:600}
+.receipt p{font-size:14px;color:var(--muted);line-height:1.55;margin-top:4px}
+.flags{list-style:none;margin:0;padding:0}
+.flags li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.flags li:first-child{border-top:0;padding-top:0}
+.flags button{border:0;background:none;padding:0;text-align:left;font-weight:600;color:var(--terra-deep);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.flags .warn button{color:var(--amber)}
+.flags button:hover{text-decoration-color:currentColor}
+.flags small{display:block;font-size:14px;color:var(--ink)}
+.panel-foot{border-top:1px solid var(--line);padding:14px 24px 16px;background:var(--card)}
+.acts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.acts .btn{padding:8px 4px;grid-column:span 2;font-size:14px}
+.acts .btn:nth-child(-n+2){grid-column:span 3;font-size:15px}
+.save-state{font-size:14px;color:var(--muted);margin-bottom:8px}
+body.client .team-only{display:none!important}
+
+/* ---------- dialog / toast ---------- */
+dialog{border:0;border-radius:12px;padding:0;width:min(620px,calc(100vw - 32px));max-height:85vh;color:var(--ink);background:var(--card);box-shadow:0 24px 64px rgba(28,25,23,.25)}
+dialog::backdrop{background:rgba(28,25,23,.45)}
+.dlg{padding:26px 28px}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.dlg h2{font-size:20px;font-weight:600}
+.dlg ol{margin:0;padding-left:22px} .dlg li{margin-bottom:10px}
+.dlg .note{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;color:var(--muted);font-size:15px}
+.saved{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.saved b{font-weight:600;overflow-wrap:anywhere} .saved small{display:block;color:var(--muted);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;border-radius:var(--r);padding:11px 18px;font-size:15px;box-shadow:0 8px 24px rgba(28,25,23,.25)}
+#toast button{flex:none;border:0;background:none;color:#FDBA8C;font-weight:600;padding:6px 2px}
+#printDoc{display:none}
+
+/* ---------- จอเล็ก ---------- */
+@media (max-width:1160px){
+  .wrap{padding:0 20px} .layout{grid-template-columns:minmax(0,1fr) 328px;gap:20px}
+  .sec{padding:24px 22px 26px}
+  .panel-body{padding:18px 18px 6px}.panel-foot{padding:12px 18px 14px}
+  .presets{grid-template-columns:1fr 1fr}
+  .presets button:nth-child(2n){border-right:0}
+  .presets button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+/* ตารางกลายเป็นการ์ดเมื่อคอลัมน์ฟอร์มแคบ */
+@media (max-width:700px),(min-width:961px) and (max-width:1240px){
+  .gt-head{display:none}
+  .gt-row{grid-template-columns:repeat(5,1fr)!important;gap:10px;padding:14px;align-items:end}
+  .gt-row:first-of-type{border-top:0}
+  .gt-row .cell-lab{display:block;margin-bottom:4px;font-weight:400;line-height:1.4}
+  .gt-row .wide{grid-column:1/-1}
+  .menus .wide,.jobs .wide{grid-column:1/-2;grid-row:1}
+  .menus .del,.jobs .del{grid-column:-2/-1;grid-row:1;justify-self:end}
+  .menus .out,.jobs .out{min-height:58px}
+  .cap .gt-row{grid-template-columns:repeat(3,1fr)!important}
+  .cap .out{text-align:left}
+}
+@media (max-width:960px){
+  .layout{display:block;padding-bottom:110px}
+  .panel{position:fixed;inset:auto 0 0;top:auto;z-index:40;border-radius:14px 14px 0 0;border-width:1px 0 0;max-height:88vh;max-height:88dvh;box-shadow:0 -6px 24px rgba(28,25,23,.1);padding-bottom:env(safe-area-inset-bottom)}
+  .panel-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;border:0;background:var(--card);padding:12px 20px;min-height:64px;text-align:left}
+  .panel-bar b{font-size:20px;font-weight:600}
+  .panel-bar span{font-size:15px;font-weight:500;line-height:1.4}
+  .panel-bar em{font-style:normal;color:var(--terra);font-weight:600;font-size:15px}
+  .panel:not(.open) .panel-body,.panel:not(.open) .panel-foot{display:none}
+  .panel.open .panel-bar{border-bottom:1px solid var(--line)}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .top{display:block;padding:18px 0 14px}
+  .top-actions{margin-top:12px} .top-actions .btn{flex:1 1 auto;padding:8px;font-size:14px}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(odd){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .files{grid-template-columns:1fr 1fr}
+  .drop{padding:18px 12px}
+  .presets button{padding:10px 12px;font-size:14px}
+  .sec{padding:20px 16px 22px;border-radius:10px;margin-bottom:14px}
+  .sec h2,.sec-no{font-size:20px}
+  .fields{grid-template-columns:1fr;gap:22px}
+  .title-inp{font-size:23px}
+  .menus .gt-row{grid-template-columns:repeat(6,1fr)!important}
+  .menus .gt-row>*{grid-column:span 2} .menus .gt-row>.out{grid-column:span 3;min-height:0;text-align:left}
+  .menus .gt-row>.wide{grid-column:1/6} .menus .gt-row>.del{grid-column:6/7}
+  .jobs .gt-row{grid-template-columns:1fr 1fr!important}
+  .jobs .gt-row>.wide{grid-column:1/-1;padding-right:46px} .jobs .gt-row>.del{grid-column:2/3}
+  .jobs .gt-row>.out{grid-column:1/-1;min-height:0;text-align:left}
+  .under{display:block}.under p{padding-top:10px}
+  .dlg{padding:20px 18px}
+  .saved{grid-template-columns:1fr 1fr}.saved>div{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- พิมพ์ / PDF ---------- */
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  html,body{background:#fff;font-size:10.5pt;line-height:1.5}
+  body>*:not(#printDoc){display:none!important}
+  #printDoc{display:block}
+  #printDoc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printDoc header{border-bottom:2px solid var(--ink);padding-bottom:8pt;margin-bottom:10pt}
+  #printDoc h1{font-size:20pt;font-weight:600;line-height:1.35}
+  #printDoc h2{font-size:12.5pt;font-weight:600;margin:12pt 0 4pt;break-after:avoid}
+  #printDoc .box{border:1px solid var(--line-strong);border-radius:6px;padding:8pt 11pt;margin-right:1px;break-inside:avoid}
+  #printDoc .box strong{font-size:13pt}
+  #printDoc ul{margin:4pt 0 0;padding-left:14pt}
+  #printDoc dl{display:grid;grid-template-columns:1fr 1fr;gap:0 16pt;margin:0}
+  #printDoc dl div{border-bottom:1px solid var(--line);padding:3pt 0;break-inside:avoid}
+  #printDoc dl .full{grid-column:1/-1}
+  #printDoc dt{color:var(--muted);font-size:9pt}
+  #printDoc dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:14pt}
+  #printDoc table{width:100%;border-collapse:collapse;margin:6pt 0;font-size:9.5pt}
+  #printDoc th,#printDoc td{border-bottom:1px solid var(--line-strong);padding:3pt 5pt;text-align:right}
+  #printDoc th:first-child,#printDoc td:first-child{text-align:left}
+  #printDoc tr{break-inside:avoid}
+  #printDoc .pfiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8pt;margin-right:1px}
+  #printDoc .pfiles div{border:1px solid var(--line-strong);border-radius:4px;padding:5pt;font-size:8.5pt;line-height:1.4;overflow-wrap:anywhere;break-inside:avoid}
+  #printDoc .pfiles img{display:block;width:100%;height:80pt;object-fit:contain;margin-bottom:4pt}
+  #printDoc footer{margin-top:12pt;font-size:8.5pt;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Restaurant Funnel Discovery Brief</h1>
+      <p>คุยตัวเลขจริงของร้าน แล้วตัดสินใจก้าวแรกด้วยกัน</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn" type="button" data-pick="json">นำเข้า JSON</button>
+      <button class="btn" id="viewBtn" type="button" aria-pressed="false">มุมมองลูกค้า</button>
+      <button class="btn" id="guideBtn" type="button">? คู่มือหน้านี้</button>
+    </div>
+  </header>
+  <nav class="presets" aria-label="เลือกข้อมูลตั้งต้น">
+    <button type="button" data-preset="blank">ร้านใหม่ (ฟอร์มว่าง)</button>
+    <button type="button" data-preset="thongdee">เคส 15:00: นายทองดี ผัดไทย หอยทอด</button>
+    <button type="button" data-preset="belle">เคส 19:00: กุ้งแช่สุดซอย (คุณเบล)</button>
+    <button type="button" id="savedBtn">รายการที่บันทึกไว้ (<span id="savedCount">0</span>)</button>
+  </nav>
+  <div class="layout">
+    <main>
+      <div id="form"></div>
+      <section class="sec" id="uploadSec">
+        <div class="sec-head"><span class="sec-no" id="upNo" aria-hidden="true"></span><h2>อัปโหลดไฟล์ประกอบ &amp; นำเข้าข้อมูล</h2><span class="sec-count" id="upCount"></span><p>POS CSV / รูปบิล·เมนู / Brief JSON</p></div>
+        <div class="drop" id="drop">
+          <b>ลากไฟล์มาวางที่นี่ หรือเลือกจากเครื่อง</b>
+          <p class="hint">วางหลายไฟล์พร้อมกันได้ ระบบแยกชนิดให้เอง</p>
+          <div class="picks">
+            <button class="btn" type="button" data-pick="json">Brief (.json)</button>
+            <button class="btn" type="button" data-pick="pos">ยอดขาย POS (.csv .tsv)</button>
+            <button class="btn" type="button" data-pick="doc">รูปหรือ PDF</button>
+          </div>
+          <input type="file" id="pick-json" accept=".json,application/json" aria-label="เลือกไฟล์ Brief JSON" hidden>
+          <input type="file" id="pick-pos" accept=".csv,.tsv,text/csv,text/tab-separated-values" aria-label="เลือกไฟล์ยอดขาย POS" hidden>
+          <input type="file" id="pick-doc" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" aria-label="เลือกรูปหรือ PDF" multiple hidden>
+        </div>
+        <ul class="up-msg" id="upMsg" role="status"></ul>
+        <div id="posBox"></div>
+        <div id="fileBox"></div>
+        <p class="hint" style="margin-top:18px">ไฟล์ถูกอ่านในเครื่องนี้เท่านั้น ระบบเก็บชื่อไฟล์ ภาพย่อ และผลสรุปยอดขาย ไม่ได้เก็บไฟล์ต้นฉบับ ให้เก็บต้นฉบับไว้เองด้วย</p>
+      </section>
+    </main>
+    <aside class="panel" id="panel" aria-label="สรุปและการตัดสินใจ">
+      <button class="panel-bar" id="panelBar" type="button" aria-expanded="false" aria-controls="panelBody">
+        <b id="barPct">0%</b><span id="barVerdict"></span><em id="barToggle">ดูสรุป</em>
+      </button>
+      <div class="panel-body" id="panelBody">
+        <div class="pct"><span>กรอกแล้ว</span><b id="pct">0%</b></div>
+        <div class="bar" role="progressbar" aria-label="ความคืบหน้าการกรอก" aria-valuemin="0" aria-valuemax="100" id="bar"><i></i></div>
+        <section class="block">
+          <div class="verdict" id="verdict" aria-live="polite"></div>
+          <div id="missing" style="margin-top:10px"></div>
+        </section>
+        <section class="block team-only">
+          <h3>จุดที่ต้องระวัง <button class="q" type="button" data-tip="flags" aria-label="อธิบายจุดที่ต้องระวัง">?</button></h3>
+          <ul class="flags" id="flags"></ul>
+        </section>
+        <section class="block">
+          <h3>จุดคืนทุนค่า Pilot <button class="q" type="button" data-tip="breakeven" aria-label="อธิบายจุดคืนทุน">?</button></h3>
+          <div id="breakeven"></div>
+        </section>
+        <section class="block">
+          <h3>ไปยังหมวด</h3>
+          <div id="secList"></div>
+        </section>
+      </div>
+      <div class="panel-foot">
+        <p class="save-state" id="saveState"></p>
+        <div class="acts">
+          <button class="btn primary" type="button" id="saveBtn">บันทึก</button>
+          <button class="btn" type="button" id="copyBtn">คัดลอกส่ง LINE</button>
+          <button class="btn" type="button" id="printBtn" title="พิมพ์ หรือ Save PDF">พิมพ์ / PDF</button>
+          <button class="btn" type="button" id="copyMdBtn" title="คัดลอกเป็น Markdown" aria-label="คัดลอก Markdown">Markdown</button>
+          <button class="btn" type="button" id="jsonBtn" title="ส่งออกไฟล์ JSON" aria-label="Export JSON">JSON</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" hidden><span></span><button type="button" hidden>ย้อนกลับ</button></div>
+
+<dialog id="guideDlg" aria-labelledby="guideTitle"><div class="dlg">
+  <div class="dlg-head"><h2 id="guideTitle">คู่มือหน้านี้</h2><button class="btn quiet" type="button" data-close>ปิด</button></div>
+  <ol>
+    <li><b>เลือกข้อมูลตั้งต้น</b> จากแถบบน เคส 15:00 และ 19:00 เติมเฉพาะข้อมูลสาธารณะ ช่องยอดขายและต้นทุนเว้นไว้ให้ถามในห้อง</li>
+    <li><b>ถามและกรอกทีละหมวด</b> กด <b>?</b> ข้างคำถามเพื่อดูว่าทำไมต้องถาม ข้อไหนยังไม่รู้ให้เว้นว่าง อย่าเดา</li>
+    <li><b>มีไฟล์อยู่แล้ว</b> ลากมาวางบนหน้านี้ได้เลย ไฟล์ POS (.csv .tsv) จะสรุปยอดให้ รูปบิล เมนู ครัว และ PDF จะแนบไปกับ Brief</li>
+    <li><b>ดูแผงสรุป</b> จอใหญ่อยู่ด้านขวา จอเล็กกดแถบล่าง รายการ "ต้องรู้ก่อนเสนอ Pilot" กดแล้วพาไปที่คำถามนั้น</li>
+    <li><b>เปิดจอให้เจ้าของร้านดู</b> กด "มุมมองลูกค้า" เพื่อซ่อนจุดที่ต้องระวัง ทั้งบนจอ ในข้อความที่คัดลอก และในไฟล์ PDF</li>
+    <li><b>จบประชุม</b> กดบันทึก แล้วคัดลอกส่ง LINE หรือ Save PDF</li>
+  </ol>
+  <p class="note">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ส่งออกไปที่อื่น ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่องจะหาไม่เจอ ให้ Export JSON เก็บสำรองไว้ แล้วกด "นำเข้า JSON" เพื่อเปิดกลับมา</p>
+</div></dialog>
+<dialog id="savedDlg" aria-labelledby="savedTitle"><div class="dlg">
+  <div class="dlg-head"><h2 id="savedTitle">รายการที่บันทึกไว้</h2><button class="btn quiet" type="button" data-close>ปิด</button></div>
+  <div id="savedList"></div>
+</div></dialog>
+<dialog id="copyDlg" aria-labelledby="copyTitle"><div class="dlg">
+  <div class="dlg-head"><h2 id="copyTitle">คัดลอกข้อความนี้</h2><button class="btn quiet" type="button" data-close>ปิด</button></div>
+  <p class="hint" style="margin-bottom:10px">เบราว์เซอร์ไม่ให้คัดลอกอัตโนมัติ เลือกข้อความทั้งหมดแล้วคัดลอกเอง</p>
+  <textarea class="inp" id="copyText" rows="12" readonly aria-label="ข้อความสรุป"></textarea>
+</div></dialog>
+<article id="printDoc"></article>
+
+<script>
+(() => {
+'use strict';
+/* ========== ค่าคงที่จากมติ Round 3 ========== */
+const PRICE = { diag: 2900, b2c: 8900, b2b: 9900 };
+const OFFER_DAYS = 14;      // วันที่เปิดข้อเสนอช่วงว่าง
+const CAP_LIMIT = 0.85;     // เพดานใช้กำลังผลิต
+const BOX_PER_PERSON = 0.7; // ค่าตัวอย่างในมติ ใช้เมื่อยังไม่กรอก
+const MIN_SPARE = 10, MIN_LEADS = 10, MIN_JOBS = 3;
+
+/* ========== คำถามทั้งหมด ========== */
+const YN = [['yes','มี'],['no','ไม่มี'],['unknown','ยังไม่แน่ใจ']];
+const isEvent = d => d.f.hasEvent === 'yes';
+const SECTIONS = [
+{ title:'ร้านและคนตัดสินใจ', intro:'รู้จักร้าน ช่องทางที่มี และคนที่อนุมัติงบ', fields:[
+  { id:'shopName', type:'title', label:'ชื่อร้าน', ph:'พิมพ์ชื่อร้าน', full:1, core:1 },
+  { id:'contact', type:'text', label:'ชื่อผู้ให้ข้อมูล', ph:'ชื่อและบทบาทในร้าน' },
+  { id:'meetDate', type:'date', label:'วันที่คุย' },
+  { id:'location', type:'text', label:'ทำเล', ph:'ย่าน ถนน หรือซอย', full:1, core:1, help:'ทำเลบอกว่าลูกค้าเดินมาเอง ขับรถมา หรือสั่งผ่านแอป และช่วงไหนน่าจะมีคน' },
+  { id:'services', type:'many', label:'ประเภทบริการ', full:1, core:1, opts:[['dinein','Dine-in'],['delivery','Delivery'],['event','Event / B2B']], help:'แต่ละทางใช้ครัวและคนชุดเดียวกัน แต่เหลือเงินไม่เท่ากัน ต้องรู้ก่อนว่าร้านรับทางไหนบ้าง' },
+  { id:'pos', type:'one', label:'POS ที่ใช้', full:1, core:1, opts:[['wongnai','Wongnai'],['foodstory','FoodStory'],['silom','SilomPOS'],['other','อื่น ๆ'],['none','ไม่มี POS']], help:'เลขบิลและยอดรายวันใช้ตรวจว่าลูกค้ากลับมาซื้อจริง ร้านที่ไม่มี POS ใช้สติกเกอร์เลขคู่แทนได้' },
+  { id:'posOther', type:'text', label:'ชื่อ POS', ph:'ระบบที่ใช้อยู่', when:d=>d.f.pos==='other' },
+  { id:'channels', type:'many', label:'ช่องทางออนไลน์ที่มี', full:1, core:1, opts:[['fb','Facebook'],['line','LINE OA'],['maps','Google Maps'],['grab','Grab'],['lineman','LINE MAN']], help:'ดูว่าลูกค้าเจอร้านจากที่ไหน และช่องทางไหนร้านเป็นเจ้าของเอง ไม่ต้องพึ่งแอป' },
+  { id:'approver', type:'text', label:'ชื่อผู้อนุมัติงบ', ph:'คนที่ตัดสินใจขั้นสุดท้าย', core:1, help:'ถ้าผู้อนุมัติไม่ได้อยู่ในห้อง ควรนัดคุยพร้อมกันก่อนเสนองาน 30 วัน จะได้ไม่ต้องเล่าต่อกันหลายทอด' },
+  { id:'approverHere', type:'one', label:'ผู้อนุมัติอยู่ในห้องไหม', opts:[['yes','อยู่'],['no','ไม่อยู่']] },
+  { id:'known', type:'area', label:'ข้อมูลที่รู้ก่อนประชุม', ph:'เมนูเด่น สิ่งที่เพิ่งเปลี่ยน หรือเรื่องที่เห็นจากเพจ', full:1 }
+]},
+{ title:'ยอดขายและกำลังผลิต', intro:'หาช่วงที่รับลูกค้าเพิ่มได้ โดยคนเดิมไม่ต้องรอนานขึ้น', fields:[
+  { id:'bills', type:'num', label:'บิลเฉลี่ยต่อวัน', unit:'บิล', core:1, help:'ใช้เป็นฐานเทียบว่าหลังทำงานแล้วบิลเพิ่มจริงไหม ควรใช้ยอดช่วงปกติ ไม่ใช่เทศกาล' },
+  { id:'ticket', type:'num', label:'ยอดเฉลี่ยต่อบิล', unit:'บาท', core:1, help:'รู้ยอดต่อบิลแล้วจะเห็นว่าควรเพิ่มจำนวนลูกค้า หรือเพิ่มของที่สั่งในแต่ละบิล' },
+  { id:'salesOut', type:'calc', full:1 },
+  { id:'busy', type:'text', label:'ช่วงที่ร้านแน่น', ph:'เช่น 11:30–13:00 และ 18:00–20:00', core:1, help:'ช่วงแน่นไม่ควรเติมลูกค้าเพิ่ม ให้เลือกเมนูที่ใช้เตาคุ้มที่สุดแทน' },
+  { id:'slack', type:'one', label:'มีช่วงที่ครัวรับเพิ่มได้ไหม', core:1, opts:[['has','มี'],['none','ไม่มี เต็มตลอด'],['unknown','ยังไม่รู้']], help:'ถ้าครัวเต็มตลอด การชวนคนมาเพิ่มจะทำให้ลูกค้ารอนานขึ้น ต้องแก้คอขวดก่อน' },
+  { id:'slackTime', type:'text', label:'ช่วงว่างที่รับเพิ่มได้', ph:'เช่น 14:00–17:00', core:1, when:d=>d.f.slack!=='none', help:'ช่วงนี้มีคนและค่าเช่าอยู่แล้ว บิลที่เพิ่มจึงมีโอกาสเหลือเงินมากที่สุด' },
+  { id:'spare', type:'num', label:'รับเพิ่มได้ต่อวัน', unit:'บิล/วัน', core:1, when:d=>d.f.slack!=='none', help:'นับเฉพาะบิลที่รับเพิ่มได้โดยลูกค้าไม่รอนานขึ้น เกณฑ์เริ่ม Pilot คืออย่างน้อย 10 บิล' },
+  { id:'bottleneck', type:'many', label:'คอขวดของครัว', full:1, core:1, opts:[['stove','เตาไม่พอ'],['staff','คนไม่พอ'],['prep','เตรียมของไม่ทัน'],['seat','ที่นั่งเต็ม'],['pack','แพ็กเดลิเวอรีช้า'],['clear','ไม่มีคอขวด']], help:'ต้องแก้จุดที่ช้าที่สุดก่อน แก้จุดอื่นแล้วจำนวนที่ขายได้ก็ไม่เพิ่ม' },
+  { id:'bottleneckNote', type:'text', label:'เล่าปัญหาครัวเพิ่ม', ph:'เกิดตอนไหน รอนานแค่ไหน' },
+  { id:'waste', type:'text', label:'ของหมดหรือเหลือทิ้ง', ph:'เช่น ศุกร์หมด 21:00 หรือเหลือวันละ 5 กล่อง', help:'ของหมดเร็วแปลว่าเสียยอด ของเหลือทิ้งแปลว่าเสียกำไร สองเรื่องนี้แก้คนละทาง' }
+]},
+{ title:'เมนูทำเงิน', intro:'ช่วงเตาเต็มดูกำไรต่อนาทีเตา ช่วงเตาว่างดูเงินเหลือต่อจาน', fields:[
+  { id:'menus', type:'menus', label:'เครื่องคิดเลขกำไรต่อนาทีเตา', full:1, core:1, help:'เงินเหลือต่อจาน = ราคาขาย − ต้นทุน แล้วหารด้วยนาทีที่ใช้เตา ถ้ากระทะเดียวทำได้หลายจาน ให้หารเวลาด้วยจำนวนจานในรอบนั้นก่อน' },
+  { id:'margin', type:'num', label:'เงินเหลือเฉลี่ยต่อบิล', unit:'บาท', core:1, help:'ยอดต่อบิล หักวัตถุดิบ บรรจุภัณฑ์ ค่าแอป และต้นทุนที่เพิ่มตามบิล ตัวเลขนี้ใช้คิดว่าต้องได้กี่บิลจึงคุ้มค่า Pilot' },
+  { id:'newMenu', type:'one', label:'เมนูใหม่ทำให้บิลโตขึ้นไหม', opts:[['add','สั่งเพิ่มจากเดิม'],['swap','สั่งแทนของเดิม'],['unknown','ยังไม่รู้']], help:'ถ้าลูกค้าสั่งเมนูใหม่แทนเมนูเดิม ยอดขายเมนูใหม่อาจดูดี แต่กำไรรวมไม่เพิ่ม' }
+]},
+{ title:'เดลิเวอรี งานเหมา และความเย็น', intro:'ดูเงินที่เหลือจริงของแต่ละทาง และวันที่ครัวต้องทำพร้อมกัน', fields:[
+  { id:'delShare', type:'num', max:100, label:'ยอดจากแอปเดลิเวอรี', unit:'%', core:1, help:'ถ้ายอดส่วนใหญ่มาจากแอป ค่าหักของแอปจะกำหนดกำไรของร้าน ไม่มีเดลิเวอรีให้ใส่ 0' },
+  { id:'gp', type:'num', max:100, label:'ค่าหักแอปรวมจริง (GP)', unit:'%', core:1, when:d=>num(d.f.delShare)!==0, help:'ใช้ยอดหักจริงรวม VAT จากรายงานเงินเข้าของแอป อย่าใช้ตัวเลขจากความจำ', hintId:'gpOut' },
+  { id:'hasEvent', type:'one', label:'รับงานเหมา / Event ไหม', full:1, core:1, opts:[['yes','รับ'],['no','ไม่รับ'],['unknown','ยังไม่แน่ใจ']], help:'งานเหมาได้เงินก้อนใหญ่ แต่ใช้ของ ตู้เย็น และคนชุดเดียวกับหน้าร้าน ต้องคิดเงินที่เสียไปด้วย' },
+  { id:'jobs', type:'jobs', label:'3 งานล่าสุด', full:1, core:1, when:isEvent, help:'นับเฉพาะงานที่ส่งมอบและเก็บเงินครบ เงินมัดจำยังไม่ใช่กำไร ช่องไหนไม่มีให้ใส่ 0' },
+  { id:'leads', type:'num', label:'คนถามงานที่งบผ่าน', unit:'ราย/เดือน', core:1, when:isEvent, help:'ถ้าปิดได้ราว 1 ใน 5 ต้องมีคนถามที่งบผ่าน 10 รายจึงได้ 2 งาน อัตรานี้เป็นสมมติฐาน ให้เทียบกับของร้านจริง' },
+  { id:'deposit', type:'num', max:100, label:'เก็บมัดจำ', unit:'%', when:isEvent, help:'มัดจำช่วยล็อกวันผลิต จุดเริ่มต้นที่เสนอคือ 50% พร้อมเงื่อนไขเลื่อน ยกเลิก และคืนเงิน' },
+  { id:'capacity', type:'capacity', label:'กำลังผลิตร่วม ศุกร์–เสาร์', full:1, core:1, when:isEvent, help:'แปลงงานเหมาเป็นจำนวนกล่อง แล้วรวมกับยอดปกติ ใช้ไม่เกิน 85% ของที่ทำไหว เผื่อของเสียและออเดอร์แทรก' },
+  { id:'boxRate', type:'num', label:'งานเหมา 1 คน ใช้กี่กล่อง', unit:'กล่อง', when:isEvent, hint:'ถ้าเว้นว่าง ใช้ 0.7 เป็นค่าตัวอย่างไปก่อน' },
+  { id:'raw', type:'one', label:'มีเมนูอาหารดิบหรือของสดแช่เย็นไหม', core:1, opts:YN, help:'อาหารดิบเสี่ยงกว่าอาหารปรุงสุก ก่อนเพิ่มยอดต้องรู้ว่าคุมความเย็นได้ตลอดทาง' },
+  { id:'cold', type:'one', label:'มีบันทึกคุมความเย็นไหม', full:1, core:1, when:d=>d.f.raw==='yes', opts:[['log','มีบันทึก'],['start','ยังไม่มี แต่พร้อมเริ่ม'],['none','ยังไม่มี และยังไม่พร้อม']], help:'จดเวลาและอุณหภูมิ 5 จุด: รับของ เข้าตู้ แพ็ก ออกรถ ส่งมอบ เป้าเบื้องต้นไม่เกิน 5°C และควรให้ผู้รู้ด้านสุขาภิบาลอาหารตรวจขั้นตอน' }
+]},
+{ title:'ลูกค้าเดิม บิล และความยินยอม', intro:'ดูว่าร้านรู้ได้อย่างไรว่าคนเดิมกลับมา', fields:[
+  { id:'proof', type:'one', label:'เก็บเลขบิลหรือใบออเดอร์ไหม', full:1, core:1, opts:[['bill','มีเลขบิล'],['slip','เก็บใบออเดอร์'],['start','ยังไม่มี แต่พร้อมเริ่ม'],['none','ยังไม่มี และไม่สะดวกเก็บ']], help:'ไม่มีหลักฐานบิล ก็บอกไม่ได้ว่าลูกค้ากลับมาเพราะสิ่งที่ทำ ร้านที่ไม่มี POS ใช้สติกเกอร์เลขเดียวกันสองดวงได้' },
+  { id:'repeatHow', type:'text', label:'รู้ได้อย่างไรว่าลูกค้าเก่ากลับมา', ph:'จำหน้าได้ เบอร์โทร แต้ม หรือยังไม่รู้', full:1 },
+  { id:'lineFans', type:'num', label:'ฐาน LINE OA', unit:'คน', core:1, help:'จำนวนคนที่ส่งข้อความหาได้จริง ใช้ประเมินค่าข้อความก่อนส่ง ไม่มี LINE OA ให้ใส่ 0' },
+  { id:'fbFans', type:'num', label:'ผู้ติดตามเพจ Facebook', unit:'คน' },
+  { id:'gReviews', type:'num', label:'รีวิว Google', unit:'รายการ', core:1, help:'คนที่ไม่เคยมามักดูรีวิวก่อนตัดสินใจ จำนวนน้อยแปลว่ามีเรื่องแก้ได้เร็ว' },
+  { id:'fbReviews', type:'num', label:'รีวิว Facebook', unit:'รายการ', core:1 },
+  { id:'consent', type:'many', label:'วิธีขอความยินยอมลูกค้า (PDPA)', full:1, core:1, opts:[['line','กดยินยอมใน LINE'],['paper','เซ็นกระดาษ'],['verbal','ถามปากเปล่า'],['never','ยังไม่เคยขอ'],['nodata','ยังไม่เก็บข้อมูลลูกค้า']], help:'ส่งข่าวหาลูกค้าได้เฉพาะคนที่ยินยอม และลูกค้าต้องถอนได้ง่าย ควรมีหลักฐานเก็บไว้ ไม่ใช่แค่ถามปากเปล่า' }
+]},
+{ title:'เป้าหมาย 30 วันและก้าวแรก', intro:'เลือกเรื่องเดียวที่สำคัญที่สุด แล้วตกลงวันเข้าดูหน้างาน', fields:[
+  { id:'goalType', type:'one', label:'ถ้าแก้ได้เรื่องเดียวใน 30 วัน', full:1, core:1, opts:[['slack','เติมช่วงร้านว่าง'],['repeat','ให้ลูกค้ากลับมาซ้ำ'],['event','เพิ่มงานเหมา'],['kitchen','แก้คอขวดครัว'],['profit','รู้กำไรจริง']], help:'หลายเป้าในเดือนเดียวจะวัดไม่ได้ว่าอะไรได้ผล จึงให้เลือกข้อเดียว' },
+  { id:'goal', type:'area', label:'เป้าหมายในคำของเจ้าของร้าน', ph:'จบ 30 วันแล้วอยากเห็นอะไรเปลี่ยนไป', full:1, core:1 },
+  { id:'track', type:'one', label:'แนวทาง Pilot 30 วัน', full:1, core:1, opts:[['b2c','หน้าร้านและลูกค้าซ้ำ 8,900 บาท'],['b2b','ระบบรับงานเหมา 9,900 บาท']], help:'ราคารวม Diagnostic 2,900 บาทแล้ว เลือกทำทีละทาง ยังไม่รวม VAT คลิป และค่าแอด' },
+  { id:'budget', type:'one', label:'งบที่ตกลงวันนี้', full:1, core:1, opts:[['diag','Diagnostic 2,900 บาท'],['pilot','Diagnostic แล้วต่อ Pilot'],['think','ขอคิดก่อน']], help:'Diagnostic ใช้ 7 วันและได้รายงาน 1 หน้า ไป / แก้ก่อน / ไม่ทำ ถ้าไม่ผ่านเกณฑ์จะไม่เก็บค่า Pilot' },
+  { id:'expect', type:'one', label:'ความคาดหวังเดือนแรก', full:1, core:1, opts:[['data','ดูตัวเลขจริงก่อนตัดสิน'],['guarantee','ต้องการให้การันตียอดหรือคืนทุน']], help:'เดือนแรกยังไม่มีข้อมูลพอให้การันตีผลได้ สิ่งที่รับปากได้คือทำงานครบและรายงานตัวเลขตามจริง' },
+  { id:'visit', type:'date', label:'วันนัดเข้าดูหน้างาน', core:1, help:'เลือกวันที่เห็นทั้งช่วงแน่นและช่วงว่าง จะได้จับเวลาครัวจริง' },
+  { id:'visitTime', type:'text', label:'ช่วงเวลา', ph:'เช่น 10:30–14:30' },
+  { id:'notes', type:'area', label:'บันทึกเพิ่มเติม', ph:'เอกสารที่ขอไว้ เรื่องที่ต้องตามต่อ', full:1 }
+]}];
+const FIELDS = SECTIONS.flatMap((s,i)=>s.fields.map(f=>Object.assign(f,{sec:i})));
+const FIELD = Object.fromEntries(FIELDS.map(f=>[f.id,f]));
+const TIPS = {
+  flags:['จุดที่ต้องระวัง','ระบบเทียบคำตอบกับเกณฑ์ก่อนเริ่ม Pilot ถ้ามีข้อสีส้มแดงแม้ข้อเดียว ให้เริ่มที่ Diagnostic ก่อน กดชื่อข้อเพื่อไปที่คำถาม'],
+  breakeven:['จุดคืนทุน','ค่า Pilot หารด้วยเงินที่เหลือจริง แล้วปัดขึ้น นับเฉพาะค่าโครงการ ยังไม่รวม VAT ของแถม ค่า LINE และค่าแอด นี่ไม่ใช่การรับประกันผล']
+};
+const ROWS = {
+  menus:{ keys:[['name','ชื่อเมนู'],['price','ราคาขาย'],['cost','ต้นทุน'],['min','นาทีเตา']], outs:[['profit','เหลือ/จาน'],['ppm','กำไร/นาที']], add:'เพิ่มเมนู' },
+  jobs:{ keys:[['name','งาน / จำนวนคน'],['got','เก็บเงินครบ'],['food','วัตถุดิบ'],['ops','คน รถ ของเสีย อุปกรณ์'],['lost','กำไรกล่องที่งดขาย']], outs:[['net','เหลือจริง']], add:'เพิ่มงาน' }
+};
+const DAYS = [['fri','ศุกร์'],['sat','เสาร์']];
+const CAPS = [['Cap','ทำได้สูงสุด (กล่อง)'],['Box','ออเดอร์ปกติ (กล่อง)'],['Ppl','งานเหมา (คน)']];
+
+/* ========== ข้อมูลตั้งต้น: เฉพาะข้อมูลสาธารณะ ========== */
+const PRESETS = {
+  blank:{},
+  thongdee:{ f:{ shopName:'นายทองดี ผัดไทย หอยทอด', location:'สามัคคี 63 ประชาชื่น', channels:['fb'], fbFans:'2100', fbReviews:'1', track:'b2c',
+      known:'ร้านรีโนเวทใหม่ ขยายเมนูข้าว เส้น ก๋วยเตี๋ยวคั่ว และทะเลทอด',
+      notes:'ขอก่อนจบประชุม: ยอดรายชั่วโมง 14 วัน · บิล 1 ใบ · ยอดปิดวัน 1 ชุด · ชื่อผู้อนุมัติ · วันเข้าดูครัว' },
+    menus:[{name:'ผัดไทย'},{name:'หอยทอด'},{name:'ก๋วยเตี๋ยวคั่ว'}] },
+  belle:{ f:{ shopName:'กุ้งแช่สุดซอย', contact:'คุณเบล', location:'บางซื่อ', services:['event'], channels:['fb'], fbFans:'1700', fbReviews:'0', hasEvent:'yes', raw:'yes', track:'b2b',
+      known:'กุ้งแช่น้ำปลากวน ข้าวด้ง รับงาน Event แคมป์ และงานเหมา\nถามเพิ่ม: "แคมป์" หมายถึงแคมป์ปิ้ง แคมป์คนงาน หรือกองถ่าย',
+      notes:'ขอก่อนจบประชุม: ตัวเลข 3 งานล่าสุด · กำลังผลิตต่อวัน · จำนวนคนถาม 90 วัน · วิธีเก็บและส่งกุ้ง · วันเข้าดูหน้างาน' },
+    menus:[{name:'กุ้งแช่น้ำปลากวน'},{name:'ข้าวด้ง'}] }
+};
+
+/* ========== ตัวช่วย ========== */
+const $ = s => document.querySelector(s);
+const $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function num(v){ // คืน null ถ้าว่างหรือไม่ใช่ตัวเลข · รับเลขไทยและ comma ได้
+  if(v==null) return null;
+  const s=String(v).replace(/[๐-๙]/g,c=>c.charCodeAt(0)-0x0E50).replace(/[,\s฿]/g,'');
+  return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : null;
+}
+const fmt = (n,dp=0) => n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:dp});
+const pad = n => String(n).padStart(2,'0');
+const today = () => { const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const thDate = s => { const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||''); return m ? new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'}) : ''; };
+const emptyRows = n => Array.from({length:n},()=>({}));
+const make = p => ({ f:Object.assign({meetDate:today()},structuredCloneSafe(p.f||{})), menus:structuredCloneSafe(p.menus||emptyRows(3)), jobs:structuredCloneSafe(p.jobs||emptyRows(3)),
+  files:structuredCloneSafe(p.files||[]), pos:structuredCloneSafe(p.pos||null) });
+function structuredCloneSafe(o){ return JSON.parse(JSON.stringify(o)); }
+const store = {
+  get(k,fb){ try{ const v=JSON.parse(localStorage.getItem(k)); return v??fb; }catch{ return fb; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch{ return false; } }
+};
+const K_SAVED='rfdb.saved.v1', K_DRAFT='rfdb.draft.v1';
+
+/* ========== สถานะ ========== */
+let D = make({}), currentId = null, preset = 'blank', savedAt = null, dirty = false;
+const visible = (f,d=D) => !f.when || f.when(d);
+const val = (id,d=D) => visible(FIELD[id],d) ? d.f[id] : undefined; // คำตอบของช่องที่ซ่อนอยู่ไม่ถูกนำมาคิด
+const nval = (id,d=D) => { const n=num(val(id,d)); return n!=null && FIELD[id].max!=null && n>FIELD[id].max ? null : n; };
+
+/* ========== การคำนวณ ========== */
+function menuCalc(r){
+  const p=num(r.price), c=num(r.cost), m=num(r.min);
+  const profit = p!=null&&c!=null ? p-c : null;
+  return { profit, ppm: profit!=null&&m>0 ? profit/m : null };
+}
+function jobCalc(r){
+  const v=['got','food','ops','lost'].map(k=>num(r[k]));
+  return { net: v.every(x=>x!=null) ? v[0]-v[1]-v[2]-v[3] : null };
+}
+function capCalc(day,d=D){
+  const [cap,box,ppl]=CAPS.map(([k])=>num(d.f[day+k]));
+  if(!cap||box==null) return null;
+  const rate=nval('boxRate',d)||BOX_PER_PERSON, limit=Math.floor(cap*CAP_LIMIT+1e-9);
+  const used=box+(ppl||0)*rate;
+  return { limit, used, ppl, over: used>limit+1e-9, maxPpl: Math.max(0,Math.floor((limit-box)/rate+1e-9)) };
+}
+function evaluate(d=D){
+  const flags=[], miss=[], f=(id)=>val(id,d);
+  const flag=(id,title,act,warn)=>flags.push({id,title,act,warn:!!warn});
+  const need=(id,label)=>miss.push({id,label});
+
+  // เงินเหลือต่อบิล: ใช้ค่าที่กรอก ถ้าไม่มีให้ประมาณจากสัดส่วนกำไรของเมนู
+  const menus=d.menus.map(r=>({r,...menuCalc(r)}));
+  const full=menus.filter(m=>m.profit!=null);
+  let margin=nval('margin',d), est=false;
+  if(margin==null && full.length && nval('ticket',d)){
+    const sum=full.reduce((s,m)=>s+num(m.r.price),0);
+    if(sum>0){ margin=nval('ticket',d)*full.reduce((s,m)=>s+m.profit,0)/sum; est=true; }
+  }
+  const bill={margin,est,need:margin>0?Math.ceil(PRICE.b2c/margin-1e-9):null};
+  if(bill.need) bill.perDay=bill.need/OFFER_DAYS;
+  const jobs=isEvent(d)?d.jobs.map(r=>({r,...jobCalc(r)})).filter(j=>j.net!=null):[];
+  const avg=jobs.length?jobs.reduce((s,j)=>s+j.net,0)/jobs.length:null;
+  const job={n:jobs.length,avg,need:avg>0?Math.ceil(PRICE.b2b/avg-1e-9):null};
+  const track=f('track')==='b2b'?'b2b':'b2c', spare=nval('spare',d);
+
+  /* เงื่อนไขที่หยุด Pilot */
+  if(f('slack')==='none') flag('slack','ครัวไม่มีช่วงรับเพิ่ม','ทำเฉพาะงานแก้คอขวดก่อน ยังไม่ชวนลูกค้าเพิ่ม');
+  if(f('raw')==='yes'&&f('cold')==='none') flag('cold','อาหารดิบไม่มีบันทึกความเย็น','หยุดแคมเปญเพิ่มยอดอาหารดิบไว้ก่อน');
+  if(f('raw')==='yes'&&f('cold')==='start') flag('cold','ยังไม่มีบันทึกความเย็น','เริ่มจดใน Diagnostic ให้ครบ 7 วันติด ก่อนเพิ่มยอดอาหารดิบ');
+  if(f('proof')==='none') flag('proof','ไม่มีเลขบิลหรือใบออเดอร์','ห้ามเคลมผลซื้อซ้ำ เพราะไม่มีหลักฐานให้ตรวจ');
+  if(f('proof')==='start') flag('proof','ยังไม่มีเลขบิลหรือใบออเดอร์','ทดลองสติกเกอร์เลขคู่ใน Diagnostic ต้องเก็บได้อย่างน้อย 95%');
+  if(f('expect')==='guarantee') flag('expect','ต้องการการันตีผลเดือนแรก','เสนอ Diagnostic เท่านั้น ห้ามรับประกันยอดหรือคืนทุน');
+  if(margin!=null&&margin<=0) flag('margin','เงินเหลือต่อบิลไม่เป็นบวก','แก้ราคาหรือต้นทุนก่อน ขายเพิ่มจะยิ่งขาดทุน');
+  if(jobs.some(j=>j.net<=0)) flag('jobs','มีงานเหมาที่ไม่เหลือเงิน','แก้ราคางานก่อนหางานเพิ่ม');
+  if(isEvent(d)) DAYS.forEach(([k,n])=>{ const c=capCalc(k,d);
+    if(c&&c.over) flag('capacity',`งานเหมาชนยอดกล่องวัน${n}`,`ใช้ ${fmt(c.used,1)} จากเพดาน ${fmt(c.limit)} กล่อง คิดค่าเสียโอกาสก่อนรับ`); });
+  if(track==='b2b'){
+    const l=nval('leads',d);
+    if(f('hasEvent')==='no') flag('hasEvent','เลือก Pilot งานเหมา แต่ร้านไม่รับงานเหมา','เปลี่ยนแนวทาง Pilot เป็นหน้าร้าน');
+    if(l!=null&&l<MIN_LEADS) flag('leads',`คนถามงานที่งบผ่านต่ำกว่า ${MIN_LEADS} ราย`,'หยุดที่ Diagnostic ยังไม่ขาย Pilot งานเหมา');
+  } else {
+    if(spare!=null&&spare<MIN_SPARE) flag('spare',`รับเพิ่มได้ไม่ถึง ${MIN_SPARE} บิลต่อวัน`,'หาช่วงว่างหรือแก้ครัวก่อนเริ่ม Pilot');
+    else if(spare!=null&&bill.need&&bill.perDay>spare) flag('spare','จุดคืนทุนเกินที่ครัวรับได้',`ต้องได้ราว ${fmt(bill.perDay,1)} บิล/วัน แต่รับเพิ่มได้ ${fmt(spare)} บิล/วัน`);
+  }
+  /* เตือน แต่ไม่หยุด */
+  if(f('approverHere')==='no') flag('approver','ผู้อนุมัติไม่ได้อยู่ในห้อง','นัดผู้อนุมัติก่อนเสนอ Pilot',1);
+  const loss=full.filter(m=>m.profit<=0);
+  if(loss.length) flag('menus','มีเมนูที่ไม่เหลือเงิน',loss.map(m=>m.r.name||'เมนูไม่มีชื่อ').join(', '),1);
+  if(f('newMenu')==='swap') flag('newMenu','เมนูใหม่แย่งยอดเมนูเดิม','ยังไม่ดันเมนูใหม่ จนกว่าจะเทียบเงินเหลือรวม',1);
+  if((f('consent')||[]).some(x=>x==='never'||x==='verbal')) flag('consent','ยังไม่มีหลักฐานความยินยอม','ยังไม่ส่งข้อความการตลาดหาลูกค้าเดิม',1);
+
+  /* สิ่งที่ต้องรู้ก่อนเสนอ Pilot */
+  if(!f('track')) need('track','แนวทาง Pilot');
+  if(track==='b2b'){
+    if(!f('hasEvent')||f('hasEvent')==='unknown') need('hasEvent','ร้านรับงานเหมาไหม');
+    if(isEvent(d)){
+      if(job.n<MIN_JOBS) need('jobs',`กำไรจริง 3 งานล่าสุด (มี ${job.n})`);
+      if(nval('leads',d)==null) need('leads','คนถามงานที่งบผ่านต่อเดือน');
+      if(DAYS.some(([k])=>!capCalc(k,d))) need('capacity','กำลังผลิตศุกร์–เสาร์');
+    }
+  } else {
+    if(!f('slack')||f('slack')==='unknown') need('slack','ช่วงที่ครัวรับเพิ่มได้');
+    if(f('slack')!=='none'&&spare==null) need('spare','รับเพิ่มได้กี่บิลต่อวัน');
+    if(nval('margin',d)==null) need('margin',est?'ยืนยันเงินเหลือต่อบิล (ตอนนี้เป็นค่าประมาณ)':'เงินเหลือต่อบิล');
+    if(!f('proof')) need('proof','วิธีเก็บบิลหรือใบออเดอร์');
+  }
+  if(!f('raw')||f('raw')==='unknown') need('raw','มีอาหารดิบหรือไม่');
+  else if(f('raw')==='yes'&&!f('cold')) need('cold','บันทึกคุมความเย็น');
+  if(!(f('approver')||'').trim()) need('approver','ผู้อนุมัติงบ');
+  if(!f('expect')) need('expect','ความคาดหวังเดือนแรก');
+
+  const stops=flags.filter(x=>!x.warn).length;
+  const started=FIELDS.some(x=>x.core&&answered(x,d));
+  const price=PRICE[track];
+  let kind,text,clientText,sub;
+  if(stops){ kind='stop'; text='ขาย Diagnostic 2,900 ก่อน'; clientText='เริ่มที่ Diagnostic 2,900 บาท';
+    sub=[`พบ ${stops} ข้อที่ต้องแก้ก่อนเสนอ Pilot`,'ใช้ 7 วันดูตัวเลขและหน้างานจริง ก่อนตัดสินใจทำต่อ']; }
+  else if(!started){ kind='none'; text=clientText='ยังไม่มีข้อมูลพอตัดสิน'; sub=['เริ่มจากชื่อร้านและยอดขาย','เริ่มจากชื่อร้านและยอดขาย']; }
+  else if(miss.length){ kind='stop'; text='ขาย Diagnostic 2,900 ก่อน'; clientText='เริ่มที่ Diagnostic 2,900 บาท';
+    sub=[`ยังขาด ${miss.length} ข้อที่ต้องรู้ก่อนเสนอ Pilot`,'ใช้ 7 วันเก็บข้อมูลที่ยังขาด แล้วค่อยตัดสินใจทำต่อ']; }
+  else { kind='go'; text=clientText='พร้อมไปต่อ Pilot';
+    const s=`รวม ${fmt(price)} บาท เริ่มจาก Diagnostic 2,900 แล้วจ่ายเพิ่ม ${fmt(price-PRICE.diag)} เมื่อทำต่อ`; sub=[s,s]; }
+  return { flags,miss,bill,job,track,menus,verdict:{kind,text,clientText,sub} };
+}
+function answered(f,d=D){
+  if(f.type==='menus') return d.menus.some(r=>menuCalc(r).ppm!=null);
+  if(f.type==='jobs') return d.jobs.filter(r=>jobCalc(r).net!=null).length>=MIN_JOBS;
+  if(f.type==='capacity') return DAYS.every(([k])=>capCalc(k,d));
+  const v=d.f[f.id];
+  if(f.type==='num') return nval(f.id,d)!=null;
+  return Array.isArray(v)?v.length>0:!!String(v||'').trim();
+}
+function progress(){
+  const secs=SECTIONS.map(s=>{ const c=s.fields.filter(f=>f.core&&visible(f)); return {done:c.filter(f=>answered(f)).length,all:c.length}; });
+  const done=secs.reduce((s,x)=>s+x.done,0), all=secs.reduce((s,x)=>s+x.all,0);
+  return {secs,pct:Math.round(done/all*100)};
+}
+
+/* ========== สร้างฟอร์ม ========== */
+const tipBtn = f => f.help ? `<button class="q" type="button" data-tip="${f.id}" aria-expanded="false" aria-label="ทำไมต้องถาม: ${esc(f.label)}">?</button>` : '';
+function fieldHTML(f){
+  if(f.type==='calc') return `<div class="f full muted" id="${f.id}" data-f="${f.id}"></div>`;
+  const cls=`f${f.full?' full':''}`, id='in-'+f.id;
+  const group=['one','many','menus','jobs','capacity'].includes(f.type);
+  const lab=`<div class="lab">${group?`<span id="lb-${f.id}">${f.label}</span>`:`<label for="${id}">${f.label}</label>`}${tipBtn(f)}</div>`;
+  let body='';
+  if(f.type==='title') body=`<input class="inp title-inp" id="${id}" data-in="${f.id}" placeholder="${f.ph}" autocomplete="off">`;
+  if(f.type==='text') body=`<input class="inp" id="${id}" data-in="${f.id}" placeholder="${f.ph||''}" autocomplete="off">`;
+  if(f.type==='date') body=`<input class="inp" type="date" id="${id}" data-in="${f.id}">`;
+  if(f.type==='area') body=`<textarea class="inp" id="${id}" data-in="${f.id}" placeholder="${f.ph||''}"></textarea>`;
+  if(f.type==='num') body=`<div class="unit"><input class="inp" id="${id}" data-in="${f.id}" data-num inputmode="decimal" autocomplete="off" aria-describedby="er-${f.id}"><span>${f.unit}</span></div><p class="err" id="er-${f.id}" hidden></p>`;
+  if(f.type==='one'||f.type==='many'){ const t=f.type==='one'?'radio':'checkbox';
+    body=`<div class="chips" role="${f.type==='one'?'radiogroup':'group'}" aria-labelledby="lb-${f.id}">${f.opts.map(([v,l])=>`<label class="chip"><input type="${t}" name="${f.id}" value="${v}" data-chip="${f.id}"><span>${l}</span></label>`).join('')}</div>`; }
+  if(ROWS[f.type]) body=`<div class="grid-table ${f.type}" id="${f.type}Table"></div>
+    <div class="under"><p id="${f.type}Note" class="muted"></p><button class="btn" type="button" data-add="${f.type}">${ROWS[f.type].add}</button></div>`;
+  if(f.type==='capacity') body=`<div class="grid-table cap"><div class="gt-head"><span>วัน</span>${CAPS.map(c=>`<span class="num">${c[1]}</span>`).join('')}<span class="num">ผล</span></div>
+    ${DAYS.map(([k,n])=>`<div class="gt-row"><b class="wide">${n}</b>${CAPS.map(([c,l])=>`<div><span class="cell-lab">${l}</span><input class="inp num" inputmode="decimal" data-num data-in="${k+c}" aria-label="${n}: ${l}" autocomplete="off"></div>`).join('')}<div class="out wide" id="cap-${k}"></div></div>`).join('')}</div>`;
+  const hint=f.hint?`<p class="hint">${f.hint}</p>`:f.hintId?`<p class="hint" id="${f.hintId}"></p>`:'';
+  return `<div class="${cls}" data-f="${f.id}">${lab}${body}${hint}</div>`;
+}
+$('#form').innerHTML=SECTIONS.map((s,i)=>`<section class="sec" id="sec${i}"><div class="sec-head"><span class="sec-no" aria-hidden="true">${i+1}</span><h2>${s.title}</h2><span class="sec-count" id="cnt${i}"></span><p>${s.intro}</p></div><div class="fields">${s.fields.map(fieldHTML).join('')}</div></section>`).join('');
+
+function renderRows(kind){
+  const c=ROWS[kind];
+  $(`#${kind}Table`).innerHTML=`<div class="gt-head">${c.keys.map(([k,l])=>`<span class="${k==='name'?'':'num'}">${l}</span>`).join('')}${c.outs.map(o=>`<span class="num">${o[1]}</span>`).join('')}<span></span></div>`+
+    D[kind].map((r,i)=>`<div class="gt-row">${c.keys.map(([k,l])=>`<div class="${k==='name'?'wide':''}"><span class="cell-lab">${l}</span><input class="inp ${k==='name'?'':'num'}" ${k==='name'?'':'inputmode="decimal" data-num'} data-list="${kind}" data-i="${i}" data-k="${k}" value="${esc(r[k])}" aria-label="แถว ${i+1}: ${l}" autocomplete="off"></div>`).join('')}${c.outs.map(([k,l])=>`<div class="out"><span class="cell-lab">${l}</span><span data-out="${kind}-${i}-${k}">–</span></div>`).join('')}<button class="del" type="button" data-del="${kind}" data-i="${i}" aria-label="ลบแถว ${i+1}">×</button></div>`).join('');
+}
+function fill(){ // เขียนค่าจากสถานะลงฟอร์ม
+  $$('[data-in]').forEach(e=>e.value=D.f[e.dataset.in]??'');
+  $$('[data-chip]').forEach(e=>{ const v=D.f[e.dataset.chip]; e.checked=Array.isArray(v)?v.includes(e.value):v===e.value; });
+  renderRows('menus'); renderRows('jobs'); renderUploads(); update();
+}
+
+/* ========== อัปเดตหน้าจอ ========== */
+const isClient = () => document.body.classList.contains('client');
+function beHTML(ev){
+  const {bill,job}=ev, line=(a,b)=>`<div><span>${a}</span><span>${b}</span></div>`;
+  let h='';
+  if(ev.track==='b2c'||bill.margin!=null){
+    h+=`<div class="receipt">${line('Pilot หน้าร้าน',fmt(PRICE.b2c)+' บาท')}${line(bill.est?'÷ เงินเหลือต่อบิล (ประมาณ)':'÷ เงินเหลือต่อบิล',bill.margin!=null?fmt(bill.margin,1)+' บาท':'รอกรอก')}
+    <div class="total"><span>ต้องได้บิลเพิ่ม</span><span>${bill.need?`<b>${fmt(bill.need)}</b> บิล`:bill.margin!=null?'ไม่คืนทุน':'–'}</span></div>
+    ${bill.need?`<p>ราว ${fmt(bill.perDay,1)} บิล/วัน ใน ${OFFER_DAYS} วันที่เปิดข้อเสนอ${bill.est?' ตัวเลขนี้ประมาณจากสัดส่วนกำไรของเมนูที่กรอก':''}</p>`:''}</div>`;
+  }
+  if(ev.track==='b2b'||isEvent(D)){
+    h+=`<div class="receipt">${line('Pilot งานเหมา',fmt(PRICE.b2b)+' บาท')}${line(job.n?`÷ เหลือเฉลี่ย (${job.n} งาน)`:'÷ เงินเหลือต่องาน',job.avg!=null?fmt(job.avg)+' บาท':'รอกรอก')}
+    <div class="total"><span>ต้องได้งานเพิ่ม</span><span>${job.need?`<b>${fmt(job.need)}</b> งาน`:job.avg!=null?'ไม่คืนทุน':'–'}</span></div>
+    ${job.need?'<p>นับเฉพาะงานที่ส่งมอบและเก็บเงินครบ</p>':''}</div>`;
+  }
+  return h;
+}
+function menuNote(ev){
+  const a=ev.menus.filter(m=>m.ppm!=null), b=ev.menus.filter(m=>m.profit!=null);
+  if(b.length<2) return 'กรอกอย่างน้อย 2 เมนูเพื่อเทียบกัน';
+  const top=(l,k)=>l.reduce((x,y)=>y[k]>x[k]?y:x), nm=m=>m.r.name||'เมนูไม่มีชื่อ';
+  const bp=top(b,'profit'), bm=a.length>1?top(a,'ppm'):null;
+  return `${bm&&bm.ppm>0?`เตาเต็ม ดัน ${nm(bm)} · `:''}${bp.profit>0?`เตาว่าง ทดลองดัน ${nm(bp)}`:'ยังไม่มีเมนูที่เหลือเงิน'}`;
+}
+function capText(k){
+  const c=capCalc(k); if(!c) return ['–',''];
+  if(c.over) return [`ใช้ ${fmt(c.used,1)} / ${fmt(c.limit)} กล่อง เกินเพดาน รับได้ไม่เกิน ${fmt(c.maxPpl)} คน`,'bad'];
+  return [`${c.ppl?`ใช้ ${fmt(c.used,1)} / ${fmt(c.limit)} กล่อง `:''}รับงานได้ถึง ${fmt(c.maxPpl)} คน`,'good'];
+}
+function update(){
+  const ev=evaluate(), pr=progress(), client=isClient();
+  FIELDS.forEach(f=>{ if(f.when) $(`[data-f="${f.id}"]`).hidden=!visible(f); });
+  // ตรวจรูปแบบตัวเลข
+  $$('[data-num]').forEach(e=>{
+    const f=FIELD[e.dataset.in], raw=e.value.trim(), n=num(raw);
+    const bad=raw!==''&&(n==null||(f&&f.max!=null&&n>f.max));
+    e.setAttribute('aria-invalid',bad);
+    const er=f&&$('#er-'+f.id); if(er){ er.hidden=!bad; er.textContent=bad?(n==null?'ใส่เป็นตัวเลขอย่างเดียว':`ใส่ได้ไม่เกิน ${f.max}`):''; }
+  });
+  const b=nval('bills'), t=nval('ticket');
+  $('#salesOut').hidden=!(b&&t); if(b&&t) $('#salesOut').textContent=`ยอดขายราว ${fmt(b*t)} บาท/วัน`;
+  const gp=nval('gp'); $('#gpOut').textContent=gp!=null&&t?`บิล ${fmt(t)} บาท ร้านได้รับ ${fmt(t*(1-gp/100),1)} บาท ก่อนหักต้นทุนอาหาร`:'ดูจากรายงานเงินเข้าของแอป';
+  const out=(k,v,dp)=>{ const e=$(`[data-out="${k}"]`); if(e){ e.textContent=v==null?'–':fmt(v,dp); e.className=v==null?'':v>0?'good':'bad'; } };
+  D.menus.forEach((r,i)=>{ const c=menuCalc(r); out(`menus-${i}-profit`,c.profit,1); out(`menus-${i}-ppm`,c.ppm,1); });
+  D.jobs.forEach((r,i)=>out(`jobs-${i}-net`,jobCalc(r).net,0));
+  $('#menusNote').textContent=menuNote(ev);
+  $('#jobsNote').textContent=ev.job.n?`เหลือเฉลี่ย ${fmt(ev.job.avg)} บาท/งาน จาก ${ev.job.n} งาน`:'กรอกครบทั้งแถวจึงจะคำนวณ ไม่มีให้ใส่ 0';
+  DAYS.forEach(([k])=>{ const [tx,c]=capText(k), e=$('#cap-'+k); e.textContent=tx; e.className='out wide '+c; });
+
+  const v=ev.verdict, vt=client?v.clientText:v.text;
+  const html=`<strong>${vt}</strong><p>${v.sub[client?1:0]}</p>`, box=$('#verdict');
+  if(box.innerHTML!==html) box.innerHTML=html; // กันโปรแกรมอ่านจอพูดซ้ำทุกตัวอักษร
+  box.className='verdict '+v.kind;
+  $('#missing').innerHTML=v.kind!=='none'&&ev.miss.length?`<p class="hint" style="margin:0 0 2px">ต้องรู้ก่อนเสนอ Pilot</p>`+ev.miss.map(m=>`<button class="jump" type="button" data-jump="${m.id}"><span>${m.label}</span><span aria-hidden="true">ถาม</span></button>`).join(''):'';
+  $('#flags').innerHTML=ev.flags.length?ev.flags.slice().sort((a,b)=>a.warn-b.warn).map(x=>`<li class="${x.warn?'warn':''}"><button type="button" data-jump="${x.id}">${x.warn?'ระวัง: ':'หยุดก่อน: '}${esc(x.title)}</button><small>${esc(x.act)}</small></li>`).join(''):`<li class="muted">${ev.miss.length?'ยังไม่พบจากคำตอบที่มี':'ไม่พบ'}</li>`;
+  $('#breakeven').innerHTML=beHTML(ev);
+  $('#pct').textContent=$('#barPct').textContent=pr.pct+'%';
+  $('#bar').setAttribute('aria-valuenow',pr.pct); $('#bar i').style.transform=`scaleX(${pr.pct/100})`;
+  $('#barVerdict').textContent=vt;
+  $('#secList').innerHTML=pr.secs.map((s,i)=>`<button class="jump" type="button" data-sec="${i}"><span>${i+1}. ${SECTIONS[i].title}</span><span class="${s.done===s.all?'good':''}">${s.done}/${s.all}</span></button>`).join('')+
+    `<button class="jump" type="button" data-sec="${SECTIONS.length}"><span>${SECTIONS.length+1}. ไฟล์ประกอบ</span><span>${D.files.length+(D.pos?1:0)} ไฟล์</span></button>`;
+  pr.secs.forEach((s,i)=>{ const e=$('#cnt'+i); e.textContent=`${s.done}/${s.all} ข้อ`; e.classList.toggle('done',s.done===s.all); });
+  $$('[data-preset]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.preset===preset)));
+  $('#savedCount').textContent=store.get(K_SAVED,[]).length;
+  $('#saveState').textContent=savedAt&&!dirty?`บันทึกแล้ว ${new Date(savedAt).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.`:currentId?'มีการแก้ไขที่ยังไม่ได้บันทึก':'ยังไม่ได้บันทึกเข้ารายการ';
+  renderPrint(ev);
+}
+let draftOk=true;
+function changed(){
+  dirty=true; hideToast(); update();
+  const ok=store.set(K_DRAFT,{D,currentId,preset,savedAt,dirty});
+  if(!ok&&draftOk) toast('เบราว์เซอร์นี้เก็บข้อมูลไม่ได้ ให้ Export JSON ก่อนปิดหน้า');
+  draftOk=ok;
+}
+
+/* ========== ข้อความสรุป ========== */
+function display(f){
+  const v=D.f[f.id];
+  if(f.opts){ const m=Object.fromEntries(f.opts); return (Array.isArray(v)?v:[v]).filter(Boolean).map(x=>m[x]||x).join(', '); }
+  if(f.type==='date') return thDate(v);
+  if(f.type==='num'){ const n=nval(f.id); return n==null?'':`${fmt(n,2)} ${f.unit}`; }
+  return String(v||'').trim();
+}
+const rowUsed = r => Object.values(r).some(x=>String(x||'').trim());
+function buildText(md){
+  const ev=evaluate(), client=isClient(), L=[];
+  const H=s=>L.push('',md?`## ${s}`:`【${s}】`), I=(a,b)=>L.push(md?`- **${a}:** ${String(b).replace(/\n/g,'  \n  ')}`:`• ${a}: ${b}`);
+  const shop=(D.f.shopName||'').trim()||'ร้านยังไม่ระบุชื่อ';
+  L.push(md?`# สรุปข้อมูลร้าน: ${shop}`:`สรุปข้อมูลร้าน: ${shop}`);
+  if(D.f.meetDate) L.push(`วันที่คุย ${thDate(D.f.meetDate)}`);
+  H('ข้อสรุปวันนี้');
+  I(client?ev.verdict.clientText:ev.verdict.text, ev.verdict.sub[client?1:0]);
+  if(ev.bill.need) I('คืนทุน Pilot หน้าร้าน',`${fmt(ev.bill.need)} บิล (เหลือบิลละ ${fmt(ev.bill.margin,1)} บาท${ev.bill.est?' ค่าประมาณ':''})`);
+  if(ev.job.need) I('คืนทุน Pilot งานเหมา',`${fmt(ev.job.need)} งานที่เก็บเงินครบ (เหลืองานละ ${fmt(ev.job.avg)} บาท)`);
+  if(ev.bill.need||ev.job.need) L.push('คิดเฉพาะค่าโครงการ ไม่รวม VAT ของแถม ค่า LINE และแอด ไม่ใช่การรับประกันผล');
+  if(!client&&ev.flags.length){ H('จุดที่ต้องระวัง'); ev.flags.forEach(x=>I(x.title,x.act)); }
+  SECTIONS.forEach((s,i)=>{
+    const items=[];
+    s.fields.filter(f=>visible(f)&&f.id!=='shopName'&&f.id!=='meetDate').forEach(f=>{
+      if(f.type==='menus') D.menus.filter(rowUsed).forEach(r=>{ const c=menuCalc(r); items.push([r.name||'เมนูไม่มีชื่อ',c.profit==null?'ยังไม่มีตัวเลขครบ':`เหลือ ${fmt(c.profit,1)} บาท/จาน${c.ppm!=null?` · ${fmt(c.ppm,1)} บาท/นาทีเตา`:''}`]); });
+      else if(f.type==='jobs') D.jobs.filter(rowUsed).forEach((r,n)=>{ const c=jobCalc(r); items.push([r.name||`งานที่ ${n+1}`,c.net==null?'ยังไม่มีตัวเลขครบ':`เหลือจริง ${fmt(c.net)} บาท`]); });
+      else if(f.type==='capacity') DAYS.forEach(([k,n])=>{ if(capCalc(k)) items.push([`กำลังผลิตวัน${n}`,capText(k)[0]]); });
+      else if(f.type!=='calc'){ const v=display(f); if(v) items.push([f.label,v]); }
+    });
+    if(items.length){ H(`${i+1}. ${s.title}`); items.forEach(x=>I(...x)); }
+  });
+  if(D.pos||D.files.length){ H('ไฟล์ประกอบ');
+    if(D.pos) I(`ยอดขาย POS (${D.pos.name})`,posLine(D.pos));
+    CATS.forEach(([k,l])=>{ const n=D.files.filter(x=>x.cat===k).map(x=>x.name); if(n.length) I(l,n.join(', ')); }); }
+  if(ev.miss.length){ H('ข้อมูลที่ยังต้องขอ'); ev.miss.forEach(m=>L.push((md?'- ':'• ')+m.label)); }
+  return L.join('\n');
+}
+function renderPrint(ev){
+  const client=isClient(), v=ev.verdict, shop=(D.f.shopName||'').trim();
+  const cell=x=>`<td>${x==null||x===''?'':esc(x)}</td>`;
+  let h=`<header><h1>${esc(shop||'ชื่อร้าน ____________________')}</h1><div>Restaurant Funnel Discovery Brief · ${thDate(D.f.meetDate)}</div></header>
+  <div class="box"><strong>${client?v.clientText:v.text}</strong><div>${v.sub[client?1:0]}</div>${ev.bill.need||ev.job.need?`<ul>${ev.bill.need?`<li>คืนทุน Pilot หน้าร้าน 8,900 บาท: ${fmt(ev.bill.need)} บิล จากเงินเหลือบิลละ ${fmt(ev.bill.margin,1)} บาท${ev.bill.est?' (ประมาณ)':''}</li>`:''}${ev.job.need?`<li>คืนทุน Pilot งานเหมา 9,900 บาท: ${fmt(ev.job.need)} งานที่เก็บเงินครบ จากเงินเหลืองานละ ${fmt(ev.job.avg)} บาท</li>`:''}</ul>`:''}</div>`;
+  if(!client&&ev.flags.length) h+=`<h2>จุดที่ต้องระวัง</h2><ul>${ev.flags.map(x=>`<li><b>${esc(x.title)}</b>: ${esc(x.act)}</li>`).join('')}</ul>`;
+  SECTIONS.forEach((s,i)=>{
+    let dl='', tables='';
+    s.fields.filter(f=>visible(f)&&f.id!=='shopName'&&f.id!=='meetDate').forEach(f=>{
+      if(f.type==='calc') return;
+      if(ROWS[f.type]){ const c=ROWS[f.type], calc=f.type==='menus'?menuCalc:jobCalc;
+        const rows=D[f.type].filter(rowUsed);
+        tables+=`<table><thead><tr>${[...c.keys,...c.outs].map(x=>`<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${(rows.length?rows:emptyRows(3)).map(r=>{ const o=calc(r); return `<tr>${c.keys.map(([k])=>cell(k==='name'?(r[k]||'\u00a0'):num(r[k])!=null?fmt(num(r[k]),2):r[k])).join('')}${c.outs.map(([k])=>cell(o[k]==null?'':fmt(o[k],1))).join('')}</tr>`; }).join('')}</tbody></table>`; }
+      else if(f.type==='capacity') tables+=`<table><thead><tr><th>วัน</th>${CAPS.map(c=>`<th>${c[1]}</th>`).join('')}<th>ผล</th></tr></thead><tbody>${DAYS.map(([k,n])=>`<tr><td>${n}</td>${CAPS.map(([c])=>cell(D.f[k+c])).join('')}<td>${capText(k)[0]}</td></tr>`).join('')}</tbody></table>`;
+      else dl+=`<div class="${f.type==='area'?'full':''}"><dt>${f.label}</dt><dd>${esc(display(f))}</dd></div>`;
+    });
+    h+=`<h2>${i+1}. ${s.title}</h2>${tables}<dl>${dl}</dl>`;
+  });
+  if(D.pos||D.files.length) h+=`<h2>${SECTIONS.length+1}. ไฟล์ประกอบ</h2>${D.pos?`<dl><div class="full"><dt>ยอดขาย POS (${esc(D.pos.name)})</dt><dd>${esc(posLine(D.pos))}</dd></div></dl>`:''}${D.files.length?`<div class="pfiles" style="margin-top:8pt">${D.files.map(x=>`<div>${x.thumb?`<img src="${esc(x.thumb)}" alt="">`:''}<b>${esc(catName(x.cat))}</b><br>${esc(x.name)}<br>${sizeText(x.size)}</div>`).join('')}</div>`:''}`;
+  h+=`<footer>จุดคืนทุนคิดเฉพาะค่าโครงการ ไม่รวม VAT ของแถม ค่า LINE และค่าแอด ไม่ใช่การรับประกันผล ช่องว่างคือข้อมูลที่ยังไม่ได้กรอก</footer>`;
+  $('#printDoc').innerHTML=h;
+}
+
+/* ========== toast + ย้อนกลับ ========== */
+let toastT, undoFn;
+function toast(msg,undo){
+  const t=$('#toast'); t.firstElementChild.textContent=msg; undoFn=undo||null; t.lastElementChild.hidden=!undo;
+  t.hidden=false; clearTimeout(toastT); toastT=setTimeout(hideToast,undo?8000:3500);
+}
+function hideToast(){ $('#toast').hidden=true; undoFn=null; }
+$('#toast button').onclick=()=>{ const u=undoFn; hideToast(); if(u) u(); };
+function snapshot(){ const s=JSON.stringify({D,currentId,preset,savedAt,dirty});
+  return ()=>{ ({D,currentId,preset,savedAt,dirty}=JSON.parse(s)); persist(); fill(); }; }
+const persist = () => store.set(K_DRAFT,{D,currentId,preset,savedAt,dirty});
+function safeName(){ return (D.f.shopName||'restaurant').trim().replace(/[\\/:*?"<>|\s]+/g,'-').slice(0,60)||'restaurant'; }
+
+/* ========== เหตุการณ์ ========== */
+const form=$('#form');
+form.addEventListener('input',e=>{
+  const x=e.target, s=x.dataset;
+  if(s.in) D.f[s.in]=x.value;
+  else if(s.list) D[s.list][+s.i][s.k]=x.value;
+  else return;
+  changed();
+});
+form.addEventListener('click',e=>{ // กดตัวเลือกเดิมซ้ำ = ล้างคำตอบ
+  const x=e.target;
+  if(x.type==='radio'&&D.f[x.name]===x.value){ x.checked=false; delete D.f[x.name]; changed(); }
+});
+form.addEventListener('change',e=>{
+  const x=e.target; if(!x.dataset.chip) return;
+  if(x.type==='radio') D.f[x.name]=x.value;
+  else D.f[x.name]=$$(`[name="${x.name}"]:checked`).map(c=>c.value);
+  // ติ๊ก Event ในหมวด 1 แล้วเปิดช่องงานเหมาในหมวด 4 ให้เลย ถ้ายังไม่ได้ตอบ
+  if(x.name==='services'&&x.value==='event'&&x.checked&&!D.f.hasEvent){ D.f.hasEvent='yes'; $('[name="hasEvent"][value="yes"]').checked=true; }
+  changed();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const s=b.dataset;
+  if(s.add){ D[s.add].push({}); renderRows(s.add); changed(); $$(`#${s.add}Table .gt-row:last-child input`)[0].focus(); }
+  if(s.del){ const u=snapshot(), used=rowUsed(D[s.del][+s.i]); D[s.del].splice(+s.i,1); if(!D[s.del].length) D[s.del].push({}); renderRows(s.del); changed(); if(used) toast('ลบแถวแล้ว',u); }
+  if(s.preset){ const had=dirty, u=snapshot(); D=make(PRESETS[s.preset]); currentId=null; savedAt=null; dirty=false; preset=s.preset; persist(); fill();
+    toast(s.preset==='blank'?'เปิดฟอร์มว่างแล้ว':'เติมข้อมูลสาธารณะแล้ว ช่องตัวเลขเว้นไว้ให้ถาม',had?u:null); }
+  if(s.jump) jump(s.jump);
+  if(s.sec){ closePanel(); (+s.sec===SECTIONS.length?$('#uploadSec'):$('#sec'+s.sec)).scrollIntoView(); }
+  if(s.pick) $('#pick-'+s.pick).click();
+  if(s.unfile) removeFile(s.unfile);
+  if(s.pos) posAction(s.pos);
+  if(s.close!==undefined) b.closest('dialog').close();
+  if(s.load) loadBrief(s.load);
+  if(s.remove) removeBrief(s.remove);
+});
+function jump(id){
+  closePanel(); const el=$(`[data-f="${id}"]`); if(!el) return;
+  el.scrollIntoView({block:'center'}); const i=el.querySelector('input,textarea'); if(i) i.focus({preventScroll:true});
+}
+/* แผงบนจอเล็ก */
+const panel=$('#panel');
+function setPanel(o){ panel.classList.toggle('open',o); $('#panelBar').setAttribute('aria-expanded',o); $('#barToggle').textContent=o?'ปิด':'ดูสรุป'; }
+const closePanel=()=>setPanel(false);
+$('#panelBar').onclick=()=>setPanel(!panel.classList.contains('open'));
+/* มุมมองลูกค้า */
+$('#viewBtn').onclick=e=>{ const c=document.body.classList.toggle('client'); e.currentTarget.setAttribute('aria-pressed',c); update(); toast(c?'ซ่อนจุดที่ต้องระวังแล้ว ทั้งบนจอ ข้อความ และ PDF':'กลับมามุมมองทีมแล้ว'); };
+$('#guideBtn').onclick=()=>$('#guideDlg').showModal();
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d) d.close(); }));
+
+/* บันทึก / โหลด / ลบ */
+$('#saveBtn').onclick=()=>{
+  if(!(D.f.shopName||'').trim()){ jump('shopName'); toast('ใส่ชื่อร้านก่อนบันทึก'); return; }
+  const list=store.get(K_SAVED,[]), id=currentId||('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), at=new Date().toISOString();
+  const next=[{id,savedAt:at,preset,data:D},...list.filter(x=>x.id!==id)];
+  if(!store.set(K_SAVED,next)){ toast('บันทึกไม่ได้ พื้นที่เบราว์เซอร์เต็มหรือถูกปิด ให้ Export JSON แทน'); return; }
+  currentId=id; savedAt=at; dirty=false; persist(); update(); toast(`บันทึก "${D.f.shopName.trim()}" แล้ว`);
+};
+function renderSaved(){
+  const l=store.get(K_SAVED,[]);
+  $('#savedList').innerHTML=l.length?l.map(x=>`<div class="saved"><div><b>${esc(x.data.f.shopName)}</b><small>บันทึก ${new Date(x.savedAt).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}${x.id===currentId?' · เปิดอยู่':''}</small></div><button class="btn" type="button" data-load="${esc(x.id)}">เปิด</button><button class="btn quiet" type="button" data-remove="${esc(x.id)}">ลบ</button></div>`).join(''):'<p class="muted">ยังไม่มีรายการ กรอกชื่อร้านแล้วกด "บันทึก" รายการจะมาอยู่ที่นี่</p>';
+}
+$('#savedBtn').onclick=()=>{ renderSaved(); $('#savedDlg').showModal(); };
+function loadBrief(id){
+  const x=store.get(K_SAVED,[]).find(y=>y.id===id); if(!x) return;
+  const had=dirty,u=snapshot(); D=make(x.data); currentId=x.id; savedAt=x.savedAt; preset=null; dirty=false;
+  persist(); fill(); $('#savedDlg').close(); toast(`เปิด "${D.f.shopName}" แล้ว`,had?u:null);
+}
+function removeBrief(id){
+  const list=store.get(K_SAVED,[]), x=list.find(y=>y.id===id); if(!x) return;
+  if(!confirm(`ลบ "${x.data.f.shopName}" ออกจากเครื่องนี้?`)) return;
+  store.set(K_SAVED,list.filter(y=>y.id!==id));
+  if(currentId===id){ currentId=null; savedAt=null; dirty=true; persist(); }
+  renderSaved(); update();
+}
+/* คัดลอก / ส่งออก / พิมพ์ */
+async function copy(md){
+  const text=buildText(md); let ok=false;
+  try{ await navigator.clipboard.writeText(text); ok=true; }
+  catch{ const t=document.createElement('textarea'); t.value=text; t.style.cssText='position:fixed;opacity:0'; document.body.append(t); t.select(); try{ ok=document.execCommand('copy'); }catch{} t.remove(); }
+  if(ok) toast(isClient()?'คัดลอกฉบับลูกค้าแล้ว':'คัดลอกฉบับทีมแล้ว มีจุดที่ต้องระวังอยู่ด้วย');
+  else { $('#copyText').value=text; $('#copyDlg').showModal(); $('#copyText').select(); }
+}
+$('#copyBtn').onclick=()=>copy(false);
+$('#copyMdBtn').onclick=()=>copy(true);
+$('#jsonBtn').onclick=()=>{
+  const ev=evaluate();
+  const out={ app:'restaurant-funnel-discovery-brief', version:1, exportedAt:new Date().toISOString(), data:D,
+    attachments:D.files.map(({name,type,size,cat})=>({name,type,size,category:catName(cat)})),
+    summary:{ completion:progress().pct, verdict:ev.verdict.text, billsToBreakEven:ev.bill.need, marginPerBill:ev.bill.margin, marginIsEstimate:ev.bill.est, jobsToBreakEven:ev.job.need, profitPerJob:ev.job.avg, flags:ev.flags, missing:ev.miss } };
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+  a.download=`discovery-brief-${safeName()}-${D.f.meetDate||today()}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('ส่งออก JSON แล้ว มีข้อมูลฉบับทีม');
+};
+
+/* ========== อัปโหลดไฟล์: อ่านในเครื่องทั้งหมด ========== */
+const CATS=[['bill','บิล / ยอดปิดวัน'],['menu','เมนู'],['kitchen','ครัว / ความเย็น'],['other','อื่น ๆ']];
+const catName=k=>(CATS.find(c=>c[0]===k)||CATS[3])[1];
+const sizeText=n=>n>=1048576?fmt(n/1048576,1)+' MB':fmt(Math.max(1,n/1024))+' KB';
+const posLine=p=>`${fmt(p.bills)} บิล ยอดรวม ${fmt(p.total,2)} บาท${p.avg!=null?` เฉลี่ยบิลละ ${fmt(p.avg,2)} บาท`:''}${p.days?` ใน ${fmt(p.days)} วัน`:''}`;
+const MAX_FILES=20, MAX_MB=25, THUMB_CHARS=20000; // ภาพย่อไม่เกินราว 15 KB ต่อรูป
+const THUMB_OK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+let posRaw=null; // ข้อมูลดิบ POS อยู่ในหน่วยความจำเท่านั้น เพราะอาจมีชื่อหรือเบอร์ลูกค้า
+$('#upNo').textContent=SECTIONS.length+1;
+
+/* --- Brief JSON: รับเฉพาะช่องที่ฟอร์มรู้จัก --- */
+function cleanBrief(o){
+  const p=o&&typeof o==='object'?(o.data||o):null;
+  const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  if(!isObj(p)||!isObj(p.f)) throw Error('ไม่ใช่ไฟล์ Brief ที่ส่งออกจากหน้านี้');
+  const txt=v=>typeof v==='string'||typeof v==='number'?String(v):'', f={meetDate:''};
+  FIELDS.forEach(x=>{ const v=p.f[x.id]; if(v==null) return;
+    if(x.opts){ const ok=x.opts.map(a=>a[0]);
+      if(x.type==='many'){ if(Array.isArray(v)) f[x.id]=v.filter(a=>ok.includes(a)); }
+      else if(ok.includes(v)) f[x.id]=v; }
+    else if(!ROWS[x.type]&&x.type!=='calc'&&x.type!=='capacity') f[x.id]=txt(v); });
+  DAYS.forEach(([d])=>CAPS.forEach(([c])=>{ if(p.f[d+c]!=null) f[d+c]=txt(p.f[d+c]); }));
+  const rows=k=>{ const r=(Array.isArray(p[k])?p[k]:[]).filter(isObj).map(x=>Object.fromEntries(ROWS[k].keys.filter(([a])=>x[a]!=null).map(([a])=>[a,txt(x[a])]))); return r.length?r:emptyRows(3); };
+  const n=v=>Number.isFinite(v)?v:null, q=p.pos;
+  return { f, menus:rows('menus'), jobs:rows('jobs'),
+    files:(Array.isArray(p.files)?p.files:[]).filter(isObj).slice(0,MAX_FILES).map(x=>({ id:newId(), name:txt(x.name)||'ไฟล์ไม่มีชื่อ', type:txt(x.type), size:n(x.size)||0, cat:CATS.some(c=>c[0]===x.cat)?x.cat:'other', thumb:typeof x.thumb==='string'&&x.thumb.length<=THUMB_CHARS*2&&THUMB_OK.test(x.thumb)?x.thumb:'' })),
+    pos:isObj(q)&&n(q.bills)!=null&&n(q.total)!=null?{ id:newId(), name:txt(q.name), rows:n(q.rows)||0, bills:q.bills, total:q.total, avg:n(q.avg), days:n(q.days), notes:(Array.isArray(q.notes)?q.notes:[]).map(txt).filter(Boolean) }:null };
+}
+const newId=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* --- POS CSV / TSV --- */
+function decode(buf){
+  const b=new Uint8Array(buf);
+  if(b[0]===0xFF&&b[1]===0xFE) return new TextDecoder('utf-16le').decode(buf);
+  if(b[0]===0xFE&&b[1]===0xFF) return new TextDecoder('utf-16be').decode(buf);
+  try{ return new TextDecoder('utf-8',{fatal:true}).decode(buf); } // ตัด BOM ให้เอง
+  catch{ return new TextDecoder('windows-874').decode(buf); }      // ไฟล์ไทยจาก Excel / POS รุ่นเก่า
+}
+function parseTable(text,sep){
+  const rows=[]; let row=[],c='',q=false;
+  const endCell=()=>{ row.push(c.trim()); c=''; }, endRow=()=>{ endCell(); if(row.some(Boolean)) rows.push(row); row=[]; };
+  for(let i=0;i<text.length;i++){ const ch=text[i];
+    if(q){ if(ch!=='"') c+=ch; else if(text[i+1]==='"'){ c+='"'; i++; } else q=false; }
+    else if(ch==='"'&&!c.trim()){ c=''; q=true; }
+    else if(ch===sep) endCell();
+    else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&text[i+1]==='\n') i++; endRow(); }
+    else c+=ch; }
+  if(c||row.length) endRow();
+  return rows;
+}
+function money(v){ // รับ ฿1,234.50 · 1,234.50 บาท · (50) = ติดลบ · เลขไทย
+  let s=String(v??'').replace(/[๐-๙]/g,c=>c.charCodeAt(0)-0x0E50).replace(/฿|บาท|THB|\s/gi,'').replace('−','-');
+  let neg=false; const m=/^\((.+)\)$/.exec(s); if(m){ neg=true; s=m[1]; } if(s[0]==='-'){ neg=true; s=s.slice(1); }
+  if(/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s=s.replace(/,/g,''); else if(/^\d+,\d{1,2}$/.test(s)) s=s.replace(',','.');
+  return /^(\d+\.?\d*|\.\d+)$/.test(s)?(neg?-1:1)*Number(s):null;
+}
+const hd=s=>String(s||'').toLowerCase().replace(/[\s_.\-:()฿]/g,'').replace(/(รวม|incl?|including|include)(vat|ภาษี|tax)/g,'');
+const AMT=[/สุทธิ|^net$|net(total|sales?|amount|amt|price)/,/grandtotal|รวมทั้งสิ้น|รวมทั้งหมด|ยอดชำระ|ยอดที่ชำระ|paid/,/ยอดรวม|ราคารวม|รวมเงิน|ยอดขาย|ยอดเงิน|จำนวนเงิน|^รวม$|^total|^amount|sales?$/,/amount|amt|total|ราคา|price/];
+const AMT_NO=/ส่วนลด|discount|ภาษี|vat|tax|ต้นทุน|cost|กำไร|profit|จำนวน(?!เงิน)|qty|quantity|count|items|bills|orders|เงินทอน|change|^tip|ทิป|ค่าบริการ|servicecharge|fee$|^gp|unit|ต่อหน่วย|ต่อชิ้น|ก่อน|before|date|วันที่/;
+const BILL=/เลข(?:ที่)?(บิล|ใบเสร็จ|ออเดอร์|รายการ|เอกสาร|ใบกำกับ)|^เลขที่$|หมายเลข|รหัสบิล|^บิล$|^ใบเสร็จ$|เลข.*คำสั่งซื้อ|bill|receipt|invoice|order|transactionid/;
+const BILL_NO=/จำนวน|count|total|amount|ยอด|date|วันที่|เวลา|time|type|ประเภท|status|สถานะ|ส่วนลด|discount|bills$|orders$|receipts$|name|ชื่อ|พนักงาน|โทร|โต๊ะ|phone/;
+const COUNT=/จำนวน(บิล|ใบเสร็จ|ออเดอร์)|(bill|order|receipt)count|numberof(bill|order|receipt)|totalbills|^(bills|orders|receipts|transactions)$/;
+const DATE=/วันที่|วันเวลา|วันขาย|^วัน$|^date|date$|datetime/;
+const isAmt=h=>!AMT_NO.test(h)&&AMT.some(r=>r.test(h)), isBill=h=>BILL.test(h)&&!BILL_NO.test(h);
+const TOTAL_ROW=/^(รวม|ยอดรวม|ผลรวม|รวมทั้งหมด|รวมทั้งสิ้น|ยอดรวมทั้งหมด|ยอดรวมทั้งสิ้น|(grand\s*|sub\s*)?total|sum)\s*:?$/i;
+function readPos(name,text){
+  // ลองทุกตัวคั่น เลือกแบบที่ได้หัวตารางชัดที่สุด บางไฟล์มีชื่อรายงานคั่นก่อนถึงหัวตาราง
+  let best=null;
+  [',','\t',';','|'].forEach(sep=>{ const rows=parseTable(text,sep);
+    rows.slice(0,20).forEach((r,i)=>{ const cells=r.filter(Boolean), h=r.map(hd);
+      const score=(h.some(isAmt)?2:0)+(h.some(isBill)?1:0)+(h.some(x=>COUNT.test(x))?1:0)+(h.some(x=>DATE.test(x))?1:0)+Math.min(cells.length,20)*.1-(cells.length<2?1.5:0)-(cells.some(x=>money(x)!=null)?2:0);
+      if(rows.length>i+1&&(!best||score>best.score+1e-9)) best={score,rows,i}; }); });
+  if(!best) throw Error('ไม่พบแถวข้อมูลในไฟล์');
+  const head=best.rows[best.i], rows=best.rows.slice(best.i+1), h=head.map(hd);
+  const numeric=c=>{ const v=rows.slice(0,200).map(r=>r[c]).filter(Boolean); return v.length>0&&v.filter(x=>money(x)!=null).length>=v.length/2; };
+  let amt=-1; for(const re of AMT){ amt=h.findIndex((x,c)=>!AMT_NO.test(x)&&re.test(x)&&numeric(c)); if(amt>=0) break; }
+  const bill=h.findIndex(isBill), count=h.findIndex((x,c)=>COUNT.test(x)&&numeric(c));
+  return { id:newId(), name, head, rows, amt, bill:bill>=0?String(bill):count>=0?'n'+count:'', count, date:h.findIndex(x=>DATE.test(x)), status:h.findIndex(x=>/สถานะ|status/.test(x)), dup:null };
+}
+const dayOf=s=>{ s=String(s||'').trim(); return !/\d/.test(s)||/^\d{1,2}[:.]\d{2}(:\d{2})?(\s*[ap]m|\s*น\.?)?$/i.test(s)?'':s.replace(/T\d.*$/,'').replace(/[\s,]+\d{1,2}[:.]\d{2}.*$/,'').trim(); };
+function sumPos(p){
+  if(p.amt<0) return null;
+  const notes=[], bills=new Map(), days=new Set(), counted=p.bill[0]==='n', bc=counted||p.bill===''?-1:+p.bill;
+  let rows=p.rows, skipTotal=0, skipVoid=0, bad=0, used=0, n=0, total=0, last=null, lastDay='';
+  rows=rows.filter(r=>{ if(r.some(x=>TOTAL_ROW.test(x))){ skipTotal++; return false; } if(p.status>=0&&/^(ยกเลิก|void|cancel)/i.test(r[p.status]||'')){ skipVoid++; return false; } return true; });
+  // แถวรวมท้ายไฟล์ที่ไม่มีคำกำกับ
+  if(rows.length>2){ const z=rows[rows.length-1], a=money(z[p.amt]), key=bc>=0?bc:p.date;
+    if(key>=0&&!z[key]&&a!=null&&Math.abs(a-rows.slice(0,-1).reduce((s,r)=>s+(money(r[p.amt])||0),0))<.01){ rows=rows.slice(0,-1); skipTotal++; } }
+  rows.forEach(r=>{ const raw=r[p.amt], a=money(raw);
+    const d=p.date>=0?dayOf(r[p.date]):'';
+    if(a==null){ if(raw) bad++; if(bc<0||!r[bc]) return; }
+    used++; if(d){ days.add(d); lastDay=d; }
+    if(bc>=0){ const k=r[bc]?JSON.stringify([d||lastDay,r[bc]]):last; last=k; // เลขบิลบางร้านเริ่มใหม่ทุกวัน จึงนับคู่กับวันที่
+      if(!bills.has(k)) bills.set(k,[]); if(a!=null) bills.get(k).push(a); }
+    else { total+=a; n+=counted?(money(r[p.count])||0):1; } });
+  let multi=false, dup=false;
+  if(bc>=0){ const g=[...bills.values()].filter(v=>v.length), m=g.filter(v=>v.length>1); multi=m.length>0;
+    // ทุกบิลที่มีหลายแถวเป็นยอดเดียวกันหมด = ไฟล์พิมพ์ยอดบิลซ้ำทุกแถวสินค้า
+    dup=p.dup??(m.length>1&&m.every(v=>v.every(x=>x===v[0])));
+    n=g.length; total=g.reduce((s,v)=>s+(dup?v[0]:v.reduce((a,b)=>a+b,0)),0); }
+  if(!used||!n) return null;
+  if(p.bill==='') notes.push('ไม่พบคอลัมน์เลขบิล จึงนับ 1 แถวเป็น 1 บิล');
+  if(skipTotal) notes.push(`ข้ามแถวผลรวม ${skipTotal} แถว`);
+  if(skipVoid) notes.push(`ข้ามบิลยกเลิก ${skipVoid} แถว`);
+  if(bad) notes.push(`อ่านยอดเงินไม่ได้ ${bad} แถว`);
+  total=Math.round(total*100)/100;
+  return { multi, dup, sum:{ id:p.id, name:p.name, rows:used, bills:n, total, avg:total/n, days:days.size||null, notes } };
+}
+
+/* --- รูปและ PDF --- */
+function makeThumb(file){
+  return new Promise((ok,no)=>{ const u=URL.createObjectURL(file), im=new Image();
+    im.onerror=()=>{ URL.revokeObjectURL(u); no(Error('เปิดรูปไม่ได้ ไฟล์อาจเสีย')); };
+    im.onload=()=>{ let out='';
+      for(const [edge,q] of [[360,.72],[320,.6],[260,.5],[180,.45],[110,.4]]){
+        const k=Math.min(1,edge/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k));
+        const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+        out=c.toDataURL('image/jpeg',q); if(out.length<=THUMB_CHARS) break; }
+      URL.revokeObjectURL(u); THUMB_OK.test(out)&&out.length<=THUMB_CHARS?ok(out):no(Error('ย่อรูปไม่ได้')); };
+    im.src=u; });
+}
+const guessCat=n=>/เมนู|menu/i.test(n)?'menu':/ครัว|ความเย็น|อุณหภูมิ|ตู้เย็น|kitchen|temp|cold|fridge/i.test(n)?'kitchen':/บิล|ใบเสร็จ|ยอดปิด|ปิดวัน|bill|receipt|slip/i.test(n)?'bill':'other';
+
+/* --- รับไฟล์ --- */
+let upBusy=false;
+async function takeFiles(list){
+  const files=[...list]; if(!files.length) return;
+  if(upBusy){ toast('กำลังอ่านไฟล์ชุดก่อนหน้า รอสักครู่'); return; }
+  upBusy=true; const msg=[], say=(ok,t)=>msg.push([ok,t]), undo=snapshot(), had=dirty; let imported=false, changedAny=false;
+  $('#upMsg').innerHTML='<li class="muted">กำลังอ่านไฟล์…</li>';
+  const ext=f=>(/\.([^.]+)$/.exec(f.name)||['',''])[1].toLowerCase();
+  const kind=f=>{ const e=ext(f); return e==='json'?0:e==='csv'||e==='tsv'?1:['jpg','jpeg','png','webp','pdf'].includes(e)?2:3; };
+  let host=D; const seen=[0,0], fresh=[];
+  try{
+    for(const f of files.sort((a,b)=>kind(a)-kind(b))){ const k=kind(f);
+      try{
+        if(k===3) throw Error(/^xlsx?$/.test(ext(f))?'เปิดใน Excel แล้วบันทึกเป็น CSV UTF-8 ก่อน':'ไม่รองรับไฟล์ชนิดนี้');
+        if(!f.size) throw Error('ไฟล์ว่าง');
+        if(f.size>MAX_MB*1048576) throw Error(`ไฟล์ใหญ่เกิน ${MAX_MB} MB`);
+        if(k<2&&seen[k]++) throw Error('รับได้ครั้งละ 1 ไฟล์สำหรับชนิดนี้ จึงใช้ไฟล์แรก');
+        let got;
+        if(k===0){ const t=decode(await f.arrayBuffer()); let o; try{ o=JSON.parse(t); }catch{ throw Error('อ่าน JSON ไม่ได้ ไฟล์อาจไม่ครบ'); } got=cleanBrief(o); }
+        else if(k===1) got=readPos(f.name,decode(await f.arrayBuffer()));
+        else {
+          if(D.files.some(x=>x.name===f.name&&x.size===f.size)) throw Error('แนบไฟล์นี้ไว้แล้ว');
+          if(D.files.length>=MAX_FILES) throw Error(`แนบได้ไม่เกิน ${MAX_FILES} ไฟล์`);
+          const pdf=ext(f)==='pdf';
+          if(pdf&&!new TextDecoder('latin1').decode(await f.slice(0,1024).arrayBuffer()).includes('%PDF-')) throw Error('ไม่ใช่ไฟล์ PDF จริง');
+          got={ id:newId(), name:f.name, type:pdf?'application/pdf':f.type||'image/'+ext(f).replace('jpg','jpeg'), size:f.size, cat:guessCat(f.name), thumb:pdf?'':await makeThumb(f) };
+        }
+        if(D!==host) throw Error('เปลี่ยน Brief ระหว่างอ่านไฟล์ ให้เลือกไฟล์อีกครั้ง');
+        if(k===0){ D=host=make(got); currentId=null; savedAt=null; preset=null; imported=true; say(1,`นำเข้า "${D.f.shopName||f.name}" เข้าฟอร์มแล้ว กรอกแล้ว ${progress().pct}%`); }
+        else if(k===1){ posRaw=got; const r=sumPos(got); D.pos=r?r.sum:{ id:got.id, name:got.name, rows:got.rows.length, bills:0, total:0, avg:null, days:null, notes:[] };
+          say(!!r,r?`อ่าน ${f.name} แล้ว`:`${f.name}: หาคอลัมน์ยอดเงินไม่เจอ เลือกคอลัมน์เองด้านล่าง`); }
+        else { D.files.push(got); fresh.push(got); }
+        changedAny=true;
+      }catch(e){ say(0,`${f.name}: ${e.message}`); }
+    }
+    if(fresh.length) say(1,`แนบแล้ว ${fresh.length} ไฟล์ ตรวจหมวดเอกสารให้ตรงด้วย`);
+    if(changedAny&&D===host){
+      changed();
+      if(!draftOk&&fresh.some(x=>x.thumb)){ // พื้นที่เต็ม: เก็บชื่อไฟล์ไว้ ตัดเฉพาะภาพย่อ
+        const keep=fresh.map(x=>x.thumb); fresh.forEach(x=>x.thumb=''); changed();
+        if(draftOk) say(0,'พื้นที่เบราว์เซอร์เต็ม จึงเก็บเฉพาะชื่อไฟล์ ไม่มีภาพย่อ'); else fresh.forEach((x,i)=>x.thumb=keep[i]);
+      }
+      if(!draftOk) say(0,'เบราว์เซอร์นี้เก็บข้อมูลไม่ได้ ให้ Export JSON ก่อนปิดหน้า');
+      fill();
+    }
+  } finally { upBusy=false; }
+  $('#upMsg').innerHTML=msg.map(([ok,t])=>`<li class="${ok?'good':'bad'}">${esc(t)}</li>`).join('');
+  const fail=msg.filter(m=>!m[0]).length;
+  if(imported){ $('#form').scrollIntoView(); toast(fail?`นำเข้า Brief แล้ว มี ${fail} เรื่องต้องดูในหมวดไฟล์ประกอบ`:msg[0][1],had?undo:null); }
+  else { $('#uploadSec').scrollIntoView({block:'start'}); toast(fail?msg.find(m=>!m[0])[1]:msg[0][1]); }
+}
+function renderUploads(){
+  $('#upMsg').innerHTML='';
+  const p=D.pos, raw=p&&posRaw&&posRaw.id===p.id?posRaw:null, r=raw&&sumPos(raw);
+  $('#upCount').textContent=`${D.files.length+(p?1:0)} ไฟล์`;
+  const opt=(v,l,cur)=>`<option value="${v}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`;
+  const cols=raw?raw.head.map((x,i)=>[i,x||`คอลัมน์ ${i+1}`]):[];
+  $('#posBox').innerHTML=!p?'':`<div class="up-part"><div class="under" style="margin-top:0"><h3 style="padding-top:9px">ยอดขายจาก ${esc(p.name)}</h3><button class="btn quiet" type="button" data-pos="remove">เอาไฟล์ออก</button></div>
+    <dl class="stats"><div><dt>แถวข้อมูล</dt><dd>${fmt(p.rows)}</dd></div><div><dt>จำนวนบิล</dt><dd>${p.avg==null?'–':fmt(p.bills)}</dd></div><div><dt>ยอดรวม (บาท)</dt><dd>${p.avg==null?'–':fmt(p.total,2)}</dd></div><div><dt>เฉลี่ยต่อบิล (บาท)</dt><dd>${p.avg==null?'–':fmt(p.avg,2)}</dd></div></dl>
+    ${p.notes.length?`<p class="hint">${esc(p.notes.join(' · '))}</p>`:''}
+    <div class="up-opts">${raw?`<label>คอลัมน์ยอดเงิน<select class="inp" id="pos-amt">${opt(-1,'เลือกคอลัมน์',raw.amt)}${cols.map(([i,l])=>opt(i,l,raw.amt)).join('')}</select></label>
+      <label>นับบิลจาก<select class="inp" id="pos-bill">${opt('','1 แถว = 1 บิล',raw.bill)}${raw.count>=0?opt('n'+raw.count,`ผลรวมของ ${raw.head[raw.count]}`,raw.bill):''}${cols.map(([i,l])=>opt(i,`เลขบิล: ${l}`,raw.bill)).join('')}</select></label>
+      ${r&&r.multi?`<label>บิลที่มีหลายแถว<select class="inp" id="pos-dup">${opt(0,'บวกยอดทุกแถว',+r.dup)}${opt(1,'ยอดซ้ำ นับครั้งเดียว',+r.dup)}</select></label>`:''}`:''}
+      <label>จำนวนวันในไฟล์<input class="inp" id="pos-days" inputmode="numeric" autocomplete="off" placeholder="ใส่เพื่อคิดบิลต่อวัน" value="${p.days??''}"></label></div>
+    ${raw?`<div class="sample" tabindex="0" role="region" aria-label="ตัวอย่าง 3 แถวแรก"><table><caption>ตัวอย่าง 3 แถวแรก</caption><thead><tr>${cols.map(([i,l])=>`<th scope="col" class="${i===raw.amt||String(i)===raw.bill?'hit':''}">${esc(l)}</th>`).join('')}</tr></thead><tbody>${raw.rows.slice(0,3).map(x=>`<tr>${cols.map(([i])=>`<td>${esc(x[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="hint">ตัวอย่างแถวไม่ถูกบันทึก เพราะอาจมีข้อมูลลูกค้า เลือกไฟล์เดิมอีกครั้งถ้าต้องการดู</p>'}
+    <div class="under"><p class="muted" id="posFillNote"></p><button class="btn primary" type="button" data-pos="fill">นำยอดเฉลี่ย/จำนวนบิลไปเติมในฟอร์ม</button></div></div>`;
+  if(p) posNote();
+  $('#fileBox').innerHTML=!D.files.length?'':`<div class="up-part"><h3>ไฟล์แนบ</h3><ul class="files">${D.files.map(x=>`<li>${x.thumb?`<img src="${esc(x.thumb)}" alt="ภาพย่อของ ${esc(x.name)}">`:`<span class="doc">${x.type==='application/pdf'?'PDF':'ไม่มีภาพย่อ'}</span>`}
+    <div class="meta"><b title="${esc(x.name)}">${esc(x.name)}<small>${sizeText(x.size)}</small></b><button class="del" type="button" data-unfile="${esc(x.id)}" aria-label="ลบ ${esc(x.name)}">×</button></div>
+    <select class="inp" data-cat="${esc(x.id)}" aria-label="หมวดของ ${esc(x.name)}">${CATS.map(([k,l])=>opt(k,l,x.cat)).join('')}</select></li>`).join('')}</ul></div>`;
+}
+const posFill=p=>({ ticket:p.avg>0?String(Math.round(p.avg*100)/100):null, bills:p.avg!=null&&p.days>0?String(Math.round(p.bills/p.days*10)/10):null });
+function posNote(){
+  const v=posFill(D.pos), a=[]; if(v.ticket) a.push(`ยอดต่อบิล ${fmt(+v.ticket,2)} บาท`); if(v.bills) a.push(`${fmt(+v.bills,1)} บิล/วัน`);
+  $('#posFillNote').textContent=a.length?`จะเติม ${a.join(' และ ')}${v.bills?'':' ใส่จำนวนวันเพื่อเติมบิลต่อวันด้วย'}`:'ยังไม่มีตัวเลขให้เติม';
+  $('[data-pos="fill"]').disabled=!a.length;
+}
+function posAction(a){
+  const u=snapshot();
+  if(a==='remove'){ D.pos=null; changed(); renderUploads(); toast('เอาไฟล์ POS ออกแล้ว ตัวเลขที่เติมในฟอร์มยังอยู่',u); return; }
+  const v=posFill(D.pos); Object.keys(v).forEach(k=>{ if(v[k]) D.f[k]=v[k]; });
+  changed(); fill(); jump(v.bills?'bills':'ticket'); toast(v.bills?'เติมบิลต่อวันและยอดต่อบิลแล้ว':'เติมยอดต่อบิลแล้ว',u);
+}
+function removeFile(id){
+  const u=snapshot(); D.files=D.files.filter(x=>x.id!==id); changed(); renderUploads(); toast('ลบไฟล์แนบแล้ว',u);
+}
+$('#uploadSec').addEventListener('change',e=>{
+  const x=e.target;
+  if(x.type==='file'){ const l=[...x.files]; x.value=''; takeFiles(l); return; }
+  if(x.dataset.cat){ D.files.find(y=>y.id===x.dataset.cat).cat=x.value; changed(); return; }
+  if(!/^pos-(amt|bill|dup)$/.test(x.id)||!posRaw) return;
+  if(x.id==='pos-amt') posRaw.amt=+x.value; if(x.id==='pos-bill'){ posRaw.bill=x.value; posRaw.dup=null; } if(x.id==='pos-dup') posRaw.dup=x.value==='1';
+  const r=sumPos(posRaw), days=D.pos.days;
+  D.pos=r?r.sum:{...D.pos,bills:0,total:0,avg:null,notes:['คอลัมน์นี้ไม่มียอดเงินที่อ่านได้']}; D.pos.days=days??D.pos.days;
+  changed(); renderUploads(); const n=document.getElementById(x.id); if(n) n.focus();
+});
+$('#uploadSec').addEventListener('input',e=>{ if(e.target.id!=='pos-days') return; const n=num(e.target.value); D.pos.days=n>0?n:null; changed(); posNote(); });
+/* วางที่ไหนของหน้าก็รับ กันเบราว์เซอร์เปิดไฟล์ทับฟอร์มที่กรอกอยู่ */
+const hasFiles=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files'), dropOver=o=>$('#drop').classList.toggle('over',o);
+addEventListener('dragover',e=>{ if(!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect='copy'; dropOver(true); });
+addEventListener('dragleave',e=>{ if(!e.relatedTarget) dropOver(false); });
+addEventListener('drop',e=>{ if(!hasFiles(e)) return; e.preventDefault(); dropOver(false); takeFiles(e.dataTransfer.files); });
+
+const baseTitle=document.title;
+addEventListener('beforeprint',()=>{ document.title=`discovery-brief-${safeName()}-${D.f.meetDate||today()}`; });
+addEventListener('afterprint',()=>{ document.title=baseTitle; });
+$('#printBtn').onclick=()=>window.print();
+
+/* HelpTip: ชี้หรือกดก็ได้ · Esc ปิด */
+const tip=$('#tip'); let tipFor=null, tipTop=0, pinned=false;
+function showTip(b){
+  if(tipFor&&tipFor!==b) hideTip();
+  const k=b.dataset.tip, [h,t]=TIPS[k]||['ทำไมต้องถามข้อนี้',FIELD[k].help];
+  tip.innerHTML=`<b>${h}</b>${esc(t)}`; tip.hidden=false; tipFor=b; b.setAttribute('aria-expanded','true'); b.setAttribute('aria-describedby','tip');
+  const r=b.getBoundingClientRect(); tipTop=r.top; const w=tip.offsetWidth, H=tip.offsetHeight;
+  tip.style.left=Math.max(12,Math.min(r.left-16,document.documentElement.clientWidth-w-12))+'px';
+  tip.style.top=(r.bottom+10+H>innerHeight-8&&r.top-H-10>8?r.top-H-10:r.bottom+10)+'px';
+}
+function hideTip(){ if(!tipFor) return; tipFor.setAttribute('aria-expanded','false'); tipFor.removeAttribute('aria-describedby'); tip.hidden=true; tipFor=null; pinned=false; }
+document.addEventListener('pointerover',e=>{ if(e.pointerType!=='mouse') return; const b=e.target.closest('[data-tip]'); if(b){ if(tipFor!==b) showTip(b); } else if(tipFor&&!pinned&&!e.target.closest('#tip')) hideTip(); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-tip]'); if(b){ if(tipFor===b&&pinned) hideTip(); else { showTip(b); pinned=true; } } else if(!e.target.closest('#tip')) hideTip(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(tipFor) hideTip(); else closePanel(); } });
+/* บนสุดของหน้าแผงเริ่มต่ำกว่าปกติ จึงลดความสูงให้ปุ่มบันทึกอยู่ในจอเสมอ */
+const fitPanel=()=>panel.style.setProperty('--panel-top',Math.max(16,Math.round($('.layout').getBoundingClientRect().top+24))+'px');
+addEventListener('scroll',fitPanel,{passive:true}); addEventListener('resize',fitPanel); fitPanel();
+addEventListener('scroll',()=>{ if(tipFor&&Math.abs(tipFor.getBoundingClientRect().top-tipTop)>4) hideTip(); },{passive:true,capture:true}); addEventListener('resize',hideTip);
+
+/* ========== เริ่ม: คืนร่างล่าสุดถ้ามี ========== */
+const dr=store.get(K_DRAFT,null);
+if(dr&&dr.D&&dr.D.f){ D=make(dr.D); currentId=dr.currentId??null; preset=dr.preset??null; savedAt=dr.savedAt??null; dirty=!!dr.dirty; }
+fill();
+})();
+</script>
+</body>
+</html>
