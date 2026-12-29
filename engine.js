@@ -2,7 +2,7 @@
 // Standard ESM. Works with Node (`import`) and browsers (`<script type="module">`).
 // Missing data returns 'N/A' or null with a reason. It is never turned into 0.
 
-export const ENGINE_VERSION = '1.0.0';
+export const ENGINE_VERSION = '2.0';
 export const NA = 'N/A';
 export const TRACKED_COST_LABEL = 'ต้นทุนเฉพาะ 5 รายการที่ติดตาม';
 export const INGEST_STAGES = Object.freeze([
@@ -918,9 +918,55 @@ function computeBundleGuard(spec) {
 
 export const LOCATION_DISCLAIMER = 'เครื่องมือช่วยคิดจากสมมติฐานที่กรอก ไม่รับประกันยอดขายหรือผลลงทุน และไม่ใช่คำแนะนำให้ลงทุน';
 
+// A warning line from vendor articles, not a validated Thai benchmark. Change it when real data exists.
+export const MAX_CAPTURE_RATE_PCT = 8;
+
+// Demand side of the scout. Returns {} when no demand input is given, so older callers see no change.
+// An unknown input gives null, never 0.
+function computeLocationDemand(input, rawBreakEvenBills, scenario) {
+  const traffic = input.dailyFootTraffic ?? null;
+  const visibility = input.visibilityMultiplier ?? null;
+  const dragPct = input.sisterStoreCannibalizationPct ?? null;
+  const projected = input.projectedBillsPerDay ?? null;
+  if (traffic === null && visibility === null && dragPct === null) return {};
+
+  if (traffic !== null) requireNumber(traffic, 'dailyFootTraffic', { min: 0 });
+  if (visibility !== null && !(isNumber(visibility) && visibility > 0 && visibility <= 1)) {
+    throw new RangeError('visibilityMultiplier must be > 0 and <= 1');
+  }
+  if (dragPct !== null && !(isNumber(dragPct) && dragPct >= 0 && dragPct < 100)) {
+    throw new RangeError('sisterStoreCannibalizationPct must be >= 0 and < 100');
+  }
+  if (projected !== null) requireNumber(projected, 'projectedBillsPerDay', { min: 0 });
+
+  const visibleTraffic = traffic > 0 ? traffic * (visibility ?? 1) : null;
+  // One buyer = one bill. Delivery orders do not walk past the shop, so this is a walk-in view.
+  const captureRate = (bills) => (scenario && visibleTraffic ? (bills / visibleTraffic) * 100 : null);
+  const required = captureRate(scenario?.breakEvenBillsPerDay);
+  const payback = captureRate(scenario?.paybackBillsPerDay);
+  const newStoreBills = scenario ? projected ?? scenario.breakEvenBillsPerDay : null;
+  const keepShare = dragPct === null ? null : 1 - dragPct / 100;
+  const hasNet = newStoreBills !== null && keepShare !== null;
+  return {
+    visibleFootTraffic: visibleTraffic === null ? null : round2(visibleTraffic),
+    requiredCaptureRatePct: required === null ? null : round2(required),
+    paybackCaptureRatePct: payback === null ? null : round2(payback),
+    overLeveragedFlag: required === null ? null : required > MAX_CAPTURE_RATE_PCT + FLOAT_EPS,
+    newStoreBillsPerDay: newStoreBills,
+    newStoreBillsBasis: newStoreBills === null ? null : projected === null ? 'break_even' : 'projected',
+    netIncrementalBillsPerDay: hasNet ? round2(newStoreBills * keepShare) : null,
+    // Bills the new shop needs so the whole chain breaks even, if sister shops earn the same per bill.
+    chainBreakEvenBillsPerDay: scenario && keepShare !== null
+      ? Math.ceil(rawBreakEvenBills / keepShare - FLOAT_EPS) : null,
+  };
+}
+
 /**
  * input = { fixedCostPerMonth (rent included), rentPerMonth, contributionMarginPerBill,
- *           investment, paybackMonths = 24, operatingDaysPerMonth = 30 }
+ *           investment, paybackMonths = 24, operatingDaysPerMonth = 30,
+ *           dailyFootTraffic?, visibilityMultiplier? (0-1), sisterStoreCannibalizationPct?,
+ *           projectedBillsPerDay? }
+ * Any of the three demand inputs adds the fields from computeLocationDemand to the result.
  */
 export function computeLocationScout(input) {
   const {
@@ -942,8 +988,12 @@ export function computeLocationScout(input) {
   const assumptions = {
     fixedCostPerMonth, rentPerMonth, contributionMarginPerBill, investment, paybackMonths, operatingDaysPerMonth,
   };
+  for (const name of ['dailyFootTraffic', 'visibilityMultiplier', 'sisterStoreCannibalizationPct', 'projectedBillsPerDay']) {
+    if (input[name] != null) assumptions[name] = input[name];
+  }
   if (contributionMarginPerBill <= 0) {
     return {
+      ...computeLocationDemand(input, null, null),
       feasible: false, reason: 'ไม่มีจุดคุ้มทุนภายใต้สมมติฐานนี้ เพราะเงินเหลือต่อบิลเป็นศูนย์หรือติดลบ',
       scenarios: [], sensitivity: null, assumptions, disclaimer: LOCATION_DISCLAIMER,
     };
@@ -969,10 +1019,282 @@ export function computeLocationScout(input) {
     }));
   }
   return {
+    ...computeLocationDemand(input, fixedCostPerMonth / contributionMarginPerBill / operatingDaysPerMonth,
+      scenario(fixedCostPerMonth, contributionMarginPerBill, operatingDaysPerMonth)),
     feasible: true, reason: null,
     scenarios: [...new Set([operatingDaysPerMonth, 26])]
       .map((days) => scenario(fixedCostPerMonth, contributionMarginPerBill, days)),
     sensitivity, assumptions, disclaimer: LOCATION_DISCLAIMER,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// h. Modifier-aware theoretical usage
+// ---------------------------------------------------------------------------
+
+const textKey = (value) => String(value ?? '').normalize('NFC').trim();
+
+/**
+ * salesLines  = [{ menu, qty, modifiers?: ['name' | { name, qty = 1, touchesItemIds? }],
+ *                  billId?, lineId?, parentLineId?, branch?, date?, isCombo?, kitchenPrepared?, touchesItemIds? }]
+ * bomMap      = { menu: { itemId: qtyPerPortion } }       {} = checked, uses no tracked item
+ * modifierMap = { modifier: { itemId: qtyChange } }       {} = checked, changes no tracked item
+ * options     = { targetItemId? }
+ *
+ * qty on a child line is the total for that line. A modifier's qty is per portion of its dish.
+ * Combo: when child dishes are listed, only they are counted, never the parent as well.
+ * An unmapped name blocks every item unless touchesItemIds says which items it uses.
+ */
+export function computeModifierAwareUsage(salesLines, bomMap, modifierMap = {}, options = {}) {
+  if (!Array.isArray(salesLines)) throw new RangeError('salesLines must be an array');
+  const targetItemId = options.targetItemId ?? null;
+  const toLookup = (map, min) => new Map(Object.entries(map ?? {}).filter(([, items]) => items != null)
+    .map(([name, items]) => {
+      const entries = Object.entries(items);
+      entries.forEach(([itemId, qty]) => requireNumber(qty, `${name}.${itemId}`, { min }));
+      return [textKey(name), entries];
+    }));
+  const bom = toLookup(bomMap, 0);
+  const modifierBom = toLookup(modifierMap, -Infinity);
+
+  const lineKey = (line, id) => (id == null ? null
+    : JSON.stringify([line.branch ?? null, line.date ?? null, line.billId ?? null, String(id)]));
+  const seen = new Set();
+  const lines = salesLines.map((line, i) => {
+    const key = lineKey(line, line.lineId);
+    if (key !== null && seen.has(key)) throw new RangeError(`salesLines[${i}] repeats line ${key}`);
+    seen.add(key);
+    return {
+      source: line, key, parentKey: lineKey(line, line.parentLineId), name: textKey(line.menu),
+      qty: requireNumber(line.qty, `salesLines[${i}].qty`, { min: 0 }),
+    };
+  });
+
+  // A parent is replaced by its child DISHES. A modifier printed as a child line leaves the dish alone.
+  const childDishes = new Map();
+  for (const line of lines) {
+    if (line.parentKey === null || !bom.has(line.name)) continue;
+    if (!childDishes.has(line.parentKey)) childDishes.set(line.parentKey, []);
+    childDishes.get(line.parentKey).push(line);
+  }
+
+  const base = new Map();
+  const extra = new Map();
+  const add = (map, entries, factor) => entries.forEach(([itemId, qty]) => {
+    map.set(itemId, (map.get(itemId) ?? 0) + qty * factor);
+  });
+  const unmapped = [];
+  const ambiguousCombos = [];
+  let comboParentsSkipped = 0;
+  let notPreparedCount = 0;
+
+  lines.forEach((line, index) => {
+    const { source, name, qty } = line;
+    if (source.kitchenPrepared === false) { notPreparedCount += 1; return; }
+    const children = source.isCombo === false || line.key === null ? undefined : childDishes.get(line.key);
+
+    if (children) {
+      comboParentsSkipped += 1;
+      // Not declared a combo and the recipes disagree: it may be a dish with a side order.
+      if (source.isCombo !== true && bom.has(name)) {
+        const difference = new Map();
+        add(difference, bom.get(name), qty);
+        children.forEach((child) => add(difference, bom.get(child.name), -child.qty));
+        const touchesItemIds = [...difference].filter(([, gap]) => Math.abs(gap) > 1e-6).map(([itemId]) => itemId);
+        if (touchesItemIds.length > 0) ambiguousCombos.push({ index, name, touchesItemIds });
+      }
+    } else if (bom.has(name)) add(base, bom.get(name), qty);
+    else if (line.parentKey !== null && modifierBom.has(name)) add(extra, modifierBom.get(name), qty);
+    else unmapped.push({ index, kind: 'menu', name, touchesItemIds: source.touchesItemIds ?? null });
+
+    for (const entry of source.modifiers ?? []) {
+      const modifier = typeof entry === 'string' ? { name: entry } : entry;
+      const modifierName = textKey(modifier.name);
+      const count = requireNumber(modifier.qty ?? 1, `salesLines[${index}].modifier.qty`, { min: 0 });
+      if (modifierBom.has(modifierName)) add(extra, modifierBom.get(modifierName), qty * count);
+      else unmapped.push({ index, kind: 'modifier', name: modifierName, touchesItemIds: modifier.touchesItemIds ?? null });
+    }
+  });
+
+  const total = new Map(base);
+  add(total, [...extra], 1);
+  for (const [itemId, qty] of total) {
+    if (qty < -FLOAT_EPS) throw new RangeError(`usage of ${itemId} is negative; check modifierMap`);
+  }
+
+  const blocks = (entry) => targetItemId === null || entry.touchesItemIds === null
+    || entry.touchesItemIds.includes(targetItemId);
+  const targetKnown = targetItemId === null
+    || [...bom.values(), ...modifierBom.values()].some((entries) => entries.some(([itemId]) => itemId === targetItemId));
+  const reasons = [];
+  if (lines.length === 0) reasons.push('no_sales_lines');
+  if (!targetKnown) reasons.push('target_not_in_any_recipe');
+  if (unmapped.some(blocks)) reasons.push('unmapped_lines');
+  if (ambiguousCombos.some(blocks)) reasons.push('ambiguous_combo');
+
+  const toObject = (map) => Object.fromEntries([...map].map(([itemId, qty]) => [itemId, round6(qty)]));
+  return {
+    targetItemId, targetUsageQty: targetItemId === null || !targetKnown ? null : round6(total.get(targetItemId) ?? 0),
+    usageByItem: toObject(total), baseUsageByItem: toObject(base), modifierUsageByItem: toObject(extra),
+    lineCount: lines.length, unmappedCount: unmapped.length, unmapped, ambiguousCombos,
+    comboParentsSkipped, notPreparedCount,
+    canConcludeVariance: reasons.length === 0, reasons,
+    message: reasons.length === 0 ? 'จับคู่สูตรครบ ใช้เทียบส่วนต่างได้'
+      : 'ยังจับคู่รายการขายกับสูตรไม่ครบ จึงห้ามสรุปส่วนต่างของวัตถุดิบนี้',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// i. Cash market slips
+// ---------------------------------------------------------------------------
+
+const SLIP_LOOKALIKE_TOLERANCE = 0.05;
+
+/**
+ * fmhReceipts = [{ receiptId?, lineNo?, itemId, qty, unit?, valueThb?, branch?, date?, eventId?, lotNo?, replacesSlipId? }]
+ * cashSlips   = [{ slipId?, status: 'verified' | 'pending', ...same fields }]
+ * A slip is replaced by the FMH receipt with the same event, lot or replacesSlipId (same item and branch).
+ * A look-alike without a shared reference stays counted, but blocks the conclusion until a person decides.
+ */
+export function reconcileCashMarketSlips(fmhReceipts = [], cashSlips = []) {
+  const units = new Map();
+  const check = (list, label) => list.map((row, i) => {
+    if (!row.itemId) throw new RangeError(`${label}[${i}].itemId is required`);
+    requireNumber(row.qty, `${label}[${i}].qty`, { min: 0 });
+    if (row.valueThb != null) requireNumber(row.valueThb, `${label}[${i}].valueThb`, { min: 0 });
+    if (row.unit != null) {
+      if (units.has(row.itemId) && units.get(row.itemId) !== row.unit) {
+        throw new RangeError(`${row.itemId} mixes units; convert to the base unit first`);
+      }
+      units.set(row.itemId, row.unit);
+    }
+    return row;
+  });
+  const same = (a, b) => a != null && a === b;
+  const sameScope = (a, b) => a.itemId === b.itemId && (a.branch == null || b.branch == null || a.branch === b.branch);
+  const conflicts = [];
+  // Drop exact repeats. A repeat with another quantity is a conflict that needs a person.
+  const unique = (list, isRepeat, duplicates) => list.reduce((kept, row) => {
+    const first = kept.find((other) => sameScope(other, row) && isRepeat(other, row));
+    if (!first) return [...kept, row];
+    duplicates.push(row);
+    if (Math.abs(first.qty - row.qty) > FLOAT_EPS) conflicts.push({ kept: first, dropped: row });
+    return kept;
+  }, []);
+
+  const duplicateReceipts = [];
+  const duplicateSlips = [];
+  const receipts = unique(check(fmhReceipts, 'fmhReceipts'),
+    (a, b) => same(a.receiptId, b.receiptId) && (a.lineNo ?? null) === (b.lineNo ?? null), duplicateReceipts);
+  const slips = unique(check(cashSlips, 'cashSlips'),
+    (a, b) => same(a.slipId, b.slipId) || same(a.eventId, b.eventId), duplicateSlips);
+
+  const sameEvent = (slip, receipt) => sameScope(slip, receipt) && (same(slip.eventId, receipt.eventId)
+    || same(slip.lotNo, receipt.lotNo) || same(slip.slipId, receipt.replacesSlipId));
+  const replacedSlips = slips.filter((slip) => receipts.some((receipt) => sameEvent(slip, receipt)));
+  const countedSlips = slips.filter((slip) => !replacedSlips.includes(slip));
+
+  // FMH wins, but a different quantity is reported. One lot may be split over several receipts or slips.
+  const quantityMismatches = [];
+  for (const slip of replacedSlips) {
+    const matching = receipts.filter((receipt) => sameEvent(slip, receipt));
+    const siblings = replacedSlips.filter((other) => matching.some((receipt) => sameEvent(other, receipt)));
+    const fmhQty = round6(sumBy(matching, (row) => row.qty));
+    const slipQty = round6(sumBy(siblings, (row) => row.qty));
+    if (Math.abs(fmhQty - slipQty) > FLOAT_EPS) quantityMismatches.push({ slip, fmhQty, slipQty });
+  }
+  const freeReceipts = receipts.filter((receipt) => !replacedSlips.some((slip) => sameEvent(slip, receipt)));
+  const possibleDuplicates = countedSlips.flatMap((slip) => freeReceipts
+    .filter((receipt) => sameScope(slip, receipt) && same(slip.date, receipt.date)
+      && !(slip.eventId != null && receipt.eventId != null)
+      && Math.abs(slip.qty - receipt.qty) <= SLIP_LOOKALIKE_TOLERANCE * Math.max(slip.qty, receipt.qty) + FLOAT_EPS)
+    .map((receipt) => ({ slip, receipt })));
+
+  const actualReceipts = [...receipts.map((row) => ({ ...row, source: 'fmh' })),
+    ...countedSlips.map((row) => ({ ...row, source: 'cash_slip' }))];
+  const totalQty = (rows) => round6(sumBy(rows, (row) => row.qty));
+  const totalsByItem = Object.fromEntries([...new Set(actualReceipts.map((row) => row.itemId))].map((itemId) => {
+    const rows = actualReceipts.filter((row) => row.itemId === itemId);
+    return [itemId, {
+      qty: totalQty(rows), fmhQty: totalQty(rows.filter((row) => row.source === 'fmh')),
+      cashSlipQty: totalQty(rows.filter((row) => row.source === 'cash_slip')),
+      valueThb: rows.some((row) => row.valueThb == null) ? null : round2(sumBy(rows, (row) => row.valueThb)),
+    }];
+  }));
+
+  const pendingSlipCount = countedSlips.filter((slip) => slip.status !== 'verified').length;
+  const reasons = [];
+  if (pendingSlipCount > 0) reasons.push('slips_not_verified');
+  if (possibleDuplicates.length > 0) reasons.push('possible_duplicate');
+  if (quantityMismatches.length > 0) reasons.push('quantity_mismatch');
+  if (conflicts.length > 0) reasons.push('conflicting_repeat');
+  return {
+    actualReceipts, totalsByItem, replacedSlips, duplicateSlips, duplicateReceipts, possibleDuplicates,
+    quantityMismatches, conflicts, pendingSlipCount, canConcludeVariance: reasons.length === 0, reasons,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// j. Inter-branch receipts
+// ---------------------------------------------------------------------------
+
+/**
+ * One delivery line. receiptsList = [{ receiptId?, receivedQty, returnedQty? }]
+ * What has not arrived is inTransitQty. It is open, not lost: only a person with evidence can close it.
+ */
+export function validateInterBranchReceipts(sentQty, receiptsList = []) {
+  requireNumber(sentQty, 'sentQty', { min: 0 });
+  receiptsList.forEach((row, i) => {
+    requireNumber(row.receivedQty, `receiptsList[${i}].receivedQty`, { min: 0 });
+    requireNumber(row.returnedQty ?? 0, `receiptsList[${i}].returnedQty`, { min: 0 });
+  });
+  const receivedQty = round6(sumBy(receiptsList, (row) => row.receivedQty));
+  const returnedQty = round6(sumBy(receiptsList, (row) => row.returnedQty ?? 0));
+  const remaining = round6(sentQty - receivedQty - returnedQty);
+  const ids = receiptsList.map((row) => row.receiptId).filter((id) => id != null);
+
+  let status = 'complete';
+  if (remaining < 0) status = 'rejected_over_receipt';
+  else if (new Set(ids).size !== ids.length) status = 'rejected_duplicate_receipt';
+  else if (remaining > 0) status = receiptsList.length === 0 ? 'in_transit' : 'partially_received';
+  const valid = !status.startsWith('rejected');
+  const messages = {
+    complete: 'รับและคืนครบตามที่ส่ง',
+    in_transit: 'ของอยู่ระหว่างทาง ไม่นับเป็นของสูญเสีย',
+    partially_received: 'รับแล้วบางส่วน ที่เหลือรอตรวจ ไม่นับเป็นของสูญเสีย',
+    rejected_over_receipt: 'ยอดรับรวมคืนเกินยอดที่ส่ง จึงไม่รับรายการนี้',
+    rejected_duplicate_receipt: 'เลขใบรับซ้ำ จึงไม่รับรายการนี้',
+  };
+  return {
+    valid, status, sentQty, receivedQty, returnedQty, inTransitQty: valid ? remaining : null,
+    overReceivedQty: remaining < 0 ? round6(-remaining) : 0, flaggedAsLoss: false, message: messages[status],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// k. Delivery channel margin
+// ---------------------------------------------------------------------------
+
+/**
+ * grossSales = menu price sold before the platform fee. gpRatePct = everything the platform keeps,
+ * in percent of gross (include VAT on the fee if it is charged). Same food, two denominators.
+ */
+export function computeDeliveryChannelMargin(grossSales, ingredientCost, gpRatePct) {
+  requireNumber(grossSales, 'grossSales', { min: 0 });
+  requireNumber(ingredientCost, 'ingredientCost', { min: 0 });
+  requireNumber(gpRatePct, 'gpRatePct', { min: 0 });
+  if (gpRatePct > 100) throw new RangeError('gpRatePct must be <= 100');
+  const platformFeeThb = round2((grossSales * gpRatePct) / 100);
+  const netPayoutThb = round2(grossSales - platformFeeThb);
+  const share = (denominator) => (denominator > 0 ? round2((ingredientCost / denominator) * 100) : null);
+  const foodCostPctOnGross = share(grossSales);
+  const foodCostPctOnNet = share(netPayoutThb);
+  return {
+    grossSalesThb: grossSales, ingredientCostThb: ingredientCost, gpRatePct, platformFeeThb, netPayoutThb,
+    foodCostPctOnGross, foodCostPctOnNet,
+    differencePctPoints: foodCostPctOnNet === null ? null : round2(foodCostPctOnNet - foodCostPctOnGross),
+    marginBeforeFeeThb: round2(grossSales - ingredientCost), marginAfterFeeThb: round2(netPayoutThb - ingredientCost),
+    message: 'ต้นทุนวัตถุดิบเท่าเดิม แต่เปอร์เซ็นต์ต่างกันเพราะตัวหาร ห้ามเทียบข้ามช่องทางด้วยคนละฐาน',
   };
 }
 

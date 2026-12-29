@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>นายทองดี Ops OS · Pilot v1 + Phase 2–3 Preview</title>
+<title>นายทองดี Ops OS · Pilot v2 + Phase 2–3 Preview</title>
 <meta name="description" content="ตามวัตถุดิบ 1 ล็อต จากรับของ ครัวกลาง สาขา ถึงยอดขาย สำหรับร้านนายทองดี ผัดไทย หอยทอด">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C2410C'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h9' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAF7F2; --card:#FFFFFF; --ink:#1E293B; --muted:#526074; --line:#E2E8F0; --line-strong:#CBD5E1;
+  --bg:#FAF7F2; --card:#FFFFFF; --ink:#141E30; --muted:#526074; --line:#E2E8F0; --line-strong:#CBD5E1;
   --accent:#C2410C; --accent-soft:#FDF1EA; --accent-line:#F1C9B3;
   --sage:#15803D; --sage-soft:#EEF6F0; --sage-line:#BFDDC8; --wash:#F5F1EA;
   --r:10px;
@@ -36,14 +36,23 @@ button,input,select,textarea{font:inherit;color:inherit;font-variant-numeric:tab
 .r{text-align:right}
 
 /* top */
-.top{background:var(--card);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px 24px;padding-block:14px;flex-wrap:wrap}
+.top{background:var(--ink);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px 28px;padding-block:16px;flex-wrap:wrap}
+.top :focus-visible{outline-color:#fff}
 .brand{margin-right:auto}
-.brand p{font-size:.88rem;color:var(--muted)}
-.top nav{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
-.top nav a{color:var(--ink);font-weight:500;padding:8px 0}
-.top nav a:hover{color:var(--accent)}
-.demo{background:var(--ink);color:#fff;font-size:.92rem}
+.brand h1{font-size:1.32rem}
+.brand p{font-size:.88rem;color:#C3CCDA}
+.top nav{display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:500;text-decoration-color:#7C8AA0}
+.top nav a:hover{text-decoration-color:#fff}
+.top nav .btn{background:transparent;color:#fff;border-color:#7C8AA0}
+.top nav .btn:hover{background:rgb(255 255 255 / .1);border-color:#fff}
+.pill{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:5px 15px;border:1px solid #4A5870;border-radius:22px;background:rgb(255 255 255 / .06);color:#fff;font-size:.9rem;font-weight:500;line-height:1.4;text-align:left;cursor:pointer}
+.pill:hover{border-color:#fff}
+.pill i{width:9px;height:9px;border-radius:50%;background:#94A3B8;flex:none}
+.pill[data-state=live] i{background:#4ADE80;box-shadow:0 0 0 4px rgb(74 222 128 / .22)}
+.pill[data-state=checking] i{background:transparent;border:2px solid #94A3B8}
+.demo{background:var(--wash);border-bottom:1px solid var(--line);font-size:.92rem}
 .demo .wrap{padding-block:7px}
 
 .tabs{background:var(--bg);border-bottom:1px solid var(--line-strong)}
@@ -81,7 +90,7 @@ main{padding-block:36px 80px}
 #tooltip{position:fixed;z-index:100;max-width:min(300px,calc(100vw - 24px));background:var(--ink);color:#fff;padding:9px 13px;border-radius:8px;font-size:.92rem;line-height:1.6;pointer-events:none}
 .field{display:block;min-width:0}
 .field>.lab{display:flex;align-items:center;font-weight:500;margin-bottom:5px}
-input[type=number],input[type=text],select,textarea{width:100%;min-height:44px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;padding:7px 11px}
+input[type=number],input[type=text],input[type=date],select,textarea{width:100%;min-height:44px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;padding:7px 11px}
 input[aria-invalid=true]{border-color:var(--accent);background:var(--accent-soft)}
 input[type=range]{width:100%;height:28px;margin:4px 0 0;accent-color:var(--accent);cursor:pointer}
 .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
@@ -176,15 +185,79 @@ th.r,td.r{text-align:right}
 .versus .good .num-lg.flat{color:var(--ink)}
 .legend{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:.9rem;margin:18px 0 4px}
 .legend i{display:inline-block;width:20px;border-top:3px solid;margin-right:7px;vertical-align:middle}
-#pace-chart svg{display:block;width:100%}
+
+/* charts: drawn at the container's real width, so SVG text keeps its size on a phone */
+.chart{min-width:0}
+.chart svg{display:block;width:100%;overflow:hidden;font-family:Sarabun,"Noto Sans Thai",sans-serif;font-size:13px;fill:var(--muted)}
+.chart text{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.chart text.v{fill:var(--ink);font-weight:700;font-size:14px}
+.chart text.k{fill:var(--ink);font-weight:600}
+.chart text.w{fill:var(--accent);font-weight:700}
+.mark{cursor:help;transition:opacity .15s}
+.mark .hit{fill:transparent}
+.mark .guide-line{opacity:0;stroke:var(--ink);stroke-dasharray:3 3}
+.mark:hover .guide-line{opacity:1}
+.mark:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.dim:has(.mark:hover) .mark:not(:hover),.dim:has(.mark.on) .mark:not(.on):not(:hover){opacity:.38}
+.flow{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.flow-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap;margin-bottom:14px}
+.flow-head p{max-width:62ch}
+.flow-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 44px;align-items:start}
+.flow-grid>div{min-width:0}
+.flow-grid h5{font:500 .96rem/1.5 Kanit,Sarabun,sans-serif;margin:0 0 8px}
+.seg{display:inline-flex}
+.seg .btn{border-radius:0;min-width:64px}
+.seg .btn:first-child{border-radius:8px 0 0 8px}
+.seg .btn:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.seg .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.steps>li.hl{background:var(--accent-soft);box-shadow:0 0 0 10px var(--accent-soft);border-radius:2px}
+.steps>li.hl::before{background:var(--accent)}
+
+/* guardrails */
+.guard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 44px;padding-block:28px}
+.guard+.guard{border-top:1px solid var(--line)}
+.guards{padding-block:0}
+.guard h4{font-size:1.12rem}
+.guard h4+p{color:var(--muted);margin:4px 0 16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.compare>div{padding:14px 18px;min-width:0}
+.compare>div+div{border-left:1px solid var(--line)}
+.compare>div:first-child{background:var(--wash)}
+.compare .num-lg{margin:2px 0 6px}
+.src{font-size:.86rem;color:var(--muted);margin-top:10px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.meter{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--wash);border:1px solid var(--line-strong);margin:14px 0 8px}
+.meter i{display:block}
+.meter .got{background:var(--sage)} .meter .back{background:#94A3B8} .meter .over{background:var(--accent)}
+.meter .way{background:repeating-linear-gradient(135deg,#fff 0 5px,var(--line-strong) 5px 7px)}
+.slips{list-style:none;margin:0 0 14px;padding:0}
+.slips li{padding:10px 0;border-bottom:1px solid var(--line)}
+.slips .row{margin-top:8px}
+
+/* demand check */
+.cap{border:1px solid var(--sage-line);background:var(--sage-soft);border-radius:var(--r);padding:16px 20px;margin-bottom:16px}
+.cap.over{border:2px solid var(--accent);background:var(--accent-soft)}
+.cap.none{border-color:var(--line);background:var(--wash)}
+.cap .num-lg{font-size:2.1rem}
+.cap.over .num-lg,.cap.over h4{color:#9A3412}
+.cap .two{margin-top:12px;padding-top:12px;border-top:1px solid rgb(20 30 48 / .12)}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgb(194 65 12 / 0)}50%{box-shadow:0 0 0 7px rgb(194 65 12 / .32)}}
+.cap.flash{animation:flash .6s ease-in-out 3}
+fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:16px}
+fieldset+fieldset{border-top:1px solid var(--line);padding-top:18px}
+legend{font:500 1.05rem/1.5 Kanit,Sarabun,sans-serif;padding:0;margin-bottom:4px}
+fieldset+fieldset legend{float:left;width:100%}
+fieldset+fieldset legend+*{clear:both}
+[role=tabpanel]:not([hidden]){animation:enter .2s ease-out}
+@keyframes enter{from{opacity:0}}
 .menu td input{min-width:78px;max-width:110px;margin-left:auto;display:block;text-align:right}
 .menugrid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start}
-.quad{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
-.quad>div{padding:12px 14px;min-height:122px;border:0 solid var(--line);font-size:.92rem;line-height:1.55}
-.quad>div:nth-child(odd){border-right-width:1px}
-.quad>div:nth-child(-n+2){border-bottom-width:1px}
-.quad .Star{background:var(--sage-soft)}
-.quad strong{display:block;color:var(--accent)}
+.quad{margin:14px 0 0;font-size:.93rem}
+.quad>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.quad dt{font-weight:700}
+.quad dd{margin:0}
+.menu tr.on{background:var(--accent-soft)}
 .axis{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);margin-top:6px}
 .bundle{display:grid;grid-template-columns:1fr 1.35fr;gap:28px 40px}
 .bundle>div{min-width:0}
@@ -214,6 +287,7 @@ th.r,td.r{text-align:right}
 .paper dl div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
 .paper dt{font-weight:600}
 .paper dd{margin:0}
+.accept{margin:0;padding-left:22px}
 .files h4{margin:16px 0 4px}
 .files ol{margin:0;padding-left:26px}
 .files li{padding:4px 0}
@@ -233,7 +307,7 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
 @media(max-width:1080px){
   .steps{grid-template-columns:1fr 1fr;gap:28px}
   .steps>li:nth-child(2)::after{display:none}
-  .csv,.pace,.menugrid,.loc,.agree,.bundle,.batch{grid-template-columns:minmax(0,1fr)}
+  .csv,.pace,.menugrid,.loc,.agree,.bundle,.batch,.flow-grid,.guard{grid-template-columns:minmax(0,1fr)}
   .pipe{grid-template-columns:1fr}
   .pipe li{display:grid;grid-template-columns:120px 74px 1fr;gap:10px;border-right:0;border-bottom:1px solid var(--line)}
   .pipe li:last-child{border-bottom:0}
@@ -248,6 +322,11 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
   .kpis,.versus,.days{grid-template-columns:minmax(0,1fr)}
   .kpis>div+div,.versus .good{border-left:0;border-top:1px solid var(--line)}
   .versus .good{grid-template-columns:1fr 1fr}
+  .top nav{width:100%}
+  .compare>div{padding:12px}
+  .compare .num-lg{font-size:1.4rem}
+  .guards{padding-block:0}
+  .guard{padding-block:22px}
   .recon{padding:0}
   .stack thead{display:none}
   .stack,.stack tbody{display:block}
@@ -270,7 +349,7 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
   .matrix th,.matrix td{padding:9px 5px;font-size:.92rem}
   .guide{padding:20px 18px 36px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -278,8 +357,9 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
 <div class="top"><div class="wrap">
   <div class="brand">
     <h1>นายทองดี Ops OS</h1>
-    <p>Pilot v1 + Phase 2–3 Preview</p>
+    <p>Pilot v2 + Phase 2–3 Preview</p>
   </div>
+  <button type="button" class="pill" id="conn" data-state="checking" data-tip="กำลังตรวจว่ามี Backend ในเครื่องนี้หรือไม่"><i aria-hidden="true"></i><span id="conn-text" role="status">กำลังตรวจการเชื่อมต่อ</span></button>
   <nav aria-label="เอกสารที่เกี่ยวข้อง">
     <a href="./proposal.html">ข้อเสนอโครงการ</a>
     <a href="https://docs.google.com/spreadsheets/d/15FFiT077_5_AFV-Gdu2y0_KcaDUzLszRj-K5W6WOaF4/edit" target="_blank" rel="noopener">Google Sheet แก้ไขได้</a>
@@ -297,8 +377,8 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
 
 <div id="boot" class="wrap note stop" role="alert" hidden>
   <strong>ระบบคำนวณยังไม่ทำงาน จึงยังไม่แสดงตัวเลข</strong><br>
-  ถ้าเปิดไฟล์นี้ด้วยการดับเบิลคลิก เบราว์เซอร์จะไม่ยอมโหลด engine.js ให้เปิด Terminal ในโฟลเดอร์ ops-os แล้วรัน
-  <code>python3 -m http.server 8080</code> จากนั้นเปิด <code>http://localhost:8080</code>
+  ถ้าเปิดไฟล์นี้ด้วยการดับเบิลคลิก เบราว์เซอร์จะไม่ยอมโหลด engine.js ให้เปิด Terminal ในโฟลเดอร์โครงการแล้วรัน
+  <code>node ops-os/server.mjs</code> จากนั้นเปิด <code>http://127.0.0.1:8787/ops-os/</code>
 </div>
 
 <main class="wrap">
@@ -344,13 +424,83 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
         <button type="button" class="btn" id="w-reset">คืนค่าเดิม</button>
       </form>
     </div>
+    <div class="flow">
+      <div class="flow-head">
+        <div><h4>ของและเงินไหลผ่าน 4 ขั้นอย่างไร</h4><p class="muted" id="flow-note"></p></div>
+        <div class="seg" id="flow-unit" role="group" aria-label="หน่วยของกราฟ">
+          <button type="button" class="btn" data-u="qty" aria-pressed="true">กก.</button><button type="button" class="btn" data-u="thb" aria-pressed="false">บาท</button>
+        </div>
+      </div>
+      <div class="flow-grid" id="flow-grid">
+        <div><h5>จากรับของถึงหน้าร้าน</h5><div class="chart dim" id="flow-main"></div></div>
+        <div><h5>ขยายส่วนที่หน้าร้านใช้เกินสูตร (คนละสเกลกับกราฟแรก)</h5><div class="chart dim" id="flow-zoom"></div></div>
+      </div>
+    </div>
     <div id="trace-body"></div>
   </div>
 
   <div class="block">
     <header>
+      <h3>ด่านกันสรุปผิด 3 จุด</h3>
+      <p>ส่วนต่างอาจมาจากข้อมูลที่นับไม่ครบ ไม่ใช่ของหาย ลองกดดูว่าระบบหยุดสรุปเมื่อไร</p>
+    </header>
+    <div class="card guards">
+      <div class="guard">
+        <div>
+          <h4>ตัวเลือกเสริมและเซต</h4>
+          <p>กุ้ง 1 สัปดาห์ ขายผัดไทยกุ้งสด 80 จาน ในนั้น 10 จานมาจากเซต</p>
+          <div class="stackform" id="mod-form">
+            <label class="check"><input type="checkbox" id="mod-plus" checked><span><b>เพิ่มกุ้ง +40g</b> จำนวน 10 จาน<br><span class="small muted">กุ้งถูกใช้เพิ่มจริง 0.4 กก.</span></span></label>
+            <label class="check"><input type="checkbox" id="mod-unknown"><span><b>มีรายการที่จับคู่สูตรไม่ได้</b> จำนวน 5 จาน<br><span class="small muted">พนักงานคีย์เมนูใหม่ที่ยังไม่มีสูตรในระบบ</span></span></label>
+          </div>
+        </div>
+        <div id="mod-out" aria-live="polite"></div>
+      </div>
+      <div class="guard">
+        <div>
+          <h4>บิลเงินสดจากตลาดสด</h4>
+          <p>จดของที่ซื้อสดไว้ก่อน เมื่อใบรับจาก Food Market Hub (FMH) ตามมา ระบบต้องไม่นับซ้ำ</p>
+          <form class="stackform" id="cash-form" novalidate>
+            <label class="field"><span class="lab">ซื้ออะไร</span><select id="c-item"></select></label>
+            <div class="two">
+              <label class="field"><span class="lab">ปริมาณ (กก.)</span><input type="number" id="c-qty" min="0" step="any" value="5" inputmode="decimal"></label>
+              <label class="field"><span class="lab">จ่ายไป (บาท)</span><input type="number" id="c-value" min="0" step="any" value="125" inputmode="decimal"></label>
+              <label class="field"><span class="lab">วันที่ซื้อ</span><input type="date" id="c-date" value="2026-12-27"></label>
+              <label class="field"><span class="lab">ร้านหรือตลาด</span><input type="text" id="c-vendor" maxlength="200" placeholder="ไม่บังคับ" autocomplete="off"></label>
+            </div>
+            <label class="check" id="c-distinct-row" hidden><input type="checkbox" id="c-distinct"><span>ซื้อคนละครั้งจริง ไม่ใช่บิลเดิม</span></label>
+            <div class="row"><button type="submit" class="btn primary" id="c-save">บันทึกบิลตลาด</button></div>
+            <p id="c-status" role="status" class="small"></p>
+          </form>
+        </div>
+        <div id="cash-out" aria-live="polite"></div>
+      </div>
+      <div class="guard">
+        <div>
+          <h4>ของที่ส่งระหว่างสาขา</h4>
+          <p>รับเกินที่ส่งไม่ได้ และของที่ยังมาไม่ถึงไม่ใช่ของหาย</p>
+          <div class="presets" id="move-presets" role="group" aria-label="ตัวอย่างการรับของ">
+            <button type="button" class="btn" data-m="over">10 ส่ง / 16 รับ</button>
+            <button type="button" class="btn" data-m="night">ค้างทางข้ามคืน</button>
+            <button type="button" class="btn" data-m="full">รับครบ</button>
+            <button type="button" class="btn" data-m="repeat">เลขใบรับซ้ำ</button>
+          </div>
+          <div class="two" id="move-form">
+            <label class="field"><span class="lab">ส่งออก (กก.)</span><input type="number" id="t-sent" min="0" step="any" inputmode="decimal"></label>
+            <label class="field"><span class="lab">รับรอบแรก (กก.)</span><input type="number" id="t-first" min="0" step="any" inputmode="decimal"></label>
+            <label class="field"><span class="lab">รับรอบสอง (กก.)</span><input type="number" id="t-second" min="0" step="any" inputmode="decimal"></label>
+            <label class="field"><span class="lab">ส่งคืน (กก.)</span><input type="number" id="t-back" min="0" step="any" inputmode="decimal"></label>
+          </div>
+        </div>
+        <div id="move-out" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header>
       <h3>นำเข้าไฟล์ CSV ด้วยมือ</h3>
-      <p>ลากไฟล์มาวาง หรือกดตัวอย่าง แล้วดูว่าไฟล์ผ่านหรือหยุดที่ขั้นไหน ไฟล์ถูกอ่านในเบราว์เซอร์นี้เท่านั้น ไม่ได้ส่งออกไปที่ใด</p>
+      <p>ลากไฟล์มาวาง หรือกดตัวอย่าง แล้วดูว่าไฟล์ผ่านหรือหยุดที่ขั้นไหน ไฟล์ถูกตรวจในเครื่องนี้เท่านั้น ไม่ได้ส่งขึ้นอินเทอร์เน็ต</p>
     </header>
     <div class="csv">
       <div class="card">
@@ -387,14 +537,16 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
   </div></div>
 
   <div class="pace">
-    <form class="card stackform" id="pace-form">
-      <h3>พนักงานกรอก 2 ช่อง</h3>
-      <label class="field"><span class="lab">1. ดูยอดถึงเวลา</span><select id="p-hour"></select></label>
+    <form class="card stackform" id="pace-form" novalidate>
+      <h3>พนักงานกรอก 2 ตัวเลข</h3>
+      <label class="field"><span class="lab">ดูยอดถึงเวลา</span><select id="p-hour"></select></label>
       <div class="field">
-        <label class="lab" for="p-sales">2. ยอดขายสะสม (บาท)</label>
+        <label class="lab" for="p-sales">1. ยอดขายสะสม (บาท)</label>
         <input type="number" id="p-sales" min="0" step="100" inputmode="numeric">
         <input type="range" id="p-range" min="0" max="80000" step="100" aria-label="เลื่อนยอดขายสะสม">
       </div>
+      <label class="field"><span class="lab">2. จำนวนบิลสะสม</span><input type="number" id="p-bills" min="0" step="1" inputmode="numeric"></label>
+      <div><button type="submit" class="btn primary" id="p-save">บันทึกยอดรอบนี้</button><p id="p-status" role="status" class="small" style="margin-top:8px"></p></div>
       <label class="field"><span class="lab">ข้อมูลย้อนหลังที่ใช้เทียบ</span>
         <select id="p-set"><option value="example">ชุดตัวอย่างในข้อเสนอ</option><option value="engine">ชุดเดโม 28 วัน</option></select></label>
       <label class="check"><input type="checkbox" id="p-gap"><span>จำลองว่าข้อมูลเมื่อวานช่วง 11 โมงหายไป</span></label>
@@ -403,10 +555,10 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
       <div class="versus" id="pace-out"></div>
       <div class="legend">
         <span><i style="color:#C2410C"></i>วันนี้และคาดการณ์</span>
-        <span><i style="color:#1E293B"></i>ค่าเฉลี่ยวันปกติ</span>
+        <span><i style="color:#141E30"></i>ค่าเฉลี่ยวันปกติ</span>
         <span><i style="color:#94A3B8"></i>เมื่อวาน</span>
       </div>
-      <div id="pace-chart"></div>
+      <div id="pace-chart" class="chart"></div>
       <p class="small muted" id="pace-note" style="margin-top:10px"></p>
     </div>
   </div>
@@ -427,10 +579,26 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
       </div>
       <div class="card">
         <h4>แผนที่ 4 กลุ่ม<button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="ขายดีวัดจากสัดส่วนที่ไม่น้อยกว่า 70% ของส่วนแบ่งเฉลี่ยต่อเมนู กำไรดีวัดจากเงินเหลือต่อจานเทียบค่าเฉลี่ยถ่วงน้ำหนักของหมวด">?</button></h4>
-        <div class="quad" id="quad"></div>
-        <div class="axis"><span>เหลือต่อจานน้อย</span><span>เหลือต่อจานมาก</span></div>
+        <div class="chart dim" id="menu-chart" style="margin-top:12px"></div>
+        <dl class="quad" id="quad"></dl>
         <p class="small muted" id="menu-note" style="margin-top:8px"></p>
       </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header>
+      <h3>ต้นทุนเดลิเวอรี 30% หรือ 40% กันแน่</h3>
+      <p>อาหารจานเดิม ต้นทุนเท่าเดิม แต่เปอร์เซ็นต์เปลี่ยนตามตัวหาร ต้องเทียบทุกช่องทางบนฐานเดียวกัน</p>
+    </header>
+    <div class="card bundle">
+      <div class="stackform" id="gp-form">
+        <label class="field"><span class="lab">ราคาขายบนแอป (บาท)</span><input type="number" id="g-gross" min="0" step="any" value="120" inputmode="decimal"></label>
+        <label class="field"><span class="lab">ต้นทุนวัตถุดิบ (บาท)</span><input type="number" id="g-cost" min="0" step="any" value="36" inputmode="decimal"></label>
+        <div class="field"><div class="lab"><label for="g-rate">ค่า GP ของแพลตฟอร์ม <b id="g-rate-text"></b></label><button type="button" class="help-tip" aria-label="คำอธิบาย" data-tip="ทุกอย่างที่แพลตฟอร์มหักจากยอดขาย รวม VAT ของค่าธรรมเนียมถ้ามี ให้ดูอัตราจริงจากใบแจ้งยอด">?</button></div>
+          <input type="range" id="g-rate" min="0" max="60" step="1" value="25"></div>
+      </div>
+      <div><div id="gp-out"></div><div class="chart dim" id="gp-chart" style="margin-top:18px"></div><p class="small muted" id="gp-note" style="margin-top:10px"></p></div>
     </div>
   </div>
 
@@ -454,12 +622,13 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
 <!-- ================= TAB 3 ================= -->
 <section id="scout" role="tabpanel" aria-labelledby="tab-scout" hidden>
   <div class="head"><div>
-    <h2>ทำเลนี้ต้องขายวันละกี่บิล</h2>
-    <p>ตัวอย่าง Location Scout 99 บาท ยังไม่เปิดขาย ต้องทดสอบย้อนหลังครบ 7 สาขา ตกลงสิทธิ์ในสูตร และให้นักกฎหมายตรวจก่อน</p>
+    <h2>ทำเลนี้ต้องขายวันละกี่บิล และคนเดินผ่านพอไหม</h2>
+    <p>ตัวอย่าง Location Scout v2 ราคา 99 บาท ยังไม่เปิดขาย ต้องทดสอบย้อนหลังครบ 7 สาขา ตกลงสิทธิ์ในสูตร และให้นักกฎหมายตรวจก่อน</p>
   </div></div>
   <div class="loc">
     <form class="card stackform" id="loc-form"></form>
-    <div>
+    <div style="min-width:0">
+      <p class="sr" id="loc-live" role="alert"></p>
       <div id="loc-out"></div>
       <div class="legal">
         <strong>เครื่องมือช่วยคิด ไม่รับประกันยอดขายหรือผลลงทุน</strong>
@@ -480,9 +649,16 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
       <h3>ข้อตกลง Pilot 1 หน้า</h3>
       <dl>
         <div><dt>รูปแบบ</dt><dd>Pilot ฟรี ไม่เกิน 60 ชม. หรือ 14 วันหลังข้อมูลครบ แล้วแต่อย่างไหนถึงก่อน หยุดนับวันระหว่างรอข้อมูลจากร้าน</dd></div>
-        <div><dt>ขอบเขต</dt><dd>1 ครัวกลาง 1 สาขา 5 วัตถุดิบ 1 สูตรผลิต 1 หน้าจอ</dd></div>
-        <div><dt>อาจารย์ให้</dt><dd>ไฟล์ ผู้ประสาน 1 คน ผลนับสต็อก และเวลาตรวจตัวเลข</dd></div>
-        <div><dt>ถือว่าผ่านเมื่อ</dt><dd>ตาม 1 ล็อตได้ครบทาง ตัวเลขตรงกับที่คำนวณมือทุกขั้น ส่งไฟล์ซ้ำแล้วยอดไม่เพิ่ม ข้อมูลขาดไม่แสดงเป็นศูนย์ และร้านอื่นเข้าถึงข้อมูลไม่ได้</dd></div>
+        <div><dt>ขอบเขต</dt><dd>1 ครัวกลาง 1 สาขา 5 วัตถุดิบ 1 สูตรผลิต 1 หน้าจอ โดยนับทุกเมนูที่ใช้ 5 วัตถุดิบนี้ รวมตัวเลือกเสริม เซต และทุกช่องทางขาย</dd></div>
+        <div><dt>เช็กก่อนเริ่ม</dt><dd>แพ็กเกจ FoodStory ที่ร้านใช้ ต้องส่งออกรายงานแยกตัวเลือกเสริม เซต และช่องทางได้ ถ้าไม่ได้ ให้ตกลงวิธีเก็บข้อมูลแทนก่อนเริ่มนับวัน</dd></div>
+        <div><dt>อาจารย์ให้</dt><dd>ไฟล์ 9 รายการ ผู้ประสาน 1 คน ผลนับสต็อก รูปบิลตลาดสด บันทึกของเสีย และเวลาตรวจตัวเลข</dd></div>
+        <div><dt>ถือว่าผ่านเมื่อ</dt><dd><ol class="accept">
+          <li>ตาม 1 ล็อตได้ครบทาง</li>
+          <li>ตัวเลขตรงกับที่คำนวณมือทุกขั้น</li>
+          <li>ส่งไฟล์ซ้ำแล้วยอดไม่เพิ่ม</li>
+          <li>ข้อมูลขาดไม่แสดงเป็นศูนย์</li>
+          <li>ถ้ายังมีเมนู ตัวเลือกเสริม หรือเซตที่จับคู่สูตรไม่ได้ หรือบิลตลาดที่ยังไม่ตรวจ ระบบต้องไม่สรุปส่วนต่าง</li>
+          <li>ร้านอื่นเข้าถึงข้อมูลไม่ได้</li></ol></dd></div>
         <div><dt>ข้อมูลและสูตรร้าน</dt><dd>เป็นของอาจารย์ 100% ใช้ทำ Pilot นี้เท่านั้น ไม่ใช้ฝึกโมเดล ทำ Benchmark หรือทำเคสตัวอย่าง</dd></div>
         <div><dt>โค้ด</dt><dd>โค้ดเดิมและสูตรทำเลเป็นของอาจารย์ โค้ดที่ทีมเราสร้างเป็นของทีมเรา ของที่คิดร่วมกันให้ตกลงแยก</dd></div>
         <div><dt>ความลับ</dt><dd>ทั้งสองฝ่ายไม่เปิดเผยข้อมูลร้าน สูตร ราคาผู้ขาย และโค้ดของกันและกัน</dd></div>
@@ -494,11 +670,11 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
       <h3>ไฟล์ที่ขอ 9 รายการ</h3>
       <p class="muted small">เฉพาะครัวกลางกับ 1 สาขา ช่วง 21–27 ธ.ค. อันไหนไม่มีตอบว่า "ไม่มี" ได้เลย</p>
       <h4>FoodStory</h4>
-      <ol><li>ยอดขายรายชั่วโมง</li><li>ยอดขายรายเมนู</li><li>รายละเอียดบิล มีเวลา เมนู และบิลยกเลิก</li><li>อีเมลรายงานอัตโนมัติฉบับจริง 1 ฉบับ พร้อมไฟล์แนบ</li></ol>
-      <h4>Food Market Hub</h4>
-      <ol start="5"><li>รายการ PO</li><li>รายการรับของ GR/DO</li><li>สต็อกหรือผลนับล่าสุด และอีเมลรายงานจริง 1 ฉบับ</li></ol>
-      <h4>ครัวกลาง</h4>
-      <ol start="8"><li>สูตรเมนูขายดี 5 จาน ใช้ชื่อแทนส่วนที่เป็นความลับได้</li><li>บันทึกผลิตและส่งสาขา เป็นรูปถ่ายก็ได้</li></ol>
+      <ol><li>ยอดขายรายชั่วโมง</li><li>ยอดขายรายเมนู แยกตัวเลือกเสริม (Modifier) เซต (Combo) และช่องทางหน้าร้านหรือเดลิเวอรี</li><li>รายละเอียดบิล มีเวลา เมนู ตัวเลือกเสริม และบิลยกเลิก</li><li>อีเมลรายงานอัตโนมัติฉบับจริง 1 ฉบับ พร้อมไฟล์แนบ และชื่อแพ็กเกจ FoodStory ที่ใช้</li></ol>
+      <h4>Food Market Hub และตลาดสด</h4>
+      <ol start="5"><li>รายการ PO</li><li>รายการรับของ GR/DO และรูปบิลตลาดสดที่จ่ายเงินสด</li><li>สต็อกหรือผลนับล่าสุด และอีเมลรายงานจริง 1 ฉบับ</li></ol>
+      <h4>ครัวกลางและสาขา</h4>
+      <ol start="8"><li>สูตรของทุกเมนูที่ใช้ 5 วัตถุดิบที่ติดตาม รวมตัวเลือกเสริม ใช้ชื่อแทนส่วนที่เป็นความลับได้</li><li>บันทึกผลิต ส่งสาขา ของเสีย และอาหารพนักงาน เป็นรูปถ่ายก็ได้</li></ol>
       <p class="note" style="margin:16px 0">ลบชื่อและเบอร์ลูกค้าหรือพนักงานออกก่อนส่ง และไม่ต้องส่งรหัสผ่าน</p>
       <a class="btn" href="https://docs.google.com/spreadsheets/d/15FFiT077_5_AFV-Gdu2y0_KcaDUzLszRj-K5W6WOaF4/edit" target="_blank" rel="noopener">เปิด Google Sheet เพื่อกรอกและแก้ไข</a>
     </div>
@@ -514,18 +690,20 @@ dialog::backdrop{background:rgb(30 41 59 / .45)}
 
 FoodStory
 1) ยอดขายรายชั่วโมง
-2) ยอดขายรายเมนู
-3) รายละเอียดบิล (มีเวลา เมนู และบิลยกเลิก)
-4) อีเมลรายงานอัตโนมัติฉบับจริง 1 ฉบับ พร้อมไฟล์แนบ
+2) ยอดขายรายเมนู แยกตัวเลือกเสริม (เช่น เพิ่มกุ้ง) เซต และช่องทางหน้าร้าน/เดลิเวอรี
+3) รายละเอียดบิล (มีเวลา เมนู ตัวเลือกเสริม และบิลยกเลิก)
+4) อีเมลรายงานอัตโนมัติฉบับจริง 1 ฉบับ พร้อมไฟล์แนบ + ชื่อแพ็กเกจ FoodStory ที่ใช้อยู่
 
-Food Market Hub
+Food Market Hub และตลาดสด
 5) รายการ PO
-6) รายการรับของ GR/DO
+6) รายการรับของ GR/DO + รูปบิลตลาดสดที่จ่ายเงินสด
 7) สต็อกหรือผลนับล่าสุด + อีเมลรายงานจริง 1 ฉบับ
 
-ครัวกลาง
-8) สูตรเมนูขายดี 5 จาน (ใช้ชื่อแทนส่วนที่เป็นความลับได้)
-9) บันทึกผลิตและส่งสาขา เป็นรูปถ่ายก็ได้ครับ
+ครัวกลางและสาขา
+8) สูตรของทุกเมนูที่ใช้ 5 วัตถุดิบนี้: กุ้ง เส้นจันท์ ซอสผัดไทย หอยแมลงภู่ ถั่วงอก รวมตัวเลือกเสริม (ใช้ชื่อแทนส่วนที่เป็นความลับได้ และเปลี่ยน 5 ตัวนี้ได้ครับ)
+9) บันทึกผลิต ส่งสาขา ของเสีย และอาหารพนักงาน เป็นรูปถ่ายก็ได้ครับ
+
+ที่ขอสูตรทุกเมนูที่ใช้ 5 ตัวนี้ เพราะถ้าขาดไปบางเมนู ระบบจะเห็นเป็นของหายทั้งที่ขายไปแล้วครับ
 
 แล้วรบกวนขอ Requirement ที่อาจารย์อยากได้ เขียนเป็นข้อสั้น ๆ ได้เลย กับชื่อแพ็กเกจ Food Market Hub ที่ใช้อยู่ครับ
 
@@ -553,9 +731,10 @@ setTimeout(function () { if (!window.__opsReady) document.getElementById('boot')
 
 <script type="module">
 import {
-  DEMO_DATASET as D, ENGINE_VERSION, INGEST_STAGES, LOCATION_DISCLAIMER, NA, TRACKED_COST_LABEL,
-  computeLocationScout, computeMenuEngineeringAndBundle, computeProductionBatch, computeSameHourPace,
-  convertThaiDate, parseAndNormalizeCsv, reconcileTrackedItem,
+  DEMO_DATASET as D, ENGINE_VERSION, INGEST_STAGES, LOCATION_DISCLAIMER, MAX_CAPTURE_RATE_PCT, NA, TRACKED_COST_LABEL,
+  computeDeliveryChannelMargin, computeLocationScout, computeMenuEngineeringAndBundle, computeModifierAwareUsage,
+  computeProductionBatch, computeSameHourPace, convertThaiDate, parseAndNormalizeCsv, reconcileCashMarketSlips,
+  reconcileTrackedItem, validateInterBranchReceipts,
 } from './engine.js';
 
 /* ---------- helpers ---------- */
@@ -582,6 +761,69 @@ function readNum(input) {
   if (bad) return undefined;
   return raw === '' ? null : Number(raw);
 }
+
+/* ---------- chart helpers ---------- */
+const C = { navy: '#141E30', accent: '#C2410C', soft: '#E9A583', grey: '#94A3B8', sage: '#15803D', line: '#E2E8F0', axis: '#CBD5E1' };
+const widthOf = (box) => Math.max(270, box.clientWidth || 600);
+const svg = (W, H, label, inner) => `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="${esc(label)}">${inner}</svg>`;
+const mark = (text, inner, attrs = '') => `<g class="mark" tabindex="0" role="img" aria-label="${esc(text)}" data-tip="${esc(text)}" ${attrs}>${inner}</g>`;
+const rect = (x, y, w, h, fill, extra = '') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" fill="${fill}" ${extra}/>`;
+const label = (x, y, text, anchor = 'start', cls = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" class="${cls}">${esc(text)}</text>`;
+const rule = (x1, y1, x2, y2, stroke = C.axis, extra = '') => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" ${extra}/>`;
+
+/* ---------- backend, with the browser engine as fallback ---------- */
+// server.mjs only answers on this computer, so a hosted copy never asks for an API that cannot exist there.
+const CAN_HAVE_BACKEND = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+let live = false;
+function setConn(state, health = null) {
+  live = state === 'live';
+  $('conn').dataset.state = state;
+  $('conn-text').textContent = live ? `Backend API Connected${health?.testsVerified === false ? ' (ชุดทดสอบไม่ผ่าน)' : ''}`
+    : state === 'checking' ? 'กำลังตรวจการเชื่อมต่อ' : `Browser Engine v${ENGINE_VERSION} (Static)`;
+  $('conn').dataset.tip = live
+    ? `Backend ในเครื่องนี้ Engine v${health?.engineVersion} บิลตลาดและยอดที่กดบันทึกจะถูกเก็บไว้ในเครื่อง`
+    : `คำนวณในเบราว์เซอร์นี้ สิ่งที่กรอกจะหายเมื่อปิดหน้า${CAN_HAVE_BACKEND ? ' กดเพื่อตรวจ Backend อีกครั้ง' : ''}`;
+}
+async function call(path, body = null) {
+  const response = await fetch(path, {
+    cache: 'no-store', signal: AbortSignal.timeout(6000),
+    ...(body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}),
+  });
+  const data = await response.json();
+  if (!response.ok) throw Object.assign(new Error(data.error?.message ?? `HTTP ${response.status}`), { status: response.status, code: data.error?.code });
+  return data;
+}
+// A refused request (it has a status) is a real answer. Only a lost connection falls back to the browser.
+async function ask(path, body, fallback) {
+  if (live) {
+    try { return { data: await call(path, body), source: 'api' }; } catch (error) {
+      if (error.status) throw error;
+      setConn('static');
+    }
+  }
+  return { data: fallback(), source: 'browser' };
+}
+const sourceLine = (source) => `<p class="src">คำนวณโดย ${source === 'api' ? 'Backend API ในเครื่องนี้' : 'Engine ในเบราว์เซอร์'}</p>`;
+async function probe() {
+  setConn('checking');
+  let health = null;
+  if (CAN_HAVE_BACKEND) {
+    try { health = await call('/api/health'); } catch { health = null; }
+  }
+  if (health?.mode !== 'local-backend') { setConn('static'); return; }
+  setConn('live', health);
+  try {
+    const { runtime } = await call('/api/demo');
+    const saved = new Set(runtime.cashSlips.map((slip) => slip.slipId));
+    cash.slips = [...runtime.cashSlips, ...cash.slips.filter((slip) => !saved.has(slip.slipId))];
+    for (const id of saved) cash.unsaved.delete(id);
+    renderCash();
+  } catch (error) { $('c-status').textContent = `อ่านบิลที่บันทึกไว้ไม่ได้: ${error.message}`; }
+  renderModifier();
+  renderLocation();
+  if (lastCsv && !published.sha.length) runCsv(lastCsv);
+}
+$('conn').addEventListener('click', probe);
 
 $('demo-notice').textContent = D.notice;
 $('pilot-scope').textContent = `${D.kitchen.name} → ${D.branch.name} · 21–27 ธ.ค. 2569 · เลือกวัตถุดิบเพื่อดูครบ 4 ขั้น`;
@@ -693,7 +935,134 @@ function renderTrace() {
     ['อาหารพนักงาน', qty(b.staffMealQty, u)], ['ตักเกินจากผลสุ่มชั่ง', qty(q?.overPortion, u)],
     ['ส่วนที่เหลือ', `${qty(q?.unexplained, u)}<br>${baht(r.impactThb?.unexplained)}`, 1],
   ])}${gapLine(s4, u)}</li></ol>${renderBatch(spec.itemId)}`;
+  drawFlow();
 }
+
+/* ---------- tab 1: waterfall ---------- */
+let flowUnit = 'qty';
+let flowStage = null;
+function drawFlow() {
+  const spec = items.find((i) => i.itemId === selected);
+  const r = reconcileTrackedItem(spec);
+  $('flow-grid').hidden = !r.dataComplete;
+  if (!r.dataComplete) {
+    $('flow-note').textContent = 'ข้อมูลไม่ครบ จึงไม่วาดกราฟ กรอกช่องที่ว่างให้ครบก่อน';
+    return;
+  }
+  const { receipt: g, kitchen: k, transfer: t, branch: b, unit } = spec;
+  const q = r.quantities;
+  const thb = flowUnit === 'thb';
+  const made = g.acceptedQty === 0 && k.processOutputQty > 0;
+  const batch = BATCH_OF[spec.itemId] ? computeProductionBatch(D.productionBatches[BATCH_OF[spec.itemId]]) : null;
+  const unitCost = spec.unitCostThb;
+  const input = made ? { q: batch.totalInputQty, b: batch.totalInputCost }
+    : { q: g.acceptedQty, b: g.acceptedQty * (spec.kitchenUnitCostThb ?? unitCost) };
+  const at = (amount) => ({ q: amount, b: amount * unitCost });
+  const levels = [input, at(k.shippedQty), at(t.receivedQty), at(q.actualUsage)];
+  const value = (level) => (thb ? level.b : level.q);
+  const show = (v, inThb = thb) => (inThb ? `${fmt(v, 0, 0)} บาท` : qty(v, unit));
+  const both = (level) => `${qty(level.q, unit)} (${show(level.b, true)})`;
+  const loss = made ? batch.totalInputQty - batch.totalOutputQty : q.processLoss;
+  const theory = at(q.theoreticalUsage);
+  const names = [made ? 'วัตถุดิบเข้า' : 'รับของ GR', 'ครัวกลาง', 'ส่งสาขา', 'หน้าร้าน'];
+  const tips = [
+    `${made ? 'วัตถุดิบเข้าผลิต' : 'รับเข้า'} ${both(levels[0])}`,
+    `ครัวกลางส่งออก ${both(levels[1])}${loss > 0 ? ` น้ำหนักหายจากการแปรรูป ${qty(loss, unit)}` : ''} ส่วนต่างจากการนับ ${qty(r.stages[1].gapQty, unit)}`,
+    `สาขารับ ${both(levels[2])} ส่วนต่างระหว่างขนส่ง ${qty(r.stages[2].gapQty, unit)}`,
+    `หน้าร้านใช้จริง ${both(levels[3])} ควรใช้ตามสูตร ${both(theory)} สต็อกต้นงวด ${qty(b.openingQty, unit)} ปลายงวด ${qty(b.closingQty, unit)}`,
+  ];
+
+  // Chart 1: what is left after each stage.
+  const box = $('flow-main');
+  const W = widthOf(box);
+  const [H, top, bottom] = [268, 26, 48];
+  const base = H - bottom;
+  const peak = Math.max(...levels.map(value), 1e-9);
+  const y = (v) => base - (v / peak) * (base - top);
+  const slot = W / 4;
+  const bar = Math.min(84, slot * 0.66);
+  box.innerHTML = svg(W, H, `${spec.name} ไหลผ่าน 4 ขั้น`, rule(0, base, W, base) + levels.map((level, i) => {
+    const v = value(level);
+    const before = i ? value(levels[i - 1]) : v;
+    const change = Math.abs(v - before) < 0.0005 * peak ? 0 : v - before;
+    const x = slot * i + (slot - bar) / 2;
+    const leak = i === 0 ? false : i < 3 && !r.stages[i].withinUncertainty;
+    const excess = i === 3 ? Math.max(0, v - value(theory)) : 0;
+    const parts = [
+      rect(slot * i, 0, slot, H, 'transparent', 'class="hit"'),
+      i ? rule(x - (slot - bar), y(before), x, y(before), C.grey, 'stroke-dasharray="2 3"') : '',
+      change < 0 ? rect(x, y(before), bar, y(v) - y(before), leak ? '#FDF1EA' : '#F5F1EA', `stroke="${leak ? C.accent : C.grey}" stroke-dasharray="4 3"`) : '',
+      rect(x, y(v), bar, base - y(v), C.navy),
+      excess ? rect(x, y(v), bar, y(v - excess) - y(v), C.accent) : '',
+      label(x + bar / 2, y(Math.max(v, before)) - 8, show(v), 'middle', 'v'),
+      label(x + bar / 2, base + 19, names[i], 'middle', 'k'),
+      i ? label(x + bar / 2, base + 38, change ? `${change > 0 ? '+' : ''}${show(change)}` : 'เท่าเดิม', 'middle', leak ? 'w' : '') : '',
+    ];
+    return mark(tips[i], parts.join(''), `data-stage="${i + 1}"`);
+  }).join(''));
+  $('flow-note').textContent = thb && loss > 0
+    ? `น้ำหนักที่หายตอนแปรรูปไม่ใช่เงินที่หาย ต้นทุนทั้งก้อนไปอยู่ในของที่เหลือ ราคาต่อ กก. จึงขึ้นจาก ${fmt(input.b / input.q)} เป็น ${fmt(unitCost)} บาท`
+    : 'กรอบประคือส่วนที่ลดลงจากขั้นก่อน สีส้มที่หน้าร้านคือส่วนที่ใช้เกินสูตร กดแท่งเพื่อชี้ขั้นนั้นด้านล่าง';
+
+  // Chart 2: the branch excess, explained piece by piece until only the unexplained part is left.
+  const zoom = $('flow-zoom');
+  const ZW = widthOf(zoom);
+  const scale = thb ? unitCost : 1;
+  const total = (q.actualUsage - q.theoreticalUsage) * scale;
+  const afterWaste = total - q.recordedWaste * scale;
+  const afterStaff = afterWaste - q.staffMeal * scale;
+  const rest = q.unexplained * scale;
+  const error = q.uncertainty * scale;
+  const within = r.stages[3].withinUncertainty;
+  const weighed = spec.usage.some((line) => line.sample);
+  const rows = [
+    ['ใช้เกินสูตร', 0, total, C.navy, show(total), 'ใช้จริงหักปริมาณตามสูตร'],
+    ['ของเสียที่จด', afterWaste, total, C.grey, show(q.recordedWaste * scale), 'ของเสียที่สาขาจดไว้'],
+    ...(q.staffMeal > 0 ? [['อาหารพนักงาน', afterStaff, afterWaste, C.grey, show(q.staffMeal * scale), 'อาหารพนักงานที่จดไว้']] : []),
+    ['ตักเกิน', rest, afterStaff, C.soft, weighed ? show(q.overPortion * scale) : 'ไม่ได้ชั่ง', weighed ? 'ประเมินจากผลสุ่มชั่งต่อจาน' : 'ยังไม่มีผลสุ่มชั่ง จึงไม่รู้ว่าตักเกินหรือไม่'],
+    ['ยังอธิบายไม่ได้', 0, rest, within ? C.sage : C.accent, show(rest), within ? 'อยู่ในช่วงคลาดเคลื่อนของการนับและชั่ง' : 'เกินช่วงคลาดเคลื่อน ควรตรวจเอกสาร การนับ และสูตร'],
+  ];
+  const [L0, R0, rowH] = [100, 80, 42];
+  const low = Math.min(0, rest - error, ...rows.flatMap((row) => [row[1], row[2]]));
+  const high = Math.max(rest + error, ...rows.flatMap((row) => [row[1], row[2]]), 1e-9);
+  const zx = (v) => L0 + ((v - low) / (high - low)) * (ZW - L0 - R0);
+  const ZH = rows.length * rowH + 30;
+  zoom.innerHTML = svg(ZW, ZH, `ส่วนที่ใช้เกินสูตรของ ${spec.name}`, rule(zx(0), 0, zx(0), rows.length * rowH) + rows.map((row, i) => {
+    const [name, a, z, fill, text, why] = row;
+    const mid = i * rowH + rowH / 2;
+    const last = i === rows.length - 1;
+    const [from, to] = [zx(Math.min(a, z)), zx(Math.max(a, z))];
+    const whisker = last ? rule(zx(rest - error), mid, zx(rest + error), mid, C.navy, 'stroke-width="2"')
+      + rule(zx(rest - error), mid - 6, zx(rest - error), mid + 6, C.navy, 'stroke-width="2"')
+      + rule(zx(rest + error), mid - 6, zx(rest + error), mid + 6, C.navy, 'stroke-width="2"') : '';
+    const next = last ? '' : rule(zx(rows[i + 1][2]), mid + 11, zx(rows[i + 1][2]), mid + rowH - 11, C.grey, 'stroke-dasharray="2 3"');
+    return mark(`${name} ${text} ${why}`, rect(0, i * rowH, ZW, rowH, 'transparent', 'class="hit"')
+      + label(0, mid + 5, name, 'start', 'k') + rect(from, mid - 11, Math.max(2, to - from), 22, fill) + next + whisker
+      + label(ZW, mid + 5, text, 'end', 'v'));
+  }).join('') + label(0, ZH - 6, `เส้นปลายขีดคือช่วงคลาดเคลื่อน ±${show(error)}`));
+  markStage();
+}
+function markStage() {
+  for (const g of $('flow-main').querySelectorAll('.mark')) g.classList.toggle('on', Number(g.dataset.stage) === flowStage);
+  for (const li of document.querySelectorAll('#trace-body .steps>li')) li.classList.toggle('hl', Number(li.dataset.n) === flowStage);
+}
+function pickStage(event) {
+  const stage = Number(event.target.closest('[data-stage]')?.dataset.stage);
+  if (!stage) return;
+  flowStage = flowStage === stage ? null : stage;
+  markStage();
+}
+$('flow-main').addEventListener('click', pickStage);
+$('flow-main').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pickStage(event); }
+});
+$('flow-unit').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-u]');
+  if (!button) return;
+  flowUnit = button.dataset.u;
+  for (const other of $('flow-unit').children) other.setAttribute('aria-pressed', String(other === button));
+  drawFlow();
+});
 
 function fillWhatIf() {
   const spec = items.find((i) => i.itemId === selected);
@@ -736,6 +1105,187 @@ $('w-reset').addEventListener('click', () => {
   renderTrace();
 });
 
+/* ---------- tab 1: guardrail 1, modifiers and combos ---------- */
+const PLUS = 'เพิ่มกุ้ง +40g';
+const [PLUS_QTY, PLUS_KG, UNKNOWN_QTY, UNKNOWN_KG] = [10, 0.04, 5, 0.08];
+const bomMap = { 'น้ำสมุนไพร': {} };
+for (const spec of D.trackedItems) {
+  for (const line of spec.usage) bomMap[line.menu] = { ...bomMap[line.menu], [spec.itemId]: line.standardQtyPerPortion };
+}
+function modifierCase(plus, unknown) {
+  const item = structuredClone(D.trackedItems.find((i) => i.itemId === 'SHRIMP'));
+  // The extra shrimp really left the shelf, so the closing count drops with it.
+  item.branch.closingQty = Number((item.branch.closingQty - (plus ? PLUS_QTY * PLUS_KG : 0) - (unknown ? UNKNOWN_QTY * UNKNOWN_KG : 0)).toFixed(6));
+  const naive = structuredClone(item);
+  if (plus) item.usage.push({ menu: PLUS, preparedQty: PLUS_QTY, standardQtyPerPortion: PLUS_KG });
+  const salesLines = [
+    { lineId: 'L1', menu: 'ผัดไทยกุ้งสด', qty: 60 },
+    { lineId: 'L2', menu: 'ผัดไทยกุ้งสด', qty: PLUS_QTY, modifiers: plus ? [PLUS] : [] },
+    { lineId: 'L3', menu: 'เซตผัดไทยกุ้ง + น้ำ', qty: 10, isCombo: true },
+    { lineId: 'L3-1', parentLineId: 'L3', menu: 'ผัดไทยกุ้งสด', qty: 10 },
+    { lineId: 'L3-2', parentLineId: 'L3', menu: 'น้ำสมุนไพร', qty: 10 },
+    ...(unknown ? [{ lineId: 'L4', menu: 'ผัดไทยกุ้งสั่งพิเศษ', qty: UNKNOWN_QTY }] : []),
+  ];
+  return { naive, body: { item, salesLines, bomMap, modifierMap: { [PLUS]: { SHRIMP: PLUS_KG } } } };
+}
+// Same rule as POST /api/reconcile: incomplete sales mapping withholds the numbers.
+function reconcileInBrowser(body) {
+  const modifierUsage = computeModifierAwareUsage(body.salesLines, body.bomMap, body.modifierMap, { targetItemId: body.item.itemId });
+  const reconciliation = reconcileTrackedItem(body.item);
+  const agrees = Math.abs(modifierUsage.targetUsageQty - reconciliation.quantities.theoreticalUsage) <= 1e-6;
+  return { reconciliation, modifierUsage, canConcludeVariance: modifierUsage.canConcludeVariance && agrees };
+}
+let modifierRun = 0;
+async function renderModifier() {
+  const run = modifierRun += 1;
+  const { naive, body } = modifierCase($('mod-plus').checked, $('mod-unknown').checked);
+  let answer;
+  try { answer = await ask('/api/reconcile', body, () => reconcileInBrowser(body)); } catch (error) {
+    if (run === modifierRun) $('mod-out').innerHTML = `<p class="note stop">ตรวจไม่สำเร็จ: ${esc(error.message)}</p>`;
+    return;
+  }
+  if (run !== modifierRun) return;
+  const { reconciliation: r, modifierUsage: m, canConcludeVariance: ok } = answer.data;
+  const before = reconcileTrackedItem(naive);
+  const column = (title, result, theory) => `<span class="small muted">${title}</span><div class="num-lg">${qty(result.quantities.unexplained)}</div>
+    <p class="small">ที่ยังอธิบายไม่ได้ จากกุ้งตามสูตร ${qty(theory)}</p><p style="margin-top:8px">${statusTag(result)}</p>`;
+  $('mod-out').innerHTML = `<div class="compare">
+      <div>${column('นับเฉพาะสูตรจาน', before, before.quantities.theoreticalUsage)}</div>
+      <div>${ok ? column('นับตัวเลือกเสริมและเซตด้วย', r, m.targetUsageQty)
+    : `<span class="small muted">นับตัวเลือกเสริมและเซตด้วย</span><div class="num-lg">ระงับตัวเลข</div><p class="small">ยังไม่รู้สูตรของ ${m.unmapped.map((line) => `"${esc(line.name)}"`).join(', ')}</p><p style="margin-top:8px"><span class="tag na">ห้ามสรุปส่วนต่าง</span></p>`}</div></div>
+    <p class="note" style="margin-top:12px">${ok
+    ? (before.status === 'unexplained_review' ? 'ถ้าไม่นับกุ้งที่ลูกค้าสั่งเพิ่ม ระบบจะเตือนผิดว่ามีของที่อธิบายไม่ได้ พอนับครบแล้วส่วนต่างกลับมาอยู่ในช่วงคลาดเคลื่อน' : 'ไม่มีตัวเลือกเสริมในรอบนี้ ทั้งสองวิธีจึงได้ค่าเท่ากัน')
+    : `${esc(m.message)} ให้ใส่สูตรของรายการนั้นก่อน แล้วค่อยคำนวณใหม่`}</p>
+    <p class="small muted" style="margin-top:8px">เซตนับจากจานลูก ข้ามบรรทัดแม่ ${m.comboParentsSkipped} บรรทัด จึงไม่นับกุ้งซ้ำ</p>${sourceLine(answer.source)}`;
+}
+$('mod-form').addEventListener('change', renderModifier);
+
+/* ---------- tab 1: guardrail 2, cash market slips ---------- */
+const cash = { slips: [], unsaved: new Set(), receipts: [] };
+const itemName = (id) => D.trackedItems.find((i) => i.itemId === id)?.name ?? id;
+const CASH_REASON = {
+  slips_not_verified: 'มีบิลตลาดที่ยังไม่มีคนตรวจ', possible_duplicate: 'มีใบรับ FMH ที่คล้ายบิลตลาดแต่ไม่มีเลขอ้างอิง ต้องให้คนยืนยัน',
+  quantity_mismatch: 'ปริมาณในใบรับ FMH ไม่ตรงกับบิลตลาด', conflicting_repeat: 'เลขเอกสารเดียวกันแต่ปริมาณต่างกัน',
+};
+$('c-item').innerHTML = D.trackedItems.filter((i) => i.receipt.acceptedQty > 0).map((i) => `<option value="${esc(i.itemId)}">${esc(i.name)}</option>`).join('');
+$('c-item').value = 'SPROUT';
+
+function renderCash() {
+  if (!cash.slips.length) {
+    $('cash-out').innerHTML = '<p class="note">ยังไม่มีบิลตลาด กดบันทึกบิลตัวอย่าง แล้วจำลองใบรับ FMH ที่ตามมาทีหลัง</p>';
+    return;
+  }
+  const r = reconcileCashMarketSlips(cash.receipts, cash.slips);
+  const replaced = new Set(r.replacedSlips.map((slip) => slip.slipId));
+  const answered = new Set(cash.receipts.map((receipt) => receipt.forSlip));
+  const recent = cash.slips.slice(-4).reverse();
+  const sum = (list, id) => list.filter((row) => row.itemId === id).reduce((total, row) => total + row.qty, 0);
+  $('cash-out').innerHTML = `<ul class="slips">${recent.map((slip) => `<li>
+      <b>${esc(itemName(slip.itemId))}</b> ${qty(slip.qty, slip.unit)} ${baht(slip.valueThb)} <span class="tag ${replaced.has(slip.slipId) ? 'ok' : 'na'}">${replaced.has(slip.slipId) ? 'ใช้ใบรับ FMH แทนแล้ว' : 'รอคนตรวจ'}</span>
+      <br><span class="small muted">${esc(slip.date)}${slip.vendor ? ` ${esc(slip.vendor)}` : ''} ${cash.unsaved.has(slip.slipId) ? 'อยู่ในหน้านี้เท่านั้น' : 'บันทึกในเครื่องแล้ว'}</span>
+      ${answered.has(slip.slipId) ? '' : `<div class="row"><button type="button" class="btn" data-gr="linked" data-slip="${esc(slip.slipId)}">จำลองใบรับ FMH ที่อ้างบิลนี้</button><button type="button" class="btn" data-gr="loose" data-slip="${esc(slip.slipId)}">ใบรับที่ไม่มีเลขอ้างอิง</button></div>`}</li>`).join('')}</ul>
+    ${cash.slips.length > recent.length ? `<p class="small muted">แสดง ${recent.length} จาก ${cash.slips.length} บิล</p>` : ''}
+    <table><thead><tr><th scope="col">วัตถุดิบ</th><th scope="col" class="r">ถ้าบวกทุกใบ</th><th scope="col" class="r">ระบบนับ</th></tr></thead><tbody>
+    ${Object.entries(r.totalsByItem).map(([id, total]) => {
+    const plain = sum(cash.receipts, id) + sum(cash.slips, id);
+    return `<tr><td>${esc(itemName(id))}</td><td class="r">${plain > total.qty + 1e-9 ? `<s>${qty(plain)}</s>` : qty(plain)}</td><td class="r"><b>${qty(total.qty)}</b></td></tr>`;
+  }).join('')}</tbody></table>
+    <p class="note ${r.canConcludeVariance ? '' : 'stop'}" style="margin-top:12px">${r.canConcludeVariance
+    ? 'ใบรับ FMH แทนบิลตลาดครบแล้ว นับครั้งเดียว ใช้คำนวณส่วนต่างได้'
+    : `ยังไม่สรุปส่วนต่าง: ${r.reasons.map((reason) => CASH_REASON[reason] ?? esc(reason)).join(', ')}`}</p>
+    ${cash.receipts.length ? '<p style="margin-top:12px"><button type="button" class="btn" id="cash-clear">ล้างใบรับจำลอง</button></p>' : ''}
+    ${sourceLine('browser')}`;
+}
+$('cash-out').addEventListener('click', (event) => {
+  if (event.target.closest('#cash-clear')) cash.receipts = [];
+  else {
+    const button = event.target.closest('[data-gr]');
+    if (!button) return;
+    const slip = cash.slips.find((row) => row.slipId === button.dataset.slip);
+    const { itemId, qty: amount, unit, valueThb, branch, date, slipId } = slip;
+    cash.receipts.push({
+      receiptId: `GR-DEMO-${cash.receipts.length + 1}`, itemId, qty: amount, unit, valueThb, branch, date, forSlip: slipId,
+      ...(button.dataset.gr === 'linked' ? { replacesSlipId: slipId } : {}),
+    });
+  }
+  renderCash();
+});
+$('cash-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const say = (text) => { $('c-status').textContent = text; };
+  const amount = readNum($('c-qty'));
+  const value = readNum($('c-value'));
+  if (!amount || value == null || !$('c-date').value) {
+    say('กรอกปริมาณที่มากกว่า 0 จำนวนเงิน และวันที่ให้ครบก่อน');
+    return;
+  }
+  const spec = D.trackedItems.find((i) => i.itemId === $('c-item').value);
+  const slip = {
+    slipId: `CASH-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`, itemId: spec.itemId, branch: D.branch.code,
+    date: $('c-date').value, qty: amount, unit: spec.unit, valueThb: value, vendor: $('c-vendor').value.normalize('NFC').trim() || null,
+  };
+  const twin = cash.slips.some((row) => ['itemId', 'branch', 'date', 'qty', 'valueThb', 'vendor'].every((key) => (row[key] ?? null) === slip[key]));
+  if (twin && !$('c-distinct').checked) {
+    $('c-distinct-row').hidden = false;
+    say('มีบิลที่เหมือนกันทุกช่องอยู่แล้ว จึงยังไม่บันทึก ถ้าซื้อคนละครั้งจริงให้ติ๊กยืนยันก่อน');
+    return;
+  }
+  $('c-save').disabled = true;
+  try {
+    const { data, source } = await ask('/api/cash-slips', { ...slip, confirmDistinct: $('c-distinct').checked }, () => ({ slip: { ...slip, status: 'pending' } }));
+    cash.slips.push(data.slip);
+    if (source === 'browser') cash.unsaved.add(slip.slipId);
+    $('c-distinct').checked = false;
+    $('c-distinct-row').hidden = true;
+    say(source === 'api' ? 'บันทึกลงเครื่องแล้ว รอคนตรวจ' : 'เก็บไว้ในหน้านี้เท่านั้น จะหายเมื่อปิดหน้า');
+    renderCash();
+  } catch (error) {
+    if (error.code === 'possible_duplicate') $('c-distinct-row').hidden = false;
+    say(`ยังไม่ได้บันทึก: ${error.message}`);
+  } finally { $('c-save').disabled = false; }
+});
+
+/* ---------- tab 1: guardrail 3, inter-branch receipts ---------- */
+const MOVES = { over: [10, 10, 6, ''], night: [10, 6, '', ''], full: [10, 6, 3, 1], repeat: [10, 4, 4, ''] };
+const MOVE_FIELDS = ['t-sent', 't-first', 't-second', 't-back'];
+let moveRepeat = false;
+function renderMove() {
+  const [sent, first, second, back] = MOVE_FIELDS.map((id) => readNum($(id)));
+  if (sent == null || [first, second, back].includes(undefined)) {
+    $('move-out').innerHTML = '<p class="note">กรอกจำนวนที่ส่งเป็นตัวเลขก่อน ช่องรับที่ยังไม่มีให้เว้นว่าง</p>';
+    return;
+  }
+  const receipts = [];
+  if (first !== null) receipts.push({ receiptId: 'DO-01', receivedQty: first });
+  if (second !== null) receipts.push({ receiptId: moveRepeat ? 'DO-01' : 'DO-02', receivedQty: second });
+  if (back !== null) receipts.push({ receiptId: 'RT-01', receivedQty: 0, returnedQty: back });
+  const r = validateInterBranchReceipts(sent, receipts);
+  const whole = Math.max(sent, r.receivedQty + r.returnedQty) || 1;
+  const width = (v) => `${(v / whole) * 100}%`;
+  const good = Math.max(0, r.receivedQty - r.overReceivedQty);
+  const tag = r.status === 'complete' ? ['ok', 'ครบ'] : r.valid ? ['na', 'รอของ'] : ['check', 'ไม่รับรายการนี้'];
+  $('move-out').innerHTML = `<p><span class="tag ${tag[0]}">${tag[1]}</span></p><p style="margin-top:8px"><b>${esc(r.message)}</b></p>
+    <div class="meter" aria-hidden="true"><i class="got" style="width:${width(good)}"></i><i class="over" style="width:${width(Math.min(r.overReceivedQty, r.receivedQty))}"></i><i class="back" style="width:${width(r.returnedQty)}"></i><i class="way" style="width:${width(r.inTransitQty ?? 0)}"></i></div>
+    ${ledger([['ส่งออก', qty(sent)], ['รับแล้ว', qty(r.receivedQty)], ['ส่งคืน', qty(r.returnedQty)],
+    r.overReceivedQty > 0 ? ['รับเกินที่ส่ง', qty(r.overReceivedQty), 1] : ['ยังอยู่ระหว่างทาง', r.valid ? qty(r.inTransitQty) : 'ไม่คำนวณ', 1],
+    ['นับเป็นของหาย', r.flaggedAsLoss ? 'ใช่' : 'ไม่นับ']])}${sourceLine('browser')}`;
+}
+function loadMove(key) {
+  moveRepeat = key === 'repeat';
+  MOVE_FIELDS.forEach((id, i) => { $(id).value = MOVES[key][i]; });
+  for (const button of $('move-presets').children) button.setAttribute('aria-pressed', String(button.dataset.m === key));
+  renderMove();
+}
+$('move-presets').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-m]');
+  if (button) loadMove(button.dataset.m);
+});
+$('move-form').addEventListener('input', () => {
+  moveRepeat = false;
+  for (const button of $('move-presets').children) button.setAttribute('aria-pressed', 'false');
+  renderMove();
+});
+
 /* ---------- tab 1: CSV ---------- */
 const csvBytes = new TextEncoder().encode(D.csv.text);
 const csvLines = D.csv.text.split('\r\n');
@@ -760,7 +1310,7 @@ const CSV_STATUS = {
   quarantined: ['check', 'พักไฟล์ไว้ ยังไม่นำเข้า'], awaiting_reconciliation: ['na', 'รอหลักฐานตรวจยอด'],
 };
 
-function showCsv(name, r, done = false) {
+function showCsv(name, r, done = false, source = 'browser') {
   const [cls, label] = done ? ['ok', 'เผยแพร่แล้ว (จำลอง)'] : CSV_STATUS[r.status];
   const dateColumn = D.csv.options.dateColumns[0];
   const totals = r.computedTotals;
@@ -783,11 +1333,11 @@ function showCsv(name, r, done = false) {
       </tbody></table></div>
       <p class="small muted" style="margin-top:8px">รวม ${fmt(totals.rowCount)} แถว ${fmt(totals.billCount)} บิล ${baht(totals.sums['ยอดสุทธิ'])}${r.rows.length > 20 ? ' แสดง 20 แถวแรก' : ''}</p>` : '<p class="muted">ไม่มีแถวใดถูกนำเข้าจากไฟล์นี้</p>'}
     ${r.publishable && !done ? '<p style="margin-top:14px"><button type="button" class="btn primary" id="csv-publish">เผยแพร่ทั้งชุด (จำลอง)</button></p>' : ''}
-    ${published.sha.length ? '<p style="margin-top:14px"><button type="button" class="btn" id="csv-clear">ล้างประวัติที่เผยแพร่</button></p>' : ''}`;
+    ${published.sha.length ? '<p style="margin-top:14px"><button type="button" class="btn" id="csv-clear">ล้างประวัติที่เผยแพร่</button></p>' : ''}${sourceLine(source)}`;
   $('csv-publish')?.addEventListener('click', () => {
     published.sha.push(r.sha256);
     published.semantic.push(r.semanticHash);
-    showCsv(name, r, true);
+    showCsv(name, r, true, source);
   });
   $('csv-clear')?.addEventListener('click', () => {
     published.sha = [];
@@ -795,13 +1345,31 @@ function showCsv(name, r, done = false) {
     runSample('valid');
   });
 }
-function runCsv({ name, bytes, known = false }) {
-  const result = parseAndNormalizeCsv(bytes, {
+let lastCsv = null;
+let csvRun = 0;
+const API_FILE_LIMIT = 1400000; // base64 grows by a third and the server stops at 2 MB
+function toBase64(bytes) {
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(text);
+}
+async function runCsv(file) {
+  const run = csvRun += 1;
+  lastCsv = file;
+  const { name, bytes, known = false } = file;
+  const options = {
     ...D.csv.options, receivedAt: new Date().toISOString(),
     knownSha256: known ? [...published.sha, baseline.sha256] : published.sha,
     knownSemanticHashes: known ? [...published.semantic, baseline.semanticHash] : published.semantic,
-  });
-  showCsv(name, result);
+  };
+  const inBrowser = () => ({ result: parseAndNormalizeCsv(bytes, options) });
+  try {
+    const { data, source } = bytes.length > 0 && bytes.length < API_FILE_LIMIT
+      ? await ask('/api/ingest/csv', { base64: toBase64(bytes), options }, inBrowser) : { data: inBrowser(), source: 'browser' };
+    if (run === csvRun) showCsv(name, data.result, false, source);
+  } catch (error) {
+    if (run === csvRun) $('csv-result').innerHTML = `<p class="note stop">ตรวจไฟล์ไม่สำเร็จ: ${esc(error.message)}</p>`;
+  }
 }
 function markSample(key) {
   for (const button of $('samples').children) button.setAttribute('aria-pressed', String(button.dataset.s === key));
@@ -811,7 +1379,7 @@ async function runFile(file) {
   if (!file) return;
   markSample(null);
   try {
-    runCsv({ name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
+    await runCsv({ name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
   } catch (error) {
     $('csv-result').innerHTML = `<p class="note stop">เปิดไฟล์ไม่ได้: ${esc(error.message)}</p>`;
   }
@@ -922,7 +1490,7 @@ function renderPace() {
 function drawPace(history, cutoff, sales, r) {
   const box = $('pace-chart');
   const W = Math.max(270, box.clientWidth || 600);
-  const [H, left, right, top, bottom] = [260, 54, 12, 12, 28];
+  const [H, left, right, top, bottom] = [290, 54, 14, 26, 28];
   const yesterday = [[PACE_OPEN, 0]];
   const past = history.find((day) => day.date === YESTERDAY);
   for (let h = PACE_OPEN; h < PACE_CLOSE && isNum(past.hourly[h]); h += 1) yesterday.push([h + 1, yesterday.at(-1)[1] + past.hourly[h]]);
@@ -942,26 +1510,58 @@ function drawPace(history, cutoff, sales, r) {
     grid.push(`<line x1="${left}" x2="${W - right}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8F0"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`);
   }
   const labels = [];
-  for (let h = PACE_OPEN; h <= PACE_CLOSE; h += W < 480 ? 3 : 1) labels.push(`<text x="${x(h)}" y="${H - 7}" text-anchor="middle">${h}</text>`);
+  for (let h = PACE_OPEN; h <= PACE_CLOSE; h += W < 480 ? 3 : 1) labels.push(`<text x="${x(h)}" y="${H - 7}" text-anchor="middle">${h}${h === PACE_CLOSE ? ' น.' : ''}</text>`);
+  // Hover or tap an hour to read the lines at that same hour.
+  const half = (x(PACE_OPEN + 1) - x(PACE_OPEN)) / 2;
+  const normalAt = new Map(normal);
+  const yesterdayAt = new Map(yesterday);
+  const hours = [];
+  for (let h = PACE_OPEN + 1; h <= PACE_CLOSE; h += 1) {
+    const text = `ถึง ${clock(h)} น. ${h === cutoff && sales !== null ? `วันนี้ ${fmt(sales, 0, 0)} ` : ''}วันปกติ ${isNum(normalAt.get(h)) ? fmt(normalAt.get(h), 0, 0) : NA} เมื่อวาน ${isNum(yesterdayAt.get(h)) ? fmt(yesterdayAt.get(h), 0, 0) : NA} บาท`;
+    hours.push(`<g class="mark" data-tip="${esc(text)}">${rect(x(h) - half, top, half * 2, H - top - bottom, 'transparent', 'class="hit"')}${rule(x(h), top, x(h), H - bottom, C.navy, 'class="guide-line"')}</g>`);
+  }
+  const dots = [[normalAt.get(cutoff), C.navy], [yesterdayAt.get(cutoff), C.grey]].filter(([v]) => isNum(v))
+    .map(([v, fill]) => `<circle cx="${x(cutoff)}" cy="${y(v)}" r="4.5" fill="${fill}" stroke="#fff" stroke-width="2"/>`).join('');
+  const values = sales === null ? '' : label(x(cutoff) - 10, y(sales) - 10, `วันนี้ ${fmt(sales, 0, 0)}`, x(cutoff) < 150 ? 'start' : 'end', 'w')
+    + (forecast && cutoff < PACE_CLOSE - 2 ? label(W - right, y(forecast) - 9, `คาด ${fmt(forecast, 0, 0)}`, 'end', 'w') : '');
   const today = sales === null ? '' : `
     <path d="${path([[PACE_OPEN, 0], [cutoff, sales]])}" fill="none" stroke="#C2410C" stroke-width="3"/>
     ${forecast ? `<path d="${path([[cutoff, sales], [PACE_CLOSE, forecast]])}" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="5 5"/>` : ''}
     <circle cx="${x(cutoff)}" cy="${y(sales)}" r="6" fill="#C2410C" stroke="#fff" stroke-width="2"/>`;
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="กราฟยอดขายสะสมรายชั่วโมง วันนี้เทียบเมื่อวานและค่าเฉลี่ยวันปกติ" font-family="Sarabun,sans-serif" font-size="13" fill="#526074">
-    ${grid.join('')}${labels.join('')}
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="กราฟยอดขายสะสมรายชั่วโมง วันนี้เทียบเมื่อวานและค่าเฉลี่ยวันปกติ">
+    ${grid.join('')}${labels.join('')}${label(0, 12, 'บาทสะสม')}
     <line x1="${x(cutoff)}" x2="${x(cutoff)}" y1="${top}" y2="${H - bottom}" stroke="#CBD5E1"/>
     <path d="${path(yesterday)}" fill="none" stroke="#94A3B8" stroke-width="2"/>
-    <path d="${path(normal)}" fill="none" stroke="#1E293B" stroke-width="2"/>${today}</svg>`;
+    <path d="${path(normal)}" fill="none" stroke="${C.navy}" stroke-width="2"/>${today}${dots}${values}${hours.join('')}</svg>`;
 }
 function loadPaceSet() {
   const set = PACE_SETS[$('p-set').value];
   $('p-hour').value = String(set.cutoff);
   $('p-sales').value = set.sales;
   $('p-range').value = set.sales;
+  $('p-bills').value = Math.round(set.sales / 120);
   renderPace();
 }
-$('pace-form').addEventListener('submit', (event) => event.preventDefault());
+$('pace-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const say = (text) => { $('p-status').textContent = text; };
+  const sales = readNum($('p-sales'));
+  const bills = readNum($('p-bills'));
+  if (sales == null || bills == null || !Number.isInteger(bills) || (bills === 0 && sales > 0)) {
+    say('กรอกยอดขายและจำนวนบิลเป็นจำนวนเต็มให้ครบก่อน');
+    return;
+  }
+  const average = bills > 0 ? `เฉลี่ยบิลละ ${baht(sales / bills)}` : 'ยังไม่มีบิล';
+  const body = { branch: D.branch.code, date: PACE_DATE, openHour: PACE_OPEN, cutoffHour: Number($('p-hour').value), salesToCutoff: sales, billCount: bills };
+  $('p-save').disabled = true;
+  try {
+    const { data, source } = await ask('/api/pace', body, () => null);
+    say(source === 'browser' ? `${average} ยังไม่ได้บันทึก เพราะไม่ได้ต่อ Backend`
+      : `${average} ${data.duplicate ? 'ยอดนี้บันทึกไว้แล้ว ไม่เพิ่มซ้ำ' : `บันทึกลงเครื่องแล้ว ครั้งที่ ${data.entry.revision} ของเวลานี้`}`);
+  } catch (error) { say(`ยังไม่ได้บันทึก: ${error.message}`); } finally { $('p-save').disabled = false; }
+});
 $('pace-form').addEventListener('input', (event) => {
+  $('p-status').textContent = '';
   if (event.target.id === 'p-set') { loadPaceSet(); return; }
   if (event.target.id === 'p-range') $('p-sales').value = event.target.value;
   if (event.target.id === 'p-sales') $('p-range').value = event.target.value || 0;
@@ -995,13 +1595,91 @@ function renderMenu() {
   });
   $('quad').innerHTML = QUADS.map(([key, title, advice]) => {
     const names = group.items.filter((row) => row.quadrant === key).map((row) => esc(row.name));
-    return `<div class="${key}"><b>${key}</b> <span class="muted">${title}</span><strong>${names.join('<br>') || '–'}</strong>${names.length ? advice : ''}</div>`;
+    return `<div><dt>${key}</dt><dd><span class="muted">${title}</span><br>${names.length ? `<b>${names.join(', ')}</b> ${advice}` : 'ยังไม่มีเมนูในกลุ่มนี้'}</dd></div>`;
   }).join('');
+  drawMenu(group);
   $('menu-note').textContent = ok
     ? `เส้นแบ่ง: สัดส่วนขาย ${pct(group.popularityThresholdPct)} และเหลือ ${baht(group.weightedAverageCmThb)} ต่อจาน`
     : group.reason === 'no_sales' ? 'ยังไม่มียอดขาย จึงไม่จัดกลุ่ม' : `ข้อมูลไม่ครบ จึงไม่จัดกลุ่ม: ${group.incompleteItems.join(', ')}`;
 }
 $('menu-body').addEventListener('input', renderMenu);
+
+const QUAD_COLOR = { Star: C.sage, Plowhorse: C.accent, Puzzle: C.navy, Dog: C.grey };
+function drawMenu(group) {
+  const box = $('menu-chart');
+  if (group.status !== 'ok') {
+    box.innerHTML = '<p class="note">ข้อมูลเมนูไม่ครบ จึงยังไม่วางจุดบนกราฟ</p>';
+    return;
+  }
+  const W = widthOf(box);
+  const [H, left, right, top, bottom] = [310, 46, 10, 26, 46];
+  const margins = [...group.items.map((row) => row.cmThb), group.weightedAverageCmThb];
+  const pad = Math.max(8, (Math.max(...margins) - Math.min(...margins)) * 0.14);
+  const [x0, x1] = [Math.min(...margins) - pad, Math.max(...margins) + pad];
+  const y1 = Math.max(...group.items.map((row) => row.sharePct), group.popularityThresholdPct) * 1.22;
+  const x = (v) => left + ((v - x0) / (x1 - x0)) * (W - left - right);
+  const y = (v) => H - bottom - (v / y1) * (H - top - bottom);
+  const [cx, cy] = [x(group.weightedAverageCmThb), y(group.popularityThresholdPct)];
+  const placed = [];
+  const points = group.items.map((row, i) => ({ row, i, px: x(row.cmThb), py: y(row.sharePct) })).sort((a, b) => b.py - a.py).map((p) => {
+    const flip = p.px > left + (W - left - right) * 0.55;
+    let ty = p.py + 5;
+    while (placed.some((q) => Math.abs(q.ty - ty) < 16 && Math.abs(q.px - p.px) < 150)) ty -= 16;
+    placed.push({ px: p.px, ty });
+    const text = `${p.row.name} เหลือ ${baht(p.row.cmThb)} ต่อจาน สัดส่วนขาย ${pct(p.row.sharePct)} กลุ่ม ${p.row.quadrant}`;
+    return mark(text, `<circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="20" class="hit"/><circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="8" fill="${QUAD_COLOR[p.row.quadrant]}" stroke="#fff" stroke-width="2"/>${label(p.px + (flip ? -13 : 13), ty, p.row.name, flip ? 'end' : 'start', 'k')}`, `data-i="${p.i}"`);
+  }).join('');
+  box.innerHTML = svg(W, H, 'แผนที่เมนู 4 กลุ่ม แกนนอนคือเงินเหลือต่อจาน แกนตั้งคือสัดส่วนขาย',
+    rect(cx, top, W - right - cx, cy - top, '#EEF6F0') + rule(left, top, left, H - bottom) + rule(left, H - bottom, W - right, H - bottom)
+    + rule(left, cy, W - right, cy, C.grey, 'stroke-dasharray="4 4"') + rule(cx, top, cx, H - bottom, C.grey, 'stroke-dasharray="4 4"')
+    + label(0, 12, 'สัดส่วนขาย') + label(left - 6, cy + 4, `${fmt(group.popularityThresholdPct, 0, 1)}%`, 'end') + label(left - 6, H - bottom + 4, '0', 'end')
+    + label(cx, H - bottom + 18, `เฉลี่ย ${fmt(group.weightedAverageCmThb, 0, 1)}`, 'middle') + label(W - right, H - 6, 'เหลือต่อจาน (บาท) มากขึ้น →', 'end')
+    + label(left + 7, top + 14, 'Plowhorse') + label(W - right - 5, top + 14, 'Star', 'end')
+    + label(left + 7, cy + 17, 'Dog') + label(W - right - 5, cy + 17, 'Puzzle', 'end') + points);
+}
+// Pointing at a row lights its dot, and pointing at a dot lights its row.
+function linkMenu(index) {
+  [...$('menu-body').rows].forEach((row, i) => row.classList.toggle('on', i === index));
+  for (const g of $('menu-chart').querySelectorAll('.mark')) g.classList.toggle('on', Number(g.dataset.i) === index);
+}
+for (const type of ['pointerover', 'focusin']) {
+  $('menu-body').addEventListener(type, (event) => { const row = event.target.closest('tr'); if (row) linkMenu([...$('menu-body').rows].indexOf(row)); });
+  $('menu-chart').addEventListener(type, (event) => { const g = event.target.closest('.mark'); linkMenu(g ? Number(g.dataset.i) : -1); });
+}
+for (const id of ['menu-body', 'menu-chart']) $(id).addEventListener('pointerleave', () => linkMenu(-1));
+
+/* ---------- tab 2: delivery GP ---------- */
+function renderGp() {
+  const gross = readNum($('g-gross'));
+  const cost = readNum($('g-cost'));
+  const rate = Number($('g-rate').value);
+  $('g-rate-text').textContent = `${rate}%`;
+  if (!gross || cost == null) {
+    $('gp-out').innerHTML = '<p class="note">กรอกราคาขายที่มากกว่า 0 และต้นทุนก่อน จึงจะคำนวณได้</p>';
+    $('gp-chart').innerHTML = '';
+    $('gp-note').textContent = '';
+    return;
+  }
+  const m = computeDeliveryChannelMargin(gross, cost, rate);
+  $('gp-out').innerHTML = `<div class="compare">
+    <div><span class="small muted">เทียบราคาเต็ม (Gross)</span><div class="num-lg">${pct(m.foodCostPctOnGross)}</div><p class="small">${fmt(cost)} ÷ ${fmt(gross)} บาท</p></div>
+    <div><span class="small muted">เทียบเงินที่ได้รับจริง (Net)</span><div class="num-lg" style="color:var(--accent)">${pct(m.foodCostPctOnNet)}</div><p class="small">${fmt(cost)} ÷ ${fmt(m.netPayoutThb)} บาท หลังหัก GP</p></div></div>`;
+  const box = $('gp-chart');
+  const W = widthOf(box);
+  const x = (v) => (v / Math.max(gross, cost)) * (W - 2);
+  const bar = (top, title, whole, share) => {
+    const used = x(cost);
+    const end = x(Math.max(whole, cost));
+    const fee = x(gross) - end;
+    return label(0, top + 13, title, 'start', 'k')
+      + mark(`วัตถุดิบ ${baht(cost)} คิดเป็น ${pct(share)}`, rect(0, top + 22, used, 38, C.accent) + (used > 58 ? `<text x="10" y="${top + 46}" style="fill:#fff;stroke:none;font-weight:700">${pct(share)}</text>` : ''))
+      + (end > used ? mark(`เหลือหลังวัตถุดิบ ${baht(whole - cost)}`, rect(used + 2, top + 22, end - used - 2, 38, C.navy) + (end - used > 110 ? `<text x="${used + 12}" y="${top + 46}" style="fill:#fff;stroke:none">เหลือ ${fmt(whole - cost)} บาท</text>` : '')) : '')
+      + (whole < gross && fee > 0 ? mark(`แพลตฟอร์มหัก ${baht(m.platformFeeThb)}`, rect(end + 2, top + 22, fee - 2, 38, '#F5F1EA', `stroke="${C.grey}" stroke-dasharray="4 3"`) + (fee > 56 ? label(end + 2 + fee / 2, top + 46, `GP ${fmt(m.platformFeeThb)}`, 'middle') : '')) : '');
+  };
+  box.innerHTML = svg(W, 146, 'เทียบต้นทุนวัตถุดิบบนราคาเต็มกับเงินที่ได้รับจริง', bar(0, `ราคาเต็ม ${fmt(gross)} บาท`, gross, m.foodCostPctOnGross) + bar(78, `ได้รับจริง ${fmt(m.netPayoutThb)} บาท`, m.netPayoutThb, m.foodCostPctOnNet));
+  $('gp-note').textContent = `${m.message} · เหลือหลังหักวัตถุดิบและ GP ${baht(m.marginAfterFeeThb)} ยังไม่หักค่าแรง ค่าเช่า และบรรจุภัณฑ์`;
+}
+$('gp-form').addEventListener('input', renderGp);
 
 const bundleTotal = D.bundle.components.reduce((sum, c) => sum + c.priceThb, 0);
 $('bundle-parts').innerHTML = `<h4>${esc(D.bundle.name)}</h4>${ledger([
@@ -1052,32 +1730,123 @@ const LOC_FIELDS = [
   ['days', 'เปิดกี่วันต่อเดือน', 1, 31, 1, L.operatingDaysPerMonth],
   ['months', 'อยากคืนทุนใน (เดือน)', 1, 60, 1, L.paybackMonths],
 ];
-$('loc-form').innerHTML = `<h3>กรอกสมมติฐาน</h3>${LOC_FIELDS.map(([id, label, min, max, step, value, help]) => `
-  <div class="field"><div class="lab"><label for="l-${id}">${label}</label>${help ? tip(help) : ''}</div>
+// Blank is allowed here: an unknown demand figure turns that check off instead of becoming 0.
+const DEMAND_FIELDS = [
+  ['traffic', 'คนเดินผ่านหน้าร้านต่อวัน (คน)', 0, 10000, 50, 1500, 'นับจริงหน้าทำเลในช่วงเวลาเปิดร้าน ทั้งวันธรรมดาและวันหยุด ไม่รวมออเดอร์เดลิเวอรี'],
+  ['visible', 'คนที่มองเห็นร้าน (%)', 1, 100, 1, 60, 'ร้านอยู่ในซอกหรือถูกบัง คนเดินผ่านอาจมองไม่เห็น ใส่ 100 ถ้าเห็นทุกคน'],
+  ['sister', 'ลูกค้าที่ย้ายมาจากสาขาเดิม (%)', 0, 90, 1, 10, 'บิลของสาขาใหม่ที่จริง ๆ แล้วเคยซื้อที่สาขาใกล้กัน บิลกลุ่มนี้ไม่ใช่ยอดเพิ่มของทั้งเครือ'],
+  ['projected', 'คาดว่าจะขายได้ (บิลต่อวัน)', 0, 500, 1, 80, 'ถ้าเว้นว่าง ระบบจะใช้จำนวนบิลที่เท่าทุนแทน'],
+];
+const locField = ([id, name, min, max, step, value, help]) => `
+  <div class="field"><div class="lab"><label for="l-${id}">${name}</label>${help ? tip(help) : ''}</div>
   <div class="pair"><input type="number" id="l-${id}" min="${min}" step="any" value="${value}" inputmode="decimal">
-  <input type="range" data-for="l-${id}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="เลื่อน${label}"></div></div>`).join('')}`;
+  <input type="range" data-for="l-${id}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="เลื่อน${name}"></div></div>`;
+$('loc-form').innerHTML = `<fieldset><legend>คนเดินผ่านและสาขาใกล้กัน</legend>${DEMAND_FIELDS.map(locField).join('')}</fieldset>
+  <fieldset><legend>ต้นทุนและเงินลงทุน</legend>${LOC_FIELDS.map(locField).join('')}</fieldset>`;
 $('loc-legal').textContent = LOCATION_DISCLAIMER;
 
+let locationRun = 0;
+let locationTimer;
+let lastLocation = null;
 function renderLocation() {
-  const v = Object.fromEntries(LOC_FIELDS.map(([id]) => [id, readNum($(`l-${id}`))]));
-  const out = $('loc-out');
-  if (Object.values(v).some((value) => value == null)) {
-    out.innerHTML = '<p class="note stop">กรอกตัวเลขให้ครบทุกช่องก่อน ระบบจะไม่เดาค่าที่ขาดเป็นศูนย์</p>';
+  const run = locationRun += 1;
+  clearTimeout(locationTimer);
+  const v = Object.fromEntries([...LOC_FIELDS, ...DEMAND_FIELDS].map(([id]) => [id, readNum($(`l-${id}`))]));
+  const stop = (text) => { lastLocation = null; $('loc-out').innerHTML = `<p class="note stop">${text}</p>`; };
+  if (LOC_FIELDS.some(([id]) => v[id] == null) || Object.values(v).includes(undefined)) {
+    stop('กรอกต้นทุนและเงินลงทุนให้ครบทุกช่องก่อน ระบบจะไม่เดาค่าที่ขาดเป็นศูนย์');
     return;
   }
-  const margin = (v.bill * (100 - v.variable)) / 100;
-  const run = (days) => computeLocationScout({
-    fixedCostPerMonth: v.rent + v.fixed, rentPerMonth: v.rent, contributionMarginPerBill: margin,
-    investment: v.invest, paybackMonths: v.months, operatingDaysPerMonth: days,
-  });
+  const input = {
+    fixedCostPerMonth: v.rent + v.fixed, rentPerMonth: v.rent, contributionMarginPerBill: (v.bill * (100 - v.variable)) / 100,
+    investment: v.invest, paybackMonths: v.months, operatingDaysPerMonth: v.days,
+    dailyFootTraffic: v.traffic, visibilityMultiplier: v.visible === null ? null : v.visible / 100,
+    sisterStoreCannibalizationPct: v.sister, projectedBillsPerDay: v.projected,
+  };
   let r;
-  try { r = run(v.days); } catch {
-    out.innerHTML = '<p class="note stop">วันเปิดต้องอยู่ระหว่าง 1–31 วัน และระยะคืนทุนต้องมากกว่า 0 เดือน</p>';
+  try { r = computeLocationScout(input); } catch {
+    stop('วันเปิดต้องอยู่ระหว่าง 1–31 วัน ระยะคืนทุนต้องมากกว่า 0 เดือน คนที่มองเห็นร้านต้องอยู่ระหว่าง 1–100% และลูกค้าจากสาขาเดิมต้องต่ำกว่า 100%');
     return;
   }
+  drawLocation(v, input, r, 'browser');
+  if (!live) return;
+  // Show the browser result at once, then let the backend confirm it when typing pauses.
+  locationTimer = setTimeout(async () => {
+    try {
+      const { data, source } = await ask('/api/location-scout', input, () => ({ result: r }));
+      if (run !== locationRun) return;
+      // Same answer: only change the source line, so the warning animation is not cut short.
+      if (JSON.stringify(data.result) === JSON.stringify(r)) {
+        lastLocation = [v, input, r, source];
+        $('loc-out').querySelector('.src').outerHTML = sourceLine(source);
+      } else drawLocation(v, input, data.result, source);
+    } catch (error) {
+      if (run === locationRun) $('loc-out').querySelector('.src').textContent = `Backend ตอบว่า: ${error.message} ตัวเลขนี้มาจาก Engine ในเบราว์เซอร์`;
+    }
+  }, 300);
+}
+
+let wasOver = false;
+function demandCard(v, r) {
+  const over = r.overLeveragedFlag === true;
+  const flash = over && !wasOver;
+  if (over !== wasOver) $('loc-live').textContent = over ? `คำเตือน ต้องดึงคนเดินผ่านให้ซื้อ ${pct(r.requiredCaptureRatePct)} เกินเส้นเตือน ${MAX_CAPTURE_RATE_PCT}%` : '';
+  wasOver = over;
+  const known = isNum(r.requiredCaptureRatePct);
+  const enough = isNum(r.chainBreakEvenBillsPerDay) && r.newStoreBillsPerDay >= r.chainBreakEvenBillsPerDay;
+  return `<div class="cap ${over ? 'over' : known ? '' : 'none'} ${flash ? 'flash' : ''}">
+    <h4>${over ? 'ทำเลนี้พึ่งคนเดินผ่านมากเกินไป' : known ? 'คนเดินผ่านพอสำหรับจุดเท่าทุน' : 'ยังตรวจคนเดินผ่านไม่ได้'}${tip(`จำนวนบิลที่ต้องขายเพื่อเท่าทุน หารด้วยคนที่มองเห็นร้าน เส้นเตือน ${MAX_CAPTURE_RATE_PCT}% มาจากบทความของผู้ขายระบบ ยังไม่ใช่ค่ามาตรฐานของร้านไทย`)}</h4>
+    ${known ? `<div class="num-lg">${pct(r.requiredCaptureRatePct)}</div>
+    <p>ต้องให้คนที่เห็นร้าน ${fmt(r.visibleFootTraffic, 0, 0)} คน ซื้อในสัดส่วนนี้จึงเท่าทุน และ ${pct(r.paybackCaptureRatePct)} จึงคืนทุนตามเวลา${over ? ` เกินเส้นเตือน ${MAX_CAPTURE_RATE_PCT}%` : ''}</p>`
+    : '<p>กรอกจำนวนคนเดินผ่านที่มากกว่า 0 เพื่อดูว่าต้องดึงลูกค้ากี่เปอร์เซ็นต์</p>'}
+    ${isNum(r.netIncrementalBillsPerDay) ? `<div class="two"><div><span class="small muted">บิลที่เพิ่มจริงทั้งเครือ</span><div><b>${fmt(r.netIncrementalBillsPerDay)} บิล/วัน</b></div><span class="small muted">จาก${r.newStoreBillsBasis === 'projected' ? 'ที่คาดไว้' : 'จุดเท่าทุน'} ${fmt(r.newStoreBillsPerDay)} บิล</span></div>
+    <div><span class="small muted">สาขาใหม่ต้องขายให้ถึง</span><div><b>${fmt(r.chainBreakEvenBillsPerDay)} บิล/วัน</b></div><span class="small ${enough ? 'muted' : ''}">${enough || r.newStoreBillsBasis !== 'projected' ? 'ทั้งเครือจึงเท่าทุน' : 'ที่คาดไว้ยังไม่พอให้ทั้งเครือเท่าทุน'}</span></div></div>` : ''}</div>`;
+}
+
+function drawBreakEven(v, input, r) {
+  const box = $('loc-chart');
+  const s = r.scenarios[0];
+  const W = widthOf(box);
+  const [H, left, right, top, bottom] = [310, 52, 10, 26, 46];
+  const limit = isNum(r.visibleFootTraffic) ? (r.visibleFootTraffic * MAX_CAPTURE_RATE_PCT) / 100 : null;
+  const showLimit = limit !== null && limit <= s.paybackBillsPerDay * 2.5;
+  const x1 = Math.max(10, s.paybackBillsPerDay * 1.55, showLimit ? limit * 1.15 : 0);
+  const perBill = input.contributionMarginPerBill * v.days;
+  const y1 = x1 * perBill;
+  const x = (bills) => left + (bills / x1) * (W - left - right);
+  const y = (value) => H - bottom - (value / y1) * (H - top - bottom);
+  const need = input.fixedCostPerMonth + input.investment / input.paybackMonths;
+  const money = (value) => (value >= 1000 ? `${fmt(value / 1000, 0, value < 10000 ? 1 : 0)}k` : fmt(value, 0, 0));
+  const point = (bills, value, name, fill) => mark(`${name} ต้องขาย ${fmt(bills)} บิลต่อวัน ได้เงินเหลือ ${baht(bills * perBill)} ต่อเดือน`,
+    `<circle cx="${x(bills)}" cy="${y(bills * perBill)}" r="20" class="hit"/><circle cx="${x(bills)}" cy="${y(bills * perBill)}" r="7" fill="${fill}" stroke="#fff" stroke-width="2"/>${label(x(bills) + 11, y(bills * perBill) + 19, `${name} ${fmt(bills)} บิล`, 'start', 'k')}`);
+  const xLimit = showLimit ? x(limit) : 0;
+  const ticks = [0, Math.round(x1 / 2), Math.floor(x1)];
+  box.innerHTML = svg(W, H, 'กราฟจุดเท่าทุน แกนนอนคือบิลต่อวัน แกนตั้งคือบาทต่อเดือน',
+    `<path d="M${x(0)} ${y(0)}L${x(s.breakEvenBillsPerDay)} ${y(s.breakEvenBillsPerDay * perBill)}V${y(0)}Z" fill="#FDF1EA"/>`
+    + rule(left, H - bottom, W - right, H - bottom) + ticks.map((t, i) => label(x(t), H - bottom + 18, fmt(t), i === 2 ? 'end' : 'middle')).join('')
+    + label(0, 12, 'บาทต่อเดือน') + label(W - right, H - 6, 'บิลต่อวัน', 'end')
+    + rule(left, y(input.fixedCostPerMonth), W - right, y(input.fixedCostPerMonth), C.navy, 'stroke-width="1.5"') + label(left - 6, y(input.fixedCostPerMonth) + 5, money(input.fixedCostPerMonth), 'end')
+    + (need > input.fixedCostPerMonth ? rule(left, y(need), W - right, y(need), C.grey, 'stroke-width="1.5" stroke-dasharray="5 4"')
+      + (y(input.fixedCostPerMonth) - y(need) > 14 ? label(left - 6, y(need) + 5, money(need), 'end') : '') : '')
+    + rule(x(0), y(0), x(x1), y(y1), C.sage, 'stroke-width="3"')
+    + (showLimit ? rule(xLimit, top, xLimit, H - bottom, C.accent, 'stroke-width="2" stroke-dasharray="6 4"')
+      + label(xLimit + (xLimit > 190 ? -7 : 7), top + 8, `เส้นเตือน ${MAX_CAPTURE_RATE_PCT}% = ${fmt(limit, 0, 0)} บิล`, xLimit > 190 ? 'end' : 'start', 'w') : '')
+    + point(s.breakEvenBillsPerDay, input.fixedCostPerMonth, 'เท่าทุน', C.navy)
+    + (s.paybackBillsPerDay > s.breakEvenBillsPerDay ? point(s.paybackBillsPerDay, need, 'คืนทุน', C.sage) : ''));
+  $('loc-chart-note').textContent = limit === null ? 'กรอกคนเดินผ่านเพื่อดูเส้นเตือนบนกราฟ'
+    : showLimit ? 'ถ้าจุดเท่าทุนอยู่ขวาของเส้นเตือน แปลว่าต้องดึงคนเดินผ่านมากเกินไป'
+      : `เส้นเตือน ${MAX_CAPTURE_RATE_PCT}% อยู่ที่ ${fmt(limit, 0, 0)} บิล ไกลเกินขอบกราฟ จึงไม่แสดง`;
+}
+
+function drawLocation(v, input, r, source) {
+  lastLocation = [v, input, r, source];
+  const out = $('loc-out');
+  const margin = input.contributionMarginPerBill;
+  const run = (days) => computeLocationScout({ ...input, operatingDaysPerMonth: days });
   const summary = `<p style="margin-bottom:14px">เงินเหลือต่อบิล <b>${baht(margin)}</b>${tip('ยอดเฉลี่ยต่อบิล หักต้นทุนผันแปร เงินส่วนนี้ใช้จ่ายค่าใช้จ่ายคงที่และคืนทุน')} ค่าใช้จ่ายคงที่รวม <b>${baht(v.rent + v.fixed)}</b> ต่อเดือน</p>`;
   if (!r.feasible) {
-    out.innerHTML = `${summary}<div class="note stop"><h3>หยุดคำนวณ</h3><p>${esc(r.reason)}</p><p>ขายเพิ่มก็ไม่ช่วย ต้องปรับราคาหรือลดต้นทุนผันแปรก่อน</p></div>`;
+    wasOver = false;
+    out.innerHTML = `${summary}<div class="note stop"><h3>หยุดคำนวณ</h3><p>${esc(r.reason)}</p><p>ขายเพิ่มก็ไม่ช่วย ต้องปรับราคาหรือลดต้นทุนผันแปรก่อน</p></div>${sourceLine(source)}`;
     return;
   }
   // The engine always adds 26 days. If 26 is the chosen value, show 30 beside it.
@@ -1085,7 +1854,11 @@ function renderLocation() {
   const row = (rent) => r.sensitivity.filter((cell) => cell.rentChangePct === rent);
   const base = r.sensitivity.find((cell) => cell.rentChangePct === 0 && cell.cmChangePct === 0);
   const change = (p) => (p === 0 ? 'เท่าเดิม' : signed(p));
-  out.innerHTML = `${summary}<div class="days">${scenarios.map((s) => `<div class="card"><h4>เปิด ${fmt(s.operatingDaysPerMonth)} วันต่อเดือน</h4><div class="two">
+  out.innerHTML = `${summary}${demandCard(v, r)}
+    <div class="card" style="margin-bottom:16px"><h4>ขายกี่บิลจึงพ้นขาดทุน เมื่อเปิด ${fmt(v.days)} วัน</h4>
+      <div class="legend"><span><i style="color:#15803D"></i>เงินเหลือจากการขาย</span><span><i style="color:#141E30"></i>ค่าใช้จ่ายคงที่</span><span><i style="color:#94A3B8;border-top-style:dashed"></i>รวมเงินคืนทุน</span></div>
+      <div class="chart" id="loc-chart"></div><p class="small muted" id="loc-chart-note" style="margin-top:8px"></p></div>
+    <div class="days">${scenarios.map((s) => `<div class="card"><h4>เปิด ${fmt(s.operatingDaysPerMonth)} วันต่อเดือน</h4><div class="two">
       <div><span class="small muted">เท่าทุน</span><div class="num-lg">${fmt(s.breakEvenBillsPerDay)} <small>บิล/วัน</small></div></div>
       <div><span class="small muted">คืนทุนใน ${fmt(v.months)} เดือน</span><div class="num-lg">${fmt(s.paybackBillsPerDay)} <small>บิล/วัน</small></div></div></div></div>`).join('')}</div>
     <div class="card" style="margin-top:16px"><h4>ถ้าค่าเช่าหรือเงินเหลือต่อบิลเปลี่ยน</h4>
@@ -1094,7 +1867,8 @@ function renderLocation() {
       ${[-20, 0, 20].map((rent) => `<tr><th scope="row">${change(rent)}<br><span class="small muted">${fmt(row(rent)[0].rentPerMonth, 0, 0)}</span></th>${row(rent).map((c) => {
     const cls = c === base ? 'base' : c.paybackBillsPerDay > base.paybackBillsPerDay ? 'hard' : 'easy';
     return `<td class="${cls}">${fmt(c.breakEvenBillsPerDay)} / ${fmt(c.paybackBillsPerDay)}</td>`;
-  }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }).join('')}</tr>`).join('')}</tbody></table></div>${sourceLine(source)}`;
+  drawBreakEven(v, input, r);
 }
 $('loc-form').addEventListener('submit', (event) => event.preventDefault());
 $('loc-form').addEventListener('input', (event) => {
@@ -1121,14 +1895,19 @@ const GUIDES = {
   pilot: ['กระทบยอด 1 ล็อต', [
     'เลือกวัตถุดิบในตาราง ระบบจะเปิดเส้นทาง รับของ → ครัวกลาง → สาขา → ยอดขาย',
     'ลองเปลี่ยน "สาขารับได้" หรือ "นับปลายงวดได้" แล้วดูว่าส่วนต่างย้ายไปอยู่ขั้นไหน ลบตัวเลขออกเพื่อดูว่าข้อมูลที่ขาดจะขึ้น N/A',
+    'สลับกราฟระหว่าง กก. กับ บาท แล้วกดแท่งเพื่อชี้ขั้นนั้นในรายละเอียดด้านล่าง',
     '"ยังอธิบายไม่ได้" แปลว่าส่วนต่างเกินช่วงคลาดเคลื่อน ให้ตรวจเอกสาร การนับ และสูตรอีกครั้ง ไม่ได้บอกว่าใครทำอะไร',
+    'ลองด่านกันสรุปผิดทั้ง 3 จุด: ตัวเลือกเสริม บิลตลาดสด และของที่ส่งระหว่างสาขา',
     'กดไฟล์ตัวอย่างทีละแบบ เพื่อดูว่าระบบหยุดไฟล์เสีย ไฟล์ซ้ำ และไฟล์ที่ข้อมูลขาดที่ขั้นไหน']],
   preview: ['จังหวะขาย เมนู และเซต', [
     'กรอกเวลาและยอดสะสม แล้วเทียบกับยอดถึงเวลาเดียวกัน ไม่ใช่ยอดเต็มวัน',
     'ติ๊กจำลองข้อมูลหาย เพื่อดูว่าระบบจะไม่เทียบกับข้อมูลที่ไม่ครบ',
-    'แก้ตัวเลขเมนูเพื่อดูว่าเมนูย้ายกลุ่มเมื่อไร',
+    'แก้ตัวเลขเมนูเพื่อดูว่าเมนูย้ายกลุ่มเมื่อไร ชี้ที่แถวเพื่อดูจุดบนกราฟ',
+    'เลื่อนค่า GP เพื่อดูว่าต้นทุนเท่าเดิมให้เปอร์เซ็นต์ต่างกันอย่างไรเมื่อเปลี่ยนตัวหาร',
     'เลื่อนสัดส่วนคนอัปเกรด ถ้าต่ำกว่าจุดคุ้ม เซตนั้นทำให้กำไรลด']],
   scout: ['Location Scout', [
+    'กรอกคนเดินผ่านและสัดส่วนที่มองเห็นร้าน ถ้าต้องดึงคนมาซื้อเกิน 8% หน้าจะขึ้นคำเตือน',
+    'กรอกสัดส่วนลูกค้าที่ย้ายมาจากสาขาเดิม เพื่อดูยอดที่เพิ่มจริงของทั้งเครือ',
     'กรอกค่าเช่า ค่าใช้จ่าย เงินลงทุน ยอดต่อบิล และต้นทุนผันแปร',
     'เทียบจำนวนบิลที่ต้องขายเมื่อเปิด 30 วันกับ 26 วัน',
     'ดูตารางว่าถ้าค่าเช่าขึ้นหรือเงินเหลือต่อบิลลด ต้องขายเพิ่มเท่าไร',
@@ -1145,7 +1924,13 @@ function numberChecks() {
   const pace = computeSameHourPace(todayFrom(set.sales, set.cutoff), set.cutoff, set.history);
   const { bundle } = computeMenuEngineeringAndBundle([], D.bundle);
   const [d30, d26] = computeLocationScout(L).scenarios;
+  const delivery = computeDeliveryChannelMargin(120, 36, 25);
+  const plus = reconcileInBrowser(modifierCase(true, false).body);
   return [
+    ['กุ้งตามสูตร รวมเพิ่มกุ้ง (กก.)', plus.modifierUsage.targetUsageQty, 6.8],
+    ['ส่ง 10 รับ 16 เกินไป (กก.)', validateInterBranchReceipts(10, [{ receivedQty: 16 }]).overReceivedQty, 6],
+    ['GP 25% ต้นทุนบนราคาเต็ม (%)', delivery.foodCostPctOnGross, 30],
+    ['GP 25% ต้นทุนบนเงินที่ได้จริง (%)', delivery.foodCostPctOnNet, 40],
     ['ซอสผลิตได้ (กก.)', sauce.totalOutputQty, 8],
     ['กุ้ง Physical Yield (%)', shrimp.physicalYieldPct, 75],
     ['กุ้งเทียบเป้า (%)', shrimp.targetAchievementPct, 93.75],
@@ -1196,7 +1981,7 @@ function showTip(button) {
   bubble.style.left = `${Math.min(Math.max(12, a.left + a.width / 2 - b.width / 2), document.documentElement.clientWidth - b.width - 12)}px`;
   bubble.style.top = `${a.top - b.height - 8 > 8 ? a.top - b.height - 8 : a.bottom + 8}px`;
 }
-const tipOf = (event) => (event.target instanceof Element ? event.target.closest('.help-tip') : null);
+const tipOf = (event) => (event.target instanceof Element ? event.target.closest('[data-tip]') : null);
 document.addEventListener('pointerover', (event) => { const b = tipOf(event); if (b) showTip(b); else if (event.pointerType === 'mouse') hideTip(); });
 document.addEventListener('focusin', (event) => { const b = tipOf(event); if (b) showTip(b); else hideTip(); });
 document.addEventListener('click', (event) => {
@@ -1219,7 +2004,13 @@ function openTab(id, { focus = false, push = true } = {}) {
     if (on && focus) tab.focus();
   });
   if (push) history.replaceState(null, '', `#${id}`);
-  if (id === 'preview') renderPace(); // the chart needs a visible container to measure
+  redraw();
+}
+// Charts need a visible container to measure, so they are drawn when their tab opens or the width changes.
+function redraw() {
+  if (current === 'pilot') drawFlow();
+  if (current === 'preview') { renderPace(); renderMenu(); renderGp(); }
+  if (current === 'scout' && lastLocation) drawLocation(...lastLocation);
 }
 TABS.forEach((tab, i) => {
   tab.addEventListener('click', () => openTab(tabIds[i]));
@@ -1236,23 +2027,31 @@ const fromHash = () => {
 };
 window.addEventListener('hashchange', fromHash);
 let resizeTimer;
+let lastWidth = window.innerWidth;
 window.addEventListener('resize', () => {
+  if (window.innerWidth === lastWidth) return; // a phone's address bar only changes the height
+  lastWidth = window.innerWidth;
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => { if (current === 'preview') renderPace(); }, 120);
+  resizeTimer = setTimeout(redraw, 120);
 });
 
 /* ---------- start ---------- */
 renderRecon();
 selectItem(selected);
+renderModifier();
+renderCash();
+loadMove('over');
 runSample('valid');
 renderDate();
 loadPaceSet();
 renderMenu();
 renderBundle();
+renderGp();
 renderLocation();
 fromHash();
 window.__opsReady = true;
 $('boot').hidden = true;
+probe();
 </script>
 </body>
 </html>

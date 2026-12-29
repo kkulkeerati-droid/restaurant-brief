@@ -2,8 +2,9 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
 <title>ข้อเสนอ Pilot ร้านนายทองดี ผัดไทย หอยทอด</title>
 <meta name="description" content="ข้อเสนอ Pilot Design Partner สำหรับร้านนายทองดี ผัดไทย หอยทอด">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,14 +12,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#FAF7F2; --white:#FFFFFF; --navy:#1E293B; --terra:#C2410C; --terra-deep:#9A3412;
-  --slate:#475569; --line:#E2E8F0;
+  --cream:#FAF7F2; --white:#FFFFFF; --navy:#141E30; --terra:#C2410C; --terra-deep:#9A3412;
+  --slate:#475569; --line:#E4DDD2; --navy-line:#3B475C; --on-navy:#CBD5E1; --terra-soft:#FDBA74;
   --head:"Kanit","Noto Sans Thai","Thonburi",sans-serif;
   --body:"Sarabun","Noto Sans Thai","Thonburi",sans-serif;
   --gutter:clamp(20px,4vw,48px);
+  --rest:0 1px 2px rgba(20,30,48,.04);
+  --lift:0 2px 4px rgba(20,30,48,.04),0 16px 32px -12px rgba(20,30,48,.16);
+  --frame:0 2px 6px rgba(20,30,48,.05),0 36px 64px -28px rgba(20,30,48,.34);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:136px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--body);font-size:17px;line-height:1.75;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure,pre{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -37,226 +41,284 @@ p,li,dd{text-wrap:pretty}
 
 /* แถบบน */
 .top{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-block:10px}
+.progress{position:absolute;inset:0 0 auto;height:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--terra);transform:scaleX(0);transform-origin:0 50%}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-block:13px 6px}
 .badge{font:500 13px/1.5 var(--head);color:var(--terra);white-space:nowrap}
-.top nav{display:flex;order:3;width:100%;gap:22px;font-size:15px;overflow-x:auto;scrollbar-width:none}
+.top nav{display:flex;order:3;width:100%;gap:26px;font-size:15px;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
 .top nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--slate);text-decoration:none;white-space:nowrap}
 .top nav a:hover{color:var(--terra);text-decoration:underline;text-underline-offset:5px}
+.top nav a:focus-visible{outline-offset:-3px}
 .top-actions{display:flex;gap:8px;margin-left:auto}
 .top-actions .btn{padding:7px 14px;font-size:14px;white-space:nowrap}
 .short{display:none}
 
-/* หน้าปก */
-.hero{padding-block:clamp(44px,6vw,80px) clamp(56px,7vw,96px)}
-.hero h1{font-size:clamp(1.75rem,4.4vw,3.5rem);line-height:1.5;max-width:19em}
+/* หน้าปก: ตัวหนังสือซ้าย ภาพขวาชิดขอบจอ */
+.hero{padding-block:clamp(48px,7vw,104px) clamp(64px,8vw,120px);overflow-x:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(36px,4.6vw,68px);align-items:center}
+.hero h1{font-size:clamp(1.8rem,3.2vw,2.9rem);line-height:1.5}
 .hero h1 .lead{display:block;color:var(--terra)}
-.hero-sub{margin-top:24px;max-width:46em;font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--slate)}
+.hero-sub{margin-top:22px;font-size:clamp(1.05rem,1.25vw,1.13rem);color:var(--slate)}
 .hero-sub strong{color:var(--navy);font-weight:600}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.pills li{padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:15.5px;font-weight:500;line-height:1.55}
-.art{margin-top:clamp(32px,4vw,48px)}
-.art img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--white)}
-.art figcaption{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--slate)}
+.pills{margin-top:30px;border-top:1px solid var(--line)}
+.pills li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:500;line-height:1.6}
+.pills span{color:var(--slate);font-weight:400}
+.hero-art{margin-right:calc(-1 * max(var(--gutter),(100vw - 1200px)/2 + var(--gutter)));padding:12px 0 0 12px;background:var(--white);border:1px solid var(--line);border-right:0;border-radius:14px 0 0 14px;box-shadow:var(--frame)}
+.hero-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px 0 0 6px}
+.hero-art figcaption{display:flex;align-items:center;gap:10px;padding:13px 16px 13px 2px;font-size:14.5px;line-height:1.6;color:var(--slate)}
+.hero-art figcaption b{flex:none;padding:2px 11px;border:1px solid var(--terra);border-radius:999px;font:500 13px/1.6 var(--head);color:var(--terra)}
 
-/* หัวข้อ */
-.sec{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
-.sec-head{max-width:50em}
+.art{margin-top:clamp(32px,4vw,52px)}
+.art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--white);box-shadow:var(--frame)}
+.art figcaption{margin-top:18px;font-size:14.5px;line-height:1.6;color:var(--slate)}
+
+/* หัวข้อพร้อมเลขกำกับ */
+.sec{padding-block:clamp(64px,8vw,116px);border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:112px minmax(0,50em);align-items:start}
+.num{display:inline-flex;align-items:center;gap:12px;font:500 1.05rem/1.5 var(--head);color:var(--terra);padding-top:.75rem}
+.num::after{content:"";width:36px;height:1px;background:var(--terra)}
 .sec-head h2{font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.5}
-.sec-head p{margin-top:14px;color:var(--slate);font-size:1.07rem}
+.sec-head h2+p{margin-top:14px;color:var(--slate);font-size:1.07rem}
 .sub{font-size:1.3rem;line-height:1.5}
 
+/* การ์ดที่ยกตัวเล็กน้อยเมื่อชี้ */
+.lift{box-shadow:var(--rest)}
+@media (hover:hover){
+  .lift{transition:transform .2s ease-out,box-shadow .2s ease-out}
+  .lift:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+}
+
 /* ปัญหาและวิธีแก้ */
-.issues{display:grid;gap:16px;margin-top:40px}
+.issues{display:grid;gap:18px;margin-top:48px}
 .issue{display:grid;grid-template-columns:1.05fr 1fr 1.15fr;background:var(--white);border:1px solid var(--line);border-radius:10px}
-.issue>*{padding:26px 28px}
+.issue>*{padding:28px 30px}
 .issue>*+*{border-left:1px solid var(--line)}
 .issue h3{font-size:1.25rem;line-height:1.5}
 .tag{display:block;margin-bottom:4px;font:500 14px/1.6 var(--head);color:var(--slate)}
 .fix .tag{color:var(--terra)}
 .pain p{color:var(--slate)}
 
+/* จุดยืน */
+.stance{display:grid;grid-template-columns:1fr 1.25fr;gap:12px 48px;align-items:center;margin-top:44px;padding-block:26px;border-block:1px solid var(--navy)}
+.stance h3{font-size:clamp(1.25rem,2.1vw,1.55rem);line-height:1.5}
+.stance p{color:var(--slate)}
+
 /* จุดตรวจ 4 จุด */
-.stops{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-block:1px solid var(--line)}
-.stops li{padding:20px 22px}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-block:1px solid var(--line)}
+.stops li{position:relative;padding:22px 24px}
+.stops li:first-child{padding-left:0}
 .stops li+li{border-left:1px solid var(--line)}
 .stops b{display:block;font:500 1.1rem/1.5 var(--head)}
-.stops span{display:block;margin-top:4px;font-size:15.5px;line-height:1.65;color:var(--slate)}
+.stops li>span{display:block;margin-top:4px;font-size:15.5px;line-height:1.65;color:var(--slate)}
+.arrow{position:absolute;left:-12px;top:24px;width:24px;height:24px;background:var(--cream)}
+.arrow path{fill:none;stroke:var(--terra);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
 /* แผนตามเฟส */
-.phases{margin-top:44px;background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.phase{display:grid;grid-template-columns:210px 1.5fr 1fr;gap:0 32px;padding:28px}
+.phases{margin-top:52px;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--rest)}
+.phase{position:relative;display:grid;grid-template-columns:180px 1.5fr 1fr;gap:0 32px;padding:32px 32px 32px 88px}
 .phase+.phase{border-top:1px solid var(--line)}
 .phase h3{font-size:1.3rem;line-height:1.5}
+.rail{position:absolute;left:24px;top:0;width:44px;height:100%;overflow:visible}
+.rail line{stroke:var(--terra);stroke-width:1.5}
+.rail circle{fill:var(--white);stroke:var(--terra);stroke-width:1.5}
+.rail path{fill:none;stroke:var(--terra);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rail text{fill:var(--terra);font:500 15px var(--head);text-anchor:middle}
 .when{margin-top:4px;font-size:15px;line-height:1.6;color:var(--slate)}
+.exit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-weight:500}
 .gate{font-size:15.5px;line-height:1.7;color:var(--slate)}
 .gate b{display:block;font:500 14px/1.6 var(--head);color:var(--navy)}
 .phase.now{background:var(--navy);color:var(--white)}
-.phase.now .when,.phase.now .gate{color:#CBD5E1}
+.phase.now .when,.phase.now .gate{color:var(--on-navy)}
 .phase.now .gate b{color:var(--white)}
-.phase.now ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:10px}
-.phase.now li{padding-top:6px;border-top:1px solid #475569;font-weight:500}
+.phase.now .rail line,.phase.now .rail path{stroke:var(--terra-soft)}
+.phase.now .rail circle{fill:var(--terra);stroke:var(--terra-soft)}
+.phase.now .rail text{fill:var(--white)}
+.phase.now ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:12px}
+.phase.now li{padding-top:6px;border-top:1px solid var(--navy-line);font-weight:500}
 
-.pass{display:grid;grid-template-columns:1fr 2fr;gap:20px 40px;margin-top:44px}
+.pass{display:grid;grid-template-columns:1fr 2fr;gap:20px 48px;margin-top:56px}
 .pass p{margin-top:8px;font-size:16px;color:var(--slate)}
 .pass ol{counter-reset:p;border-top:1px solid var(--line)}
-.pass ol li{counter-increment:p;display:grid;grid-template-columns:32px 1fr;padding:12px 0;border-bottom:1px solid var(--line)}
+.pass ol li{counter-increment:p;display:grid;grid-template-columns:32px 1fr;padding:13px 0;border-bottom:1px solid var(--line)}
 .pass ol li::before{content:counter(p);font:500 1.05rem/1.7 var(--head);color:var(--terra)}
-.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:44px;padding:24px 28px;background:var(--white);border:1px solid var(--line);border-radius:10px}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:48px;padding:26px 30px;background:var(--white);border:1px solid var(--line);border-radius:10px}
 .demo p{flex:1 1 340px;color:var(--slate)}
 
 /* ไฟล์ 9 รายการ */
-.files{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;background:var(--white);border:1px solid var(--line);border-radius:10px}
-.files>section{padding:28px}
-.files>section+section{border-left:1px solid var(--line)}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.files>section{padding:28px;background:var(--white);border:1px solid var(--line);border-radius:10px}
 .files h3{font-size:1.25rem;line-height:1.5}
 .count{font-size:15px;color:var(--slate)}
 .files ul{margin-top:14px}
-.files li{display:grid;grid-template-columns:18px 30px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line);line-height:1.6}
+.files li{display:grid;grid-template-columns:18px 26px minmax(0,1fr);gap:10px;padding:13px 0;border-top:1px solid var(--line);line-height:1.6}
 .box{width:18px;height:18px;margin-top:4px;border:1.5px solid var(--slate);border-radius:3px;background:var(--white)}
 .code{font:500 15px/1.75 var(--head);color:var(--terra)}
-.files small{display:block;font-size:14.5px;color:var(--slate)}
+.files small{display:block;margin-top:3px;font-size:14.5px;color:var(--slate)}
 .extra .code{color:var(--slate)}
-.shield{margin-top:20px;padding:28px 32px;border-radius:10px;background:var(--navy);color:var(--white)}
+.shield{margin-top:18px;padding:30px 34px;border-radius:10px;background:var(--navy);color:var(--white)}
 .shield h3{font-size:1.25rem}
 .shield ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 32px;margin-top:12px}
-.shield li{padding-top:12px;border-top:1px solid #475569;font-weight:600;font-size:1.07rem;line-height:1.6}
-.shield p{margin-top:16px;font-size:16px;color:#CBD5E1}
-.besides{display:grid;grid-template-columns:1fr 2fr;gap:16px 40px;margin-top:44px}
+.shield li{padding-top:12px;border-top:1px solid var(--navy-line);font-weight:600;font-size:1.07rem;line-height:1.6}
+.shield p{margin-top:16px;font-size:16px;color:var(--on-navy)}
+.besides{display:grid;grid-template-columns:1fr 2fr;gap:16px 48px;margin-top:52px}
 .besides ul{border-top:1px solid var(--line)}
-.besides li{padding:11px 0;border-bottom:1px solid var(--line)}
+.besides li{padding:12px 0;border-bottom:1px solid var(--line)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:36px}
 .cta p{color:var(--slate);font-size:16px}
 
 /* ข้อตกลง */
-.deal{margin-top:40px;background:var(--white);border:1px solid var(--line);border-radius:10px}
+.deal{margin-top:48px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--rest)}
 .deal-cols{display:grid;grid-template-columns:1fr 1fr}
-.deal-cols>section{padding:32px}
+.deal-cols>section{padding:34px}
 .deal-cols>section+section{border-left:1px solid var(--line)}
 .deal dl{margin-top:14px}
 .deal dl div{padding:14px 0;border-top:1px solid var(--line)}
 .deal dt{font:500 1.02rem/1.6 var(--head)}
 .deal dd{color:var(--slate)}
-.unbound{padding:26px 32px;border-top:1px solid var(--line)}
+.unbound{padding:28px 34px;border-top:1px solid var(--line)}
 .unbound h3{font-size:1.15rem;color:var(--terra)}
 .unbound p{margin-top:4px;max-width:58em}
 
 /* นัดคุยและ LINE */
-.next{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px 56px;margin-top:40px;align-items:start}
+.next{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px 56px;margin-top:48px;align-items:start}
 .agenda{margin-top:12px;border-top:1px solid var(--line)}
 .agenda li{padding:16px 0;border-bottom:1px solid var(--line)}
 .agenda b{display:block;font:500 1.08rem/1.6 var(--head)}
 .agenda span{color:var(--slate)}
-.line-card{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.line-card{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--lift)}
 .line-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 22px;border-bottom:1px solid var(--line)}
 .line-bar h3{font-size:1.08rem}
-#line-msg{max-height:460px;overflow:auto;padding:22px;font-family:var(--body);font-size:16px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+#line-msg{max-height:520px;overflow:auto;padding:22px;font-family:var(--body);font-size:16px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
 
 .foot{padding-block:28px 48px;border-top:1px solid var(--line);font-size:14.5px;color:var(--slate)}
-.toast{position:fixed;left:50%;bottom:28px;z-index:20;max-width:calc(100vw - 32px);padding:12px 22px;border-radius:6px;background:var(--navy);color:var(--white);font-weight:500;transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.quick{display:none}
+.toast{position:fixed;left:50%;bottom:28px;z-index:20;width:max-content;max-width:calc(100vw - 32px);padding:12px 22px;border:1px solid var(--navy-line);border-radius:6px;background:var(--navy);color:var(--white);font-weight:500;transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .print-only{display:none}
 
 @media screen and (max-width:960px){
   .long{display:none}.short{display:inline}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{margin-right:calc(-1 * var(--gutter))}
 }
 @media screen and (max-width:900px){
+  .sec-head{grid-template-columns:1fr;gap:8px}
+  .num{padding-top:0}
   .issue{grid-template-columns:1fr 1fr}
   .issue h3{grid-column:1/-1;padding-bottom:18px;border-bottom:1px solid var(--line)}
   .issue .pain{border-left:0}
   .stops{grid-template-columns:1fr 1fr}
-  .stops li:nth-child(3){border-left:0}
+  .stops li:nth-child(3){border-left:0;padding-left:0}
+  .stops li:nth-child(3) .arrow{display:none}
   .stops li:nth-child(n+3){border-top:1px solid var(--line)}
-  .phase{grid-template-columns:1fr;gap:14px}
-  .files,.deal-cols,.next,.pass,.besides{grid-template-columns:1fr}
-  .files>section+section,.deal-cols>section+section{border-left:0;border-top:1px solid var(--line)}
+  .phase{grid-template-columns:minmax(0,1fr);gap:14px}
+  .files,.deal-cols,.next,.pass,.besides,.stance{grid-template-columns:minmax(0,1fr)}
+  .deal-cols>section+section{border-left:0;border-top:1px solid var(--line)}
 }
 @media screen and (max-width:640px){
+  html{scroll-padding-top:116px}
   body{font-size:16.5px}
-  .top .wrap{gap:6px 16px}
-  .badge{width:100%;font-size:12.5px}
-  .top-actions{width:100%;margin:0}
-  .top-actions .btn{flex:1 1 auto;padding-inline:10px}
-  .top nav{gap:18px}
-  html{scroll-padding-top:158px}
-  .pills li{border-radius:10px}
-  .issue,.stops,.shield ul,.phase.now ul{grid-template-columns:1fr}
+  .top .wrap{gap:0 12px;padding-block:9px 0}
+  .badge{flex:1 1 0;min-width:0;font-size:12px;white-space:normal}
+  .top-actions .btn:not(#print-btn){display:none}
+  .top nav{gap:20px}
+  .issue,.stops,.shield ul,.phase.now ul{grid-template-columns:minmax(0,1fr)}
   .issue>*{padding:20px}
   .issue>*+*{border-left:0}
   .issue .fix{border-top:1px solid var(--line)}
-  .stops li{padding-inline:0}
+  .stops li,.stops li:first-child{padding:20px 0 20px 40px}
+  .stops li:nth-child(3){padding-left:40px}
   .stops li+li{border-left:0;border-top:1px solid var(--line)}
-  .phase,.files>section,.deal-cols>section,.unbound,.shield,.demo{padding:22px 20px}
+  .arrow,.stops li:nth-child(3) .arrow{display:block;left:2px;top:-12px;transform:rotate(90deg)}
+  .phase{padding:24px 20px 24px 62px}
+  .rail{left:9px}
+  .files>section,.deal-cols>section,.unbound,.shield,.demo{padding:24px 20px}
   .cta .btn,.demo .btn{width:100%}
-  #line-msg{max-height:none}
+  #line-msg{max-height:none;padding:20px}
+  .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .quick{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border:1px solid var(--navy-line);border-radius:12px;background:var(--navy);box-shadow:var(--lift)}
+  .quick .btn{padding:8px 4px;border-color:transparent;color:var(--white);font-size:14px;white-space:nowrap}
+  .quick .btn:focus-visible{outline-color:var(--terra-soft);outline-offset:-3px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
+  .lift:hover{transform:none}
 }
 
 /* พิมพ์ A4 */
 @page{size:A4 portrait;margin:13mm 14mm}
 @media print{
-  *,*::before,*::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important}
   html,body{background:#fff}
   body{font-size:10pt;line-height:1.55}
-  .top,.toast,.btn,.demo,.screen-only{display:none!important}
+  .top,.toast,.quick,.btn,.demo,.screen-only{display:none!important}
   .print-only{display:block}
   .wrap{max-width:none;padding:0}
   .hero,.sec{padding:0;border:0}
+  .hero{overflow:visible}
+  .hero .wrap{display:block}
   .sec{break-before:page}
   .hero .print-only{margin-bottom:12mm;font:500 9.5pt/1.5 var(--head);color:var(--terra)}
   .hero h1{font-size:26pt;line-height:1.5}
   .hero-sub{margin-top:6mm;font-size:12pt}
-  .pills{margin-top:6mm;gap:2mm}
-  .pills li{font-size:10pt;padding:1mm 3.5mm}
+  .pills{margin-top:6mm}
+  .pills li{font-size:10.5pt;padding:1.6mm 0}
+  .hero-art{margin:8mm 0 0;padding:2.5mm 2.5mm 0;border:1px solid var(--line);border-radius:3mm}
+  .hero-art img{border-radius:1.5mm}
+  .hero-art figcaption{padding:2mm 0;font-size:8.5pt}
+  .hero-art figcaption b{font-size:8.5pt}
   .art{margin-top:7mm}
   .art img{border-radius:3mm}
   .art figcaption{font-size:8.5pt;margin-top:2mm}
+  .sec-head{grid-template-columns:20mm 1fr}
+  .num{font-size:11pt;gap:2mm;padding-top:2mm}
+  .num::after{width:7mm}
   .sec-head h2{font-size:19pt}
-  .sec-head p{font-size:10.5pt;margin-top:2mm}
+  .sec-head h2+p{font-size:10.5pt;margin-top:2mm}
   h2,h3{break-after:avoid}
-  .issue,.phase,.pass,.stops,.shield,.besides,.files,.deal,.unbound,.art,.agenda li,.line-card{break-inside:avoid}
+  .issue,.phase,.pass,.stops,.stance,.shield,.besides,.files,.deal,.unbound,.art,.hero-art,.agenda li,.line-card{break-inside:avoid}
   .sub,.issue h3,.phase h3,.files h3,.shield h3{font-size:12pt}
   .issues{margin-top:6mm;gap:4mm}
-  .issue{grid-template-columns:1.05fr 1fr 1.15fr}
   .issue>*{padding:4.5mm}
-  .issue h3{grid-column:auto;border-bottom:0}
-  .issue>*+*,.issue .pain{border-left:1px solid var(--line)}
-  .issue .fix{border-top:0}
   .tag,.gate b{font-size:9pt}
-  #plan .art,#files .art{width:104mm;margin:5mm auto 0}
-  .stops{grid-template-columns:repeat(4,1fr);margin-top:4mm}
-  .stops li{padding:2.5mm 3mm}
-  .stops li+li{border-left:1px solid var(--line);border-top:0}
-  .stops b{font-size:10.5pt}.stops span{font-size:8.8pt;line-height:1.5;margin:0}
-  .phases{margin-top:5mm;overflow:visible}
-  .phase{grid-template-columns:35mm 1.5fr 1fr;gap:0 5mm;padding:3.2mm 4mm}
-  .phase.now ul{grid-template-columns:1fr 1fr;gap:0 4mm;margin-top:1mm}
+  .stance{margin-top:4mm;padding-block:2.5mm;gap:0 6mm}
+  .stance h3{font-size:12pt}.stance p{font-size:9pt;line-height:1.5}
+  #plan .art,#files .art{width:84mm;margin:4mm auto 0}
+  .stops{margin-top:3mm}
+  .stops li{padding:2.5mm 3.5mm}
+  .stops b{font-size:10.5pt}.stops li>span{font-size:8.8pt;line-height:1.5;margin:0}
+  .arrow{width:4mm;height:4mm;left:-2mm;top:3.2mm;background:#fff}
+  .phases{margin-top:4mm;overflow:visible;border-radius:0}
+  .phase{grid-template-columns:32mm 1.5fr 1fr;gap:0 5mm;padding:3mm 4mm 3mm 16mm}
+  .rail{left:2mm}
+  .rail circle,.rail text,.phase:last-child .rail line{transform:translateY(-20px)}
+  .exit{margin-top:1mm;padding-top:1mm}
+  .phase.now ul{gap:0 4mm;margin-top:1mm}
   .phase.now li{padding-top:.6mm}
   .when,.gate{font-size:9pt;line-height:1.5}
-  .pass,.besides{grid-template-columns:1fr 2fr;gap:0 7mm;margin-top:5mm}
+  .pass,.besides{gap:0 7mm;margin-top:5mm}
   .pass p{font-size:9pt;margin-top:1mm}
   .pass ol li{grid-template-columns:6mm 1fr;padding:1.2mm 0}
   .pass ol li::before{font-size:10pt;line-height:1.55}
-  .files{grid-template-columns:repeat(3,1fr);margin-top:5mm}
-  .files>section{padding:4mm}
-  .files>section+section{border-left:1px solid var(--line);border-top:0}
+  .files{gap:3mm;margin-top:4mm}
+  .files>section{padding:3.5mm;border-radius:2mm}
   .files ul{margin-top:2mm}
-  .files li{grid-template-columns:3.6mm 6mm 1fr;gap:1.6mm;padding:1.6mm 0;line-height:1.5}
+  .files li{grid-template-columns:3.6mm 5.5mm minmax(0,1fr);gap:1.4mm;padding:1.4mm 0;font-size:9.5pt;line-height:1.5}
   .box{width:3.6mm;height:3.6mm;margin-top:.7mm}
   .code{font-size:9.5pt;line-height:1.55}
-  .files small,.count{font-size:8.5pt}
-  .shield{margin-top:4mm;padding:4mm 5mm}
-  .shield ul{grid-template-columns:repeat(3,1fr);gap:0 5mm;margin-top:2mm}
+  .files small,.count{font-size:8.5pt;margin-top:0}
+  .shield{margin-top:3mm;padding:3.5mm 5mm;border-radius:2mm}
+  .shield ul{gap:0 5mm;margin-top:2mm}
   .shield li{font-size:10pt;padding-top:1.5mm}
-  .shield p{font-size:9pt;margin-top:2mm}
-  .besides li{padding:1.2mm 0}
-  .cta{margin-top:4mm}.cta p{font-size:9pt;overflow-wrap:anywhere}
+  .shield p{font-size:9pt;margin-top:1.5mm}
+  .besides{margin-top:4mm}
+  .besides li{padding:1mm 0}
+  .cta{margin-top:3mm}.cta p{font-size:9pt;overflow-wrap:anywhere}
   .deal{margin-top:6mm}
-  .deal-cols{grid-template-columns:1fr 1fr}
   .deal-cols>section{padding:5mm}
-  .deal-cols>section+section{border-left:1px solid var(--line);border-top:0}
   .deal dl div{padding:2.4mm 0}
   .deal dt{font-size:10.5pt}
   .unbound{padding:5mm}
@@ -265,16 +327,17 @@ p,li,dd{text-wrap:pretty}
   .agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:0 5mm;margin-top:1mm}
   .agenda li{padding:2mm 0;border:0;font-size:9pt;line-height:1.5}
   .agenda b{font-size:10.5pt}
-  .line-card{margin-top:4mm}
+  .line-card{margin-top:3mm}
   .line-bar{padding:2mm 5mm}.line-bar h3{font-size:10.5pt}
-  #line-msg{max-height:none;overflow:visible;padding:3.5mm 5mm;font-size:8.8pt;line-height:1.5;columns:2;column-gap:7mm}
-  .foot{padding:3mm 0 0;margin-top:4mm;font-size:8.5pt}
+  #line-msg{max-height:none;overflow:visible;padding:3.5mm 5mm;font-size:8.6pt;line-height:1.5;columns:2;column-gap:7mm}
+  .foot{padding:3mm 0 0;margin-top:3mm;font-size:8.5pt}
 }
 </style>
 </head>
 <body>
 
 <header class="top">
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
   <div class="wrap">
     <div class="badge">PROPOSAL · PHASE 0–1 PILOT · 29 ธ.ค. 2569</div>
     <nav aria-label="ไปยังหัวข้อ">
@@ -296,17 +359,19 @@ p,li,dd{text-wrap:pretty}
 
 <section class="hero">
   <div class="wrap">
-    <p class="print-only">PROPOSAL · PHASE 0–1 PILOT · 29 ธ.ค. 2569</p>
-    <h1><span class="lead">จากครัวกลางถึงทุกสาขา: </span>ปิดช่องโหว่ต้นทุนร้าน<span class="nb">นายทองดี</span> <span class="nb">โดยไม่ต้องเปลี่ยน POS</span></h1>
-    <p class="hero-sub">เสนอความร่วมมือรูปแบบ <strong>Pilot Design Partner</strong> เชื่อมรอยต่อระหว่าง <strong>FoodStory POS ↔ Food Market Hub ↔ ครัวกลาง</strong> ด้วยท่อนำเข้าข้อมูลที่ปลอดภัย <span class="nb">(0% Scrape / 0% บล็อก CAPTCHA)</span></p>
-    <ul class="pills">
-      <li>ใช้ระบบเดิม 100% (FoodStory + FMH)</li>
-      <li>เริ่มเล็ก วัดผลชัด (1 ครัวกลาง · 1 สาขา · 5 วัตถุดิบ)</li>
-      <li>เกณฑ์ผ่านชัดเจน (ตรงกับคำนวณมือ 100%)</li>
-    </ul>
-    <figure class="art">
-      <img src="./assets/proposal_hero_kitchen_bridge.png" alt="ภาพประกอบแนวคิดการเชื่อมครัวกลางกับสาขาของร้าน">
-      <figcaption>ข้อเสนอสำหรับอาจารย์ เจ้าของร้านนายทองดี ผัดไทย หอยทอด</figcaption>
+    <div class="hero-copy">
+      <p class="print-only">PROPOSAL · PHASE 0–1 PILOT · 29 ธ.ค. 2569</p>
+      <h1><span class="lead">จากครัวกลางถึงทุกสาขา: </span>ปิดช่องโหว่ต้นทุนร้าน<span class="nb">นายทองดี</span> <span class="nb">โดยไม่ต้องเปลี่ยน POS</span></h1>
+      <p class="hero-sub">เสนอความร่วมมือรูปแบบ <strong>Pilot Design Partner</strong> เชื่อมรอยต่อระหว่าง <strong>FoodStory POS ↔ Food Market Hub ↔ ครัวกลาง</strong> ด้วยท่อนำเข้าข้อมูลที่ปลอดภัย <span class="nb">(0% Scrape / 0% บล็อก CAPTCHA)</span></p>
+      <ul class="pills">
+        <li>ใช้ระบบเดิม 100% <span>(FoodStory + FMH)</span></li>
+        <li>เริ่มเล็ก วัดผลชัด <span>(1 ครัวกลาง · 1 สาขา · 5 วัตถุดิบ)</span></li>
+        <li>เกณฑ์ผ่านชัดเจน 5 ข้อ <span>(รวมข้อที่ตัวเลขต้องตรงกับคำนวณมือ 100%)</span></li>
+      </ul>
+    </div>
+    <figure class="hero-art">
+      <img src="./assets/proposal_hero_kitchen_bridge.png" width="1600" height="900" alt="ภาพประกอบแนวคิดการเชื่อมครัวกลางกับสาขาของร้าน">
+      <figcaption><b>ข้อเสนอ Pilot</b><span>สำหรับอาจารย์ เจ้าของร้านนายทองดี ผัดไทย หอยทอด</span></figcaption>
     </figure>
   </div>
 </section>
@@ -314,26 +379,29 @@ p,li,dd{text-wrap:pretty}
 <section class="sec" id="why">
   <div class="wrap">
     <div class="sec-head">
-      <h2>ปัญหาหน้างานที่เราจับได้จากสายคุย</h2>
-      <p>สี่เรื่องนี้มาจากสิ่งที่อาจารย์เล่าให้ฟัง ถ้าเราเข้าใจข้อไหนคลาดเคลื่อน บอกได้เลยครับ</p>
+      <p class="num">01</p>
+      <div>
+        <h2>ปัญหาหน้างานที่เราจับได้จากสายคุย</h2>
+        <p>สี่เรื่องนี้มาจากสิ่งที่อาจารย์เล่าให้ฟัง ถ้าเราเข้าใจข้อไหนคลาดเคลื่อน บอกได้เลยครับ</p>
+      </div>
     </div>
     <div class="issues">
-      <article class="issue">
+      <article class="issue lift">
         <h3>ข้อมูลขายกับข้อมูลซื้ออยู่คนละโลก</h3>
         <div class="pain"><span class="tag">ที่เจออยู่</span><p>ยอดขายอยู่ใน FoodStory ยอดซื้ออยู่ใน FMH พอให้บอทเข้าไปดึงก็โดน CAPTCHA สุดท้ายต้องนั่งโหลดเอง</p></div>
         <div class="fix"><span class="tag">เราแก้แบบนี้</span><p>ใช้ไฟล์รายงานที่ระบบส่งออกให้อยู่แล้ว (0% Scrape) ช่วง Pilot อัปโหลดไฟล์เอง แล้วค่อยต่อกับอีเมลรายงานอัตโนมัติใน Phase 2</p></div>
       </article>
-      <article class="issue">
+      <article class="issue lift">
         <h3>รู้ว่าซื้อเยอะกว่าสูตร แต่ไม่รู้ว่าหายที่ขั้นไหน</h3>
         <div class="pain"><span class="tag">ที่เจออยู่</span><p>ตามสูตรควรใช้กุ้ง 1 กก. แต่ซื้อมา 2 กก. ส่วนต่างอาจเป็นของเสีย ตักเกิน หรือเหตุอื่น ตอนนี้ยังแยกไม่ออก</p></div>
-        <div class="fix"><span class="tag">เราแก้แบบนี้</span><p>แยกตรวจ 4 จุด: รับของ → ครัวกลาง → ส่งสาขา → หน้าร้าน คิดต้นทุนด้วย Moving Weighted Average และไม่คิด Yield ซ้ำ</p></div>
+        <div class="fix"><span class="tag">เราแก้แบบนี้</span><p>แยกตรวจ 4 จุด: รับของ → ครัวกลาง → ส่งสาขา → หน้าร้าน แล้วเทียบกับบันทึกของเสียเท่าที่มี คิดต้นทุนด้วย Moving Weighted Average และไม่คิด Yield ซ้ำ</p></div>
       </article>
-      <article class="issue">
+      <article class="issue lift">
         <h3>รายงานเทียบครึ่งวันกับเต็มวัน ตัวเลขเลยติดลบหลอกตา</h3>
         <div class="pain"><span class="tag">ที่เจออยู่</span><p>ยอดถึงเที่ยงวันนี้ถูกเทียบกับยอดทั้งวันของเมื่อวาน วันที่ขายดีจึงดูเหมือนขายแย่</p></div>
         <div class="fix"><span class="tag">เราแก้แบบนี้</span><p>Same-Hour Pace เทียบชั่วโมงชนชั่วโมง เที่ยงวันนี้เทียบกับเที่ยงเมื่อวาน ส่วนนี้เปิดใช้ใน Phase 2</p></div>
       </article>
-      <article class="issue">
+      <article class="issue lift">
         <h3>อาจารย์เขียน Pilot เองได้ แต่ไม่มีเวลา QA ให้มั่นใจใช้จริง</h3>
         <div class="pain"><span class="tag">ที่เจออยู่</span><p>ต้องดูแลหลายสาขา จึงไม่เหลือเวลาไล่แก้บั๊กและตรวจตัวเลข จนกล้าเอาไปใช้กับร้านจริง</p></div>
         <div class="fix"><span class="tag">เราแก้แบบนี้</span><p>ทีมเรารับผิดชอบ QA สิทธิ์เข้าถึงข้อมูล และพิสูจน์ว่าตัวเลขในระบบตรงกับที่อาจารย์คำนวณมือ 100%</p></div>
@@ -345,67 +413,82 @@ p,li,dd{text-wrap:pretty}
 <section class="sec" id="plan">
   <div class="wrap">
     <div class="sec-head">
-      <h2>เราจะเข้าไปช่วยอาจารย์ยังไง</h2>
-      <p>เริ่มจากตามวัตถุดิบ 1 ล็อตให้ครบทาง ตั้งแต่รับของจนถึงยอดขาย ผ่านขั้นนี้แล้วจึงเปิดขั้นถัดไป</p>
+      <p class="num">02</p>
+      <div>
+        <h2>เราจะเข้าไปช่วยอาจารย์ยังไง</h2>
+        <p>เริ่มจากตามวัตถุดิบ 1 ล็อตให้ครบทาง ตั้งแต่รับของจนถึงยอดขาย ผ่านขั้นนี้แล้วจึงเปิดขั้นถัดไป</p>
+      </div>
+    </div>
+    <div class="stance">
+      <h3>เราเป็นผู้ตรวจเทียบข้ามระบบ ไม่ใช่ระบบสต็อกตัวใหม่</h3>
+      <p>ร้านยังขายผ่าน FoodStory และสั่งซื้อผ่าน FMH เหมือนเดิม ถ้า FoodStory ตัดสต็อกตามสูตรอยู่แล้ว เราใช้ยอดนั้นมาเทียบ ไม่ทำยอดตัดสต็อกขึ้นมาแข่ง</p>
     </div>
     <figure class="art">
-      <img src="./assets/proposal_closed_loop_flow.png" alt="ภาพประกอบเส้นทางวัตถุดิบ 4 ขั้น จากรับของ ครัวกลาง สาขา ถึงยอดขาย">
-      <figcaption>เส้นทางที่จะตามใน Pilot: GR → ครัวกลาง → สาขา → ยอดขาย</figcaption>
+      <img src="./assets/proposal_closed_loop_flow.png" width="1600" height="900" alt="ภาพประกอบเส้นทางวัตถุดิบ 4 ขั้น จากรับของ ครัวกลาง สาขา ถึงยอดขาย">
+      <figcaption>เส้นทางที่จะตามใน Pilot: รับของ → ครัวกลาง → สาขา → ยอดขาย</figcaption>
     </figure>
     <ol class="stops">
-      <li><b>รับของ (GR)</b><span>น้ำหนักและราคาที่รับจริง ตรงกับใบสั่งซื้อไหม</span></li>
-      <li><b>ครัวกลาง</b><span>ผลิตได้จริงเท่าไร เทียบกับที่ควรได้</span></li>
-      <li><b>ส่งสาขา</b><span>ของที่ครัวส่ง กับของที่สาขารับ ตรงกันไหม</span></li>
-      <li><b>ยอดขาย</b><span>ของที่ใช้จริง เทียบกับที่ควรใช้ตามสูตร</span></li>
+      <li><b>รับของ</b><span>น้ำหนักและราคาที่รับจริง ตรงกับใบสั่งซื้อ บิล หรือใบส่งของไหม</span></li>
+      <li><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b>ครัวกลาง</b><span>ผลิตได้จริงเท่าไร เทียบกับที่ควรได้</span></li>
+      <li><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b>ส่งสาขา</b><span>ของที่ครัวส่ง กับของที่สาขารับ ตรงกันไหม</span></li>
+      <li><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b>ยอดขาย</b><span>ของที่ใช้จริง เทียบกับที่ควรใช้ตามสูตร</span></li>
     </ol>
 
     <div class="phases">
       <article class="phase">
+        <svg class="rail" aria-hidden="true"><line x1="22" y1="46" x2="22" y2="100%"/><svg y="100%" overflow="visible"><path d="M16 -9l6 7 6-7"/></svg><circle cx="22" cy="46" r="16"/><text x="22" y="51.5">0</text></svg>
         <div><h3>Phase 0</h3><p class="when">สัปดาห์นี้</p></div>
-        <p>ตรวจไฟล์ตัวอย่าง 7 วัน และชื่อแพ็กเกจ FMH ที่ใช้อยู่ เพื่อไม่สร้างของซ้ำกับที่ FMH มีให้แล้ว</p>
-        <p class="gate"><b>ไปต่อเมื่อ</b>ไฟล์อ่านได้ เลือกสาขา วัตถุดิบ และสูตรแล้ว และเซ็นข้อตกลง Pilot</p>
+        <div>
+          <p>ตรวจไฟล์ตัวอย่าง 7 วัน พร้อมชื่อรุ่นและแพ็กเกจของ FoodStory กับ FMH ที่ใช้อยู่ เพื่อดูว่าระบบเดิมทำอะไรให้แล้วบ้าง</p>
+          <p class="exit">ถ้า FMH ทำส่วนไหนได้ครบแล้ว เราช่วยเปิดใช้และตรวจตัวเลข ไม่สร้างซ้ำ</p>
+        </div>
+        <p class="gate"><b>ไปต่อเมื่อ</b>ไฟล์อ่านได้ เลือกสาขาและวัตถุดิบแล้ว มีสูตรของทุกเมนูที่ใช้วัตถุดิบนั้น และเซ็นข้อตกลง Pilot</p>
       </article>
       <article class="phase now">
+        <svg class="rail" aria-hidden="true"><line x1="22" y1="0" x2="22" y2="100%"/><svg y="100%" overflow="visible"><path d="M16 -9l6 7 6-7"/></svg><circle cx="22" cy="46" r="16"/><text x="22" y="51.5">1</text></svg>
         <div><h3>Phase 1: Pilot ฟรี</h3><p class="when">เพดาน 60 ชม. หรือ 14 วันหลังข้อมูลครบ</p></div>
         <div>
           <p>ล็อกขอบเขตไว้เท่านี้</p>
           <ul>
             <li>1 ครัวกลาง + 1 สาขา</li>
-            <li>5 วัตถุดิบ</li>
-            <li>1 สูตรผลิตหลายส่วนผสม</li>
-            <li>Manual Upload</li>
+            <li>5 วัตถุดิบ และทุกเมนูที่ใช้</li>
+            <li>1 สูตรผลิตของครัวกลาง</li>
+            <li>อัปโหลดไฟล์เอง (Manual Upload)</li>
             <li>หน้าจอ Reconciliation 1 หน้า</li>
             <li>นับสต็อกเปิดและปิด 1 รอบ</li>
           </ul>
         </div>
-        <p class="gate"><b>ไปต่อเมื่อ</b>ตาม 1 ล็อตได้ครบทาง ตัวเลขตรงกับคิดมือ 100% และทบทวนร่วมกันแล้ว</p>
+        <p class="gate"><b>ไปต่อเมื่อ</b>ผ่านเกณฑ์ครบ 5 ข้อด้านล่าง และทบทวนร่วมกันแล้ว</p>
       </article>
       <article class="phase">
+        <svg class="rail" aria-hidden="true"><line x1="22" y1="0" x2="22" y2="100%"/><svg y="100%" overflow="visible"><path d="M16 -9l6 7 6-7"/></svg><circle cx="22" cy="46" r="16"/><text x="22" y="51.5">2</text></svg>
         <div><h3>Phase 2</h3><p class="when">หลัง Pilot ผ่าน</p></div>
         <p>Email-to-Pipeline Auto-Ingest, Same-Hour Pace, Menu Engineering 4-Quadrant และ AOV Bundler</p>
         <p class="gate"><b>เปิดทีละส่วนเมื่อ</b>ข้อมูลของส่วนนั้นครบ และได้ตรวจอีเมลรายงานฉบับจริงแล้ว</p>
       </article>
       <article class="phase">
+        <svg class="rail" aria-hidden="true"><line x1="22" y1="0" x2="22" y2="46"/><circle cx="22" cy="46" r="16"/><text x="22" y="51.5">3</text></svg>
         <div><h3>Phase 3</h3><p class="when">ต่อยอดร่วมกันเมื่อพร้อม</p></div>
         <p>Location Scout 99 บาท แล้วต่อด้วย Franchise OS</p>
-        <p class="gate"><b>เปิดขายเมื่อ</b>ทดสอบย้อนหลังครบ 7 สาขา และตกลงสิทธิ์ในสูตรของอาจารย์แล้ว</p>
+        <p class="gate"><b>เปิดขายเมื่อ</b>ทดสอบย้อนหลังครบ 7 สาขา (รวม 2 สาขาที่ปิด) ให้นักกฎหมายตรวจก่อนขาย และตกลงสิทธิ์ในสูตรของอาจารย์แล้ว</p>
       </article>
     </div>
 
     <div class="pass">
       <div>
-        <h3 class="sub">Pilot ผ่านเมื่อครบ 4 ข้อ</h3>
-        <p>"ตรง 100%" หมายถึงการคำนวณ ถ้านับแล้วของขาด ระบบต้องแสดงยอดที่ขาดให้ตรงกับการคิดมือ</p>
+        <h3 class="sub">Pilot ผ่านเมื่อครบ 5 ข้อ</h3>
+        <p>"ตรง 100%" หมายถึงการคำนวณ ถ้านับแล้วของขาด ระบบต้องแสดงยอดที่ขาดให้ตรงกับการคิดมือ ส่วนข้อ 5 กันกรณีคำนวณตรงกัน แต่สูตรที่ใช้ยังไม่ครบ</p>
       </div>
       <ol>
-        <li>ตาม 1 ล็อตได้ครบ GR → ครัวกลาง → สาขา → ยอดขาย</li>
+        <li>ตาม 1 ล็อตได้ครบ รับของ → ครัวกลาง → สาขา → ยอดขาย</li>
         <li>ตัวเลขทุกขั้นตรงกับที่อาจารย์คำนวณมือ จากข้อมูลและกติกาปัดเศษชุดเดียวกัน</li>
         <li>อัปโหลดไฟล์เดิมซ้ำแล้วยอดไม่เพิ่ม และข้อมูลที่ขาดไม่ถูกแสดงเป็นศูนย์</li>
         <li>ร้านอื่นอ่าน เพิ่ม แก้ หรือลบข้อมูลของร้านอาจารย์ไม่ได้</li>
+        <li>แสดงจำนวนบรรทัดขายที่จับคู่สูตรได้และไม่ได้ — ถ้ายังมีบรรทัดค้าง ห้ามสรุปยอดหายของวัตถุดิบนั้น</li>
       </ol>
     </div>
 
-    <div class="demo">
+    <div class="demo lift">
       <p>Prototype มีไว้ให้เห็นภาพรวมปลายทาง ส่วนที่ส่งมอบใน Pilot คือหน้าจอ Reconciliation 1 หน้า</p>
       <a class="btn" href="./ops-os.html">เปิดดู Prototype Ops OS 4 แท็บที่เตรียมไว้แล้ว →</a>
     </div>
@@ -415,38 +498,42 @@ p,li,dd{text-wrap:pretty}
 <section class="sec" id="files">
   <div class="wrap">
     <div class="sec-head">
-      <h2>เราต้องการอะไรจากอาจารย์</h2>
-      <p>ไฟล์ตัวอย่าง 9 รายการ ช่วง 21–27 ธ.ค. 69 เฉพาะ 1 สาขากับครัวกลาง ส่งออกจากระบบมาได้เลย ไม่ต้องจัดใหม่ อันไหนไม่มี บอกว่า "ไม่มี" ได้ครับ</p>
+      <p class="num">03</p>
+      <div>
+        <h2>เราต้องการอะไรจากอาจารย์</h2>
+        <p>ข้อมูลตัวอย่าง 9 รายการ ช่วง 21–27 ธ.ค. 69 เฉพาะ 1 สาขากับครัวกลาง ส่งออกจากระบบมาได้เลย ไม่ต้องจัดใหม่ อันไหนไม่มี บอกว่า "ไม่มี" ได้ครับ</p>
+      </div>
     </div>
     <figure class="art">
-      <img src="./assets/proposal_pilot_partnership.png" alt="ภาพประกอบการทำงานร่วมกันระหว่างอาจารย์กับทีมพัฒนาในช่วง Pilot">
+      <img src="./assets/proposal_pilot_partnership.png" width="1600" height="900" alt="ภาพประกอบการทำงานร่วมกันระหว่างอาจารย์กับทีมพัฒนาในช่วง Pilot">
       <figcaption>อาจารย์รู้จริงเรื่องหน้างานและสูตร ทีมเรารับเรื่องระบบและการตรวจตัวเลข</figcaption>
     </figure>
 
     <div class="files">
-      <section>
-        <h3>FoodStory POS</h3><p class="count">4 ไฟล์</p>
+      <section class="lift">
+        <h3>FoodStory POS</h3><p class="count">4 รายการ</p>
         <ul>
           <li><span class="box"></span><span class="code">F1</span><span>ยอดขายรายชั่วโมง</span></li>
           <li><span class="box"></span><span class="code">F2</span><span>ยอดขายรายเมนู</span></li>
-          <li><span class="box"></span><span class="code">F3</span><span>บิลรายบรรทัด<small>มีเวลา เมนู และบิลยกเลิก</small></span></li>
+          <li><span class="box"></span><span class="code">F3</span><span>บิลรายบรรทัด<small>มีเวลา เมนู จำนวน ตัวเลือกเสริม (Modifier เช่น เพิ่มกุ้ง/พิเศษ) รายการในเซต (Combo) สถานะยกเลิก/คืน และช่องทางขาย (หน้าร้าน / LINE MAN / Grab)</small><small>ถ้ามีช่องทางที่ไม่ได้คีย์เข้า FoodStory บอกเราด้วยครับ</small></span></li>
           <li><span class="box"></span><span class="code">F4</span><span>อีเมลรายงานฉบับจริง 1 ฉบับ<small>พร้อมไฟล์แนบ</small></span></li>
+          <li class="extra"><span class="box"></span><span class="code">+</span><span>ชื่อรุ่น/แพ็กเกจ FoodStory/Wongnai POS และเปิดตัดสต็อกตามสูตรอยู่หรือไม่</span></li>
         </ul>
       </section>
-      <section>
-        <h3>Food Market Hub</h3><p class="count">3 ไฟล์</p>
+      <section class="lift">
+        <h3>Food Market Hub</h3><p class="count">3 รายการ</p>
         <ul>
           <li><span class="box"></span><span class="code">M1</span><span>รายการสั่งซื้อ (PO)</span></li>
-          <li><span class="box"></span><span class="code">M2</span><span>รายการรับของ (GR/DO)</span></li>
+          <li><span class="box"></span><span class="code">M2</span><span>รายการรับของ (GR/DO)<small>ไม่มี GR จากตลาดสด ถ่ายรูปบิล/ใบส่งของแทนได้ ช่วง Pilot ทีมเราคีย์จากรูปเอง และเก็บรูปไว้เป็นหลักฐาน</small></span></li>
           <li><span class="box"></span><span class="code">M3</span><span>สต็อกคงเหลือ หรือผลนับล่าสุด<small>พร้อมอีเมลรายงานฉบับจริง 1 ฉบับ</small></span></li>
           <li class="extra"><span class="box"></span><span class="code">+</span><span>ชื่อแพ็กเกจ FMH ที่ใช้อยู่</span></li>
         </ul>
       </section>
-      <section>
-        <h3>ครัวกลาง &amp; สูตร</h3><p class="count">2 ไฟล์</p>
+      <section class="lift">
+        <h3>ครัวกลาง &amp; สูตร</h3><p class="count">2 รายการ</p>
         <ul>
-          <li><span class="box"></span><span class="code">B1</span><span>สูตรเมนูขายดี 5 จาน<small>ใช้ชื่อรหัสแทนส่วนที่เป็นความลับได้</small></span></li>
-          <li><span class="box"></span><span class="code">B2</span><span>บันทึกผลิต และเบิกส่งสาขา<small>ถ่ายรูปส่งมาได้</small></span></li>
+          <li><span class="box"></span><span class="code">B1</span><span>รายชื่อเมนูทั้งหมดที่ใช้ 5 วัตถุดิบที่เลือก พร้อมปริมาณต่อจาน<small>ทำไมต้องครบทุกเมนู: สมมติกุ้งอยู่ใน 12 จาน แต่เรามีสูตรแค่ 5 จาน กุ้งของอีก 7 จานจะดูเหมือนของหาย ทั้งที่ขายไปจริง</small><small>ใช้ชื่อรหัสแทนส่วนที่เป็นความลับได้</small></span></li>
+          <li><span class="box"></span><span class="code">B2</span><span>บันทึกผลิต ส่งสาขา และของเสีย/อาหารพนักงาน (ถ้ามีจดไว้)<small>ถ่ายรูปส่งมาได้</small></span></li>
           <li class="extra"><span class="box"></span><span class="code">+</span><span>Requirement ที่อยากได้ 3–5 ข้อ<small>เขียนสั้น ๆ ได้เลย</small></span></li>
         </ul>
       </section>
@@ -482,8 +569,11 @@ p,li,dd{text-wrap:pretty}
 <section class="sec" id="deal">
   <div class="wrap">
     <div class="sec-head">
-      <h2>ข้อตกลง Pilot 1 หน้า</h2>
-      <p>ฉบับนี้เป็นร่างสำหรับคุยกัน ปรับได้ก่อนเซ็น และต้องเซ็นก่อนนำข้อมูลจริงเข้าระบบ</p>
+      <p class="num">04</p>
+      <div>
+        <h2>ข้อตกลง Pilot 1 หน้า</h2>
+        <p>ฉบับนี้เป็นร่างสำหรับคุยกัน ปรับได้ก่อนเซ็น และต้องเซ็นก่อนนำข้อมูลจริงเข้าระบบ</p>
+      </div>
     </div>
     <div class="deal">
       <div class="deal-cols">
@@ -492,8 +582,8 @@ p,li,dd{text-wrap:pretty}
           <dl>
             <div><dt>รูปแบบ</dt><dd>Pilot ฟรี ไม่เกิน 60 ชม. หรือ 14 วันหลังข้อมูลครบ แล้วแต่อย่างไหนถึงก่อน</dd></div>
             <div><dt>ระหว่างรอข้อมูล</dt><dd>หยุดนับวันเมื่อรอข้อมูลจากร้าน</dd></div>
-            <div><dt>สิ่งที่ทำ</dt><dd>1 ครัวกลาง 1 สาขา 5 วัตถุดิบ 1 สูตรผลิต 1 หน้าจอ</dd></div>
-            <div><dt>เมื่อครบกำหนด</dt><dd>หยุดและทบทวนร่วมกันตามเกณฑ์ผ่าน 4 ข้อ ไม่มีการทำต่อโดยอัตโนมัติ</dd></div>
+            <div><dt>สิ่งที่ทำ</dt><dd>1 ครัวกลาง 1 สาขา 5 วัตถุดิบพร้อมทุกเมนูที่ใช้ 1 สูตรผลิตของครัวกลาง 1 หน้าจอ</dd></div>
+            <div><dt>เมื่อครบกำหนด</dt><dd>หยุดและทบทวนร่วมกันตามเกณฑ์ผ่าน 5 ข้อ ไม่มีการทำต่อโดยอัตโนมัติ</dd></div>
           </dl>
         </section>
         <section>
@@ -502,7 +592,7 @@ p,li,dd{text-wrap:pretty}
             <div><dt>ข้อมูลและสูตรร้าน</dt><dd>เป็นของอาจารย์ 100% ใช้ทำ Pilot นี้เท่านั้น ห้ามนำไปฝึก AI ทำ Benchmark หรือทำเคสตัวอย่าง</dd></div>
             <div><dt>ทรัพย์สินทางปัญญา (IP)</dt><dd>โค้ดเดิมและสูตรทำเลเป็นของอาจารย์ โค้ดที่ทีมเราสร้างเป็นของทีมเรา ของที่คิดร่วมกันตกลงแยก</dd></div>
             <div><dt>ความลับ</dt><dd>ทั้งสองฝ่ายไม่เปิดเผยข้อมูลร้าน สูตร ราคาผู้ขาย และโค้ดของกันและกัน</dd></div>
-            <div><dt>ลบข้อมูล</dt><dd>ลบไฟล์ดิบ ฐานข้อมูล และสำเนาสำรองภายใน 30 วันหลังจบหรือเลิก พร้อมคืน CSV ถ้าขอ</dd></div>
+            <div><dt>ลบข้อมูล</dt><dd>ลบไฟล์ดิบ รูปบิล ฐานข้อมูล และสำเนาสำรองภายใน 30 วันหลังจบหรือเลิก พร้อมคืน CSV ถ้าขอ</dd></div>
           </dl>
         </section>
       </div>
@@ -517,14 +607,17 @@ p,li,dd{text-wrap:pretty}
 <section class="sec" id="next">
   <div class="wrap">
     <div class="sec-head">
-      <h2>ขั้นต่อไป: ส่งไฟล์ตัวอย่าง แล้วนัดคุย 20 นาที</h2>
-      <p>ดูไฟล์แล้วเราจะบอกตรง ๆ ว่าอะไรทำได้ อะไรยังขาด แล้วค่อยตกลงเวลาทำงานกัน</p>
+      <p class="num">05</p>
+      <div>
+        <h2>ขั้นต่อไป: ส่งไฟล์ตัวอย่าง แล้วนัดคุย 20 นาที</h2>
+        <p>ดูไฟล์แล้วเราจะบอกตรง ๆ ว่าอะไรทำได้ อะไรยังขาด แล้วค่อยตกลงเวลาทำงานกัน</p>
+      </div>
     </div>
     <div class="next">
       <div>
         <h3 class="sub">เรื่องที่จะคุยใน 20 นาที</h3>
         <ul class="agenda">
-          <li><b>ขอบเขต Pilot</b><span>เลือก 1 สาขา 5 วัตถุดิบ และ 1 สูตรผลิต</span></li>
+          <li><b>ขอบเขต Pilot</b><span>ยืนยัน 1 สาขา 5 วัตถุดิบ เมนูที่ใช้วัตถุดิบนั้น และ 1 สูตรผลิต</span></li>
           <li><b>สิทธิ์ในข้อมูลและสูตร</b><span>ใครเห็นได้ เก็บนานแค่ไหน และลบเมื่อไร</span></li>
           <li><b>สิ่งที่ยังขาด</b><span>ไฟล์ไหนไม่มี และใช้อะไรแทนได้</span></li>
         </ul>
@@ -532,34 +625,41 @@ p,li,dd{text-wrap:pretty}
       <div class="line-card">
         <div class="line-bar">
           <h3>ข้อความ LINE ขอไฟล์และนัดคุย</h3>
-          <button class="btn btn-main" type="button" id="copy-btn">คัดลอกข้อความ</button>
+          <button class="btn btn-main" type="button" data-copy>คัดลอกข้อความ</button>
         </div>
 <pre id="line-msg" tabindex="0">สวัสดีครับอาจารย์ นัทนะครับ ขอบคุณสำหรับสายวันนี้มากครับ
 
-โจทย์แรกที่ผมจับได้คือ อยากเห็นว่าต้นทุนหายที่ขั้นไหน ตั้งแต่รับของ → ครัวกลาง → สาขา → ยอดขาย โดยอาจารย์ยังใช้ FoodStory กับ Food Market Hub เหมือนเดิมครับ
+โจทย์แรกที่ผมจับได้คือ อยากเห็นว่าต้นทุนหายที่ขั้นไหน ตั้งแต่รับของ → ครัวกลาง → สาขา → ยอดขาย โดยอาจารย์ยังใช้ FoodStory กับ Food Market Hub เหมือนเดิมครับ เราเป็นผู้ตรวจเทียบข้ามระบบ ไม่ใช่ระบบสต็อกตัวใหม่
 
-ก่อนสรุปว่าทำอะไรได้แค่ไหน ผมขอดูไฟล์ตัวอย่างก่อนครับ เอาแค่ครัวกลางกับ 1 สาขา ช่วง 21–27 ธ.ค. เป็น Excel/CSV จากระบบได้เลย ไม่ต้องจัดใหม่ครับ
+ก่อนสรุปว่าทำอะไรได้แค่ไหน ผมขอดูข้อมูลตัวอย่างก่อนครับ เอาแค่ครัวกลางกับ 1 สาขา ช่วง 21–27 ธ.ค. เป็น Excel/CSV จากระบบได้เลย ไม่ต้องจัดใหม่ครับ
+
+ติ๊กว่ามีหรือไม่มีใน Google Sheet นี้ได้เลยครับ
+https://docs.google.com/spreadsheets/d/15FFiT077_5_AFV-Gdu2y0_KcaDUzLszRj-K5W6WOaF4/edit
 
 FoodStory
 1) ยอดขายรายชั่วโมง
 2) ยอดขายรายเมนู
-3) รายละเอียดบิล (มีเวลา เมนู และบิลยกเลิก)
+3) บิลรายบรรทัด: เวลา เมนู จำนวน ตัวเลือกเสริม (เช่น เพิ่มกุ้ง/พิเศษ) รายการในเซต สถานะยกเลิก/คืน และช่องทางขาย (หน้าร้าน / LINE MAN / Grab)
 4) อีเมลรายงานอัตโนมัติฉบับจริง 1 ฉบับ พร้อมไฟล์แนบ
 
 Food Market Hub
 5) รายการ PO
-6) รายการรับของ GR/DO
+6) รายการรับของ GR/DO (ไม่มี GR จากตลาดสด ถ่ายรูปบิล/ใบส่งของแทนได้ครับ)
 7) สต็อกหรือผลนับล่าสุด + อีเมลรายงานจริง 1 ฉบับ
 
-ครัวกลาง
-8) สูตรเมนูขายดี 5 จาน (ใช้ชื่อแทนส่วนที่เป็นความลับได้)
-9) บันทึกผลิตและส่งสาขา เป็นรูปถ่ายก็ได้ครับ
+ครัวกลางและสูตร
+8) เลือกวัตถุดิบที่อยากตามก่อน 5 ตัว แล้วขอรายชื่อเมนูทั้งหมดที่ใช้ 5 วัตถุดิบนั้น พร้อมปริมาณต่อจาน (ใช้ชื่อแทนส่วนที่เป็นความลับได้) ที่ต้องขอครบ เพราะถ้าขาดบางเมนู ของที่ขายไปจริงจะดูเหมือนของหายครับ
+9) บันทึกผลิต ส่งสาขา และของเสีย/อาหารพนักงาน (ถ้ามีจดไว้) เป็นรูปถ่ายก็ได้ครับ
 
-แล้วรบกวนขอ Requirement ที่อาจารย์อยากได้ เขียนเป็นข้อสั้น ๆ ได้เลย กับชื่อแพ็กเกจ Food Market Hub ที่ใช้อยู่ครับ
+รบกวนตอบสั้น ๆ อีก 4 เรื่องครับ
+- ชื่อรุ่น/แพ็กเกจ FoodStory/Wongnai POS และเปิดตัดสต็อกตามสูตรอยู่หรือไม่
+- มีช่องทางขายไหนที่ไม่ได้คีย์เข้า FoodStory ไหม
+- ชื่อแพ็กเกจ Food Market Hub ที่ใช้อยู่ ถ้า FMH ทำส่วนไหนได้ครบแล้ว เราช่วยเปิดใช้และตรวจตัวเลข ไม่สร้างซ้ำครับ
+- Requirement ที่อาจารย์อยากได้ 3–5 ข้อ
 
 อันไหนไม่มี บอกว่า "ไม่มี" ได้เลยครับ รบกวนลบชื่อ/เบอร์ลูกค้าและพนักงานออกก่อน และไม่ต้องส่งรหัสผ่านนะครับ ตัวเลขไหนไม่สะดวกให้เห็นตอนนี้ ปิดไว้ก่อนได้ รอบนี้ผมใช้ดูรูปแบบข้อมูลเท่านั้นครับ
 
-จากนั้นขอนัดคุย 20 นาที เรื่องขอบเขต Pilot ที่ผมเสนอ (1 ครัวกลาง 1 สาขา 5 วัตถุดิบ) กับสิทธิ์ในข้อมูลและสูตร ว่าใครเห็นได้ เก็บนานแค่ไหน และลบเมื่อไรครับ
+จากนั้นขอนัดคุย 20 นาที เรื่องขอบเขต Pilot ที่ผมเสนอ (1 ครัวกลาง 1 สาขา 5 วัตถุดิบ) เกณฑ์ผ่าน 5 ข้อ กับสิทธิ์ในข้อมูลและสูตร ว่าใครเห็นได้ เก็บนานแค่ไหน และลบเมื่อไรครับ เกณฑ์หนึ่งที่ผมยึดคือ ถ้ายังมีบรรทัดขายที่จับคู่สูตรไม่ได้ เราจะไม่สรุปยอดหายของวัตถุดิบนั้นครับ
 
 ดูไฟล์แล้วผมจะบอกตรง ๆ ว่าอะไรทำได้ อะไรยังขาด แล้วค่อยตกลงเวลาทำงานกันครับ อาจารย์สะดวกคุยวันไหนครับ</pre>
       </div>
@@ -573,13 +673,36 @@ Food Market Hub
   <div class="wrap">ข้อเสนอ Pilot ร้านนายทองดี ผัดไทย หอยทอด · 29 ธ.ค. 2569 · กรอบเวลาเป็นค่าประเมิน เริ่มนับเมื่อข้อมูลครบ</div>
 </footer>
 
+<div class="quick" role="group" aria-label="ทางลัด">
+  <a class="btn btn-main" href="https://docs.google.com/spreadsheets/d/15FFiT077_5_AFV-Gdu2y0_KcaDUzLszRj-K5W6WOaF4/edit" target="_blank" rel="noopener">Google Sheet</a>
+  <a class="btn" href="./ops-os.html">Ops OS Demo</a>
+  <button class="btn" type="button" data-copy>คัดลอก LINE</button>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
   var msg = document.getElementById('line-msg');
   var toast = document.getElementById('toast');
+  var bar = document.getElementById('progress');
+  var root = document.documentElement;
   var timer;
+  var queued = false;
+
+  function drawProgress() {
+    queued = false;
+    var max = root.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = 'scaleX(' + ratio + ')';
+  }
+  function queueProgress() {
+    if (!queued) { queued = true; requestAnimationFrame(drawProgress); }
+  }
+  window.addEventListener('scroll', queueProgress, { passive: true });
+  window.addEventListener('resize', queueProgress);
+  window.addEventListener('load', queueProgress);
+  drawProgress();
 
   function show(text) {
     toast.textContent = text;
@@ -607,9 +730,10 @@ Food Market Hub
     var sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
+    msg.scrollIntoView({ block: 'start' });
   }
 
-  document.getElementById('copy-btn').addEventListener('click', async function () {
+  async function copyMessage() {
     var text = msg.textContent;
     var ok = false;
     try {
@@ -624,8 +748,11 @@ Food Market Hub
       selectMessage();
       show('คัดลอกอัตโนมัติไม่ได้ เลือกข้อความไว้ให้แล้ว กดคัดลอกเองได้เลย');
     }
-  });
+  }
 
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', copyMessage);
+  });
   document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
 })();
 </script>
